@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Donor 360 Cases</masterLabel>
+    <description>Scannable list of the donor's cases with inline summaries, read with Lightning Data Service (no Apex).</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Contact</object>
+            </objects>
+            <property name="maxRows" type="Integer" default="10" label="Maximum cases to show" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

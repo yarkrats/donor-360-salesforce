@@ -29,6 +29,7 @@ sf org assign permset --name Donor_360
 # 4. Load demo donors (safe to re-run; dates are relative to today)
 #    Your user needs "Marketing User" checked to create Campaigns: Setup > Users > Edit.
 sf apex run --file scripts/apex/seed-demo-data.apex
+sf apex run --file scripts/apex/seed-panels-data.apex   # programs, events, seasonal address
 
 # 5. Open the app
 sf org open --path lightning/app/c__Donor_360
@@ -43,12 +44,15 @@ force-app/main/default/
   applications/   Donor_360 Lightning app (Contacts open on the Donor 360 page in this app)
   classes/        Donor360Controller + tests
   flexipages/     Donor_360_Contact (polished) and Donor_360_Contact_Standard (no code)
-  lwc/            donor360Header, donorGivingChart, donorTimeline, donorRelationshipGraph, donor360Utils
-  objects/        Contact/Opportunity custom fields, Program__c, Donor_Relationship__c
+  lwc/            donor360Header, donorGivingChart, donorTimeline, donorRelationshipGraph, donor360Utils,
+                  donor360Cases, donor360Programs, donor360Addresses, donor360Softphone (utility bar)
+  objects/        Contact/Opportunity/Campaign/CampaignMember custom fields, Program__c,
+                  Program_Enrollment__c, Donor_Relationship__c
   permissionsets/ Donor_360
   tabs/           Program__c
 manifest/package.xml   the list of metadata to retrieve/deploy
-scripts/apex/          seed-demo-data.apex
+scripts/apex/          seed-demo-data.apex, seed-panels-data.apex
+jest-mocks/            Jest stubs for platform modules (navigation, utility bar API)
 ```
 
 ## Local checks
@@ -58,3 +62,16 @@ npm install
 npm test               # LWC Jest unit tests (no org needed)
 npm run format:check   # Prettier for Apex, JS, HTML, CSS
 ```
+
+## Service panels and live call
+
+Four more components port the rest of the prototype. Three go on the Contact page and one lives in the app's utility bar.
+
+| Component | What it shows | How it gets data |
+| --- | --- | --- |
+| `donor360Cases` | Every case with its summary inline, an open-only filter and a **New Case** button | `getRelatedListRecords` (Lightning Data Service, no Apex); **New Case** opens the standard create page prefilled with the contact |
+| `donor360Programs` | Volunteer hours, events attended or hosted, races run; a bar per program sized by giving; event history | `Donor360PanelsController.getProgramSummary` (Apex, because it sums gifts per program). Programs come from `Program_Enrollment__c` plus won gifts; events are standard Campaigns |
+| `donor360Addresses` | Mailing, Other and household addresses as pins on a real map, with direct-mail status | `getRecord` plus the `lightning-map` base component. `Do_Not_Mail__c`, `Other_Address_Label__c` and `Other_Address_Season__c` drive the mail badges |
+| `donor360Softphone` | A simulated softphone in the **Phone** utility: ring, answer (opens the donor's page), live timer in the utility bar, notes, then **Save Activity** | `getCallQueue` (Apex) for the queue; `createRecord` saves a real call `Task`, so it appears in the standard Activity timeline |
+
+To demo the call: open the **Phone** utility, click **Simulate incoming call**, then **Answer**. Talk for a bit, click **End call** and **Save Activity**. The call shows up under Activity on the contact. To make the same donor ring every time, set **Caller Contact Id** on the utility in App Manager (Donor 360, Utility Items).

@@ -6,6 +6,8 @@
     <types>
         <members>Donor360Controller</members>
         <members>Donor360ControllerTest</members>
+        <members>Donor360PanelsController</members>
+        <members>Donor360PanelsControllerTest</members>
         <name>ApexClass</name>
     </types>
     <types>
@@ -13,14 +15,18 @@
         <name>CustomApplication</name>
     </types>
     <types>
+        <members>Campaign.*</members>
+        <members>CampaignMember.*</members>
         <members>Contact.*</members>
         <members>Opportunity.*</members>
         <members>Program__c.*</members>
+        <members>Program_Enrollment__c.*</members>
         <members>Donor_Relationship__c.*</members>
         <name>CustomField</name>
     </types>
     <types>
         <members>Program__c</members>
+        <members>Program_Enrollment__c</members>
         <members>Donor_Relationship__c</members>
         <name>CustomObject</name>
     </types>
@@ -31,10 +37,15 @@
     <types>
         <members>Donor_360_Contact</members>
         <members>Donor_360_Contact_Standard</members>
+        <members>Donor_360_UtilityBar</members>
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>donor360Addresses</members>
+        <members>donor360Cases</members>
         <members>donor360Header</members>
+        <members>donor360Programs</members>
+        <members>donor360Softphone</members>
         <members>donor360Utils</members>
         <members>donorGivingChart</members>
         <members>donorRelationshipGraph</members>

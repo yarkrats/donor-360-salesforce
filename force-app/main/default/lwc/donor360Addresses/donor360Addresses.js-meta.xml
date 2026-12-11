@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Donor 360 Addresses</masterLabel>
+    <description>The donor's addresses on a live map (lightning-map) with direct-mail status. Lightning Data Service only, no Apex.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Contact</object>
+            </objects>
+            <property name="showHousehold" type="Boolean" default="true" label="Include the household (Account) address" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
