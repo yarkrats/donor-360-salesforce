@@ -22,10 +22,15 @@ function Invoke-Sf {
 #    Edition included) require the Apex tests to pass with 75% coverage.
 Invoke-Sf project deploy start --manifest manifest/package.xml --test-level RunLocalTests --wait 30 --target-org $TargetOrg
 
-# 2. Assign the permission set. A second run says it's already assigned; that's fine.
-Write-Host "`n> sf org assign permset --name Donor_360" -ForegroundColor Cyan
-& sf org assign permset --name Donor_360 --target-org $TargetOrg
-if ($LASTEXITCODE -ne 0) { Write-Host "(Already assigned, or see the message above.)" -ForegroundColor Yellow }
+# 2. Assign the permission set, unless you already have it.
+$me = (& sf org display --target-org $TargetOrg --json | ConvertFrom-Json).result.username
+$query = "SELECT COUNT() FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Donor_360' AND Assignee.Username = '$me'"
+$assigned = (& sf data query --query $query --target-org $TargetOrg --json | ConvertFrom-Json).result.totalSize
+if ($assigned -gt 0) {
+    Write-Host "`nDonor_360 permission set is already assigned to $me." -ForegroundColor Green
+} else {
+    Invoke-Sf org assign permset --name Donor_360 --target-org $TargetOrg
+}
 
 # 3. Optional demo data.
 if ($Seed) {

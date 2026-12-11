@@ -12,8 +12,16 @@ run() { echo; echo "> sf $*"; sf "$@"; }
 # 1. Deploy all metadata in the manifest (Developer Edition requires Apex tests to pass).
 run project deploy start --manifest manifest/package.xml --test-level RunLocalTests --wait 30 --target-org "$ORG"
 
-# 2. Assign the permission set. A second run says it's already assigned; that's fine.
-run org assign permset --name Donor_360 --target-org "$ORG" || echo "(Already assigned, or see the message above.)"
+# 2. Assign the permission set, unless you already have it.
+ME=$(sf org display --target-org "$ORG" --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).result.username))")
+COUNT=$(sf data query --target-org "$ORG" --json \
+  --query "SELECT COUNT() FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Donor_360' AND Assignee.Username = '$ME'" \
+  | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).result.totalSize))")
+if [ "$COUNT" -gt 0 ]; then
+  echo; echo "Donor_360 permission set is already assigned to $ME."
+else
+  run org assign permset --name Donor_360 --target-org "$ORG"
+fi
 
 # 3. Optional demo data.
 if [ "$SEED" = "--seed" ]; then
