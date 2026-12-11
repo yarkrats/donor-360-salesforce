@@ -1,0 +1,104 @@
+<template>
+    <lightning-card title="Cases" icon-name="standard:case">
+        <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+            <lightning-combobox
+                class="filter slds-m-right_x-small"
+                label="Filter cases"
+                variant="label-hidden"
+                value={filter}
+                options={filterOptions}
+                onchange={handleFilter}
+            ></lightning-combobox>
+            <lightning-button
+                label="New Case"
+                icon-name="utility:add"
+                variant="brand"
+                onclick={handleNew}
+            ></lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert">Cases couldn't load: {errorMessage}</div>
+            </template>
+
+            <template lwc:if={hasCases}>
+                <p class="summary slds-text-body_small slds-text-color_weak slds-m-bottom_small">{summaryText}</p>
+                <table
+                    class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover cases-table"
+                    aria-label="Cases for this donor"
+                >
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col">Case</th>
+                            <th scope="col">Subject &amp; summary</th>
+                            <th scope="col">Channel</th>
+                            <th scope="col">Opened</th>
+                            <th scope="col">Resolved</th>
+                            <th scope="col">Owner</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={cases} for:item="c">
+                            <tr key={c.id} class="case-row">
+                                <td>
+                                    <a href="#" data-id={c.id} onclick={handleOpen} class="case-number">#{c.number}</a>
+                                    <div class="slds-m-top_xx-small">
+                                        <span class={c.priorityClass}>{c.priority}</span>
+                                    </div>
+                                </td>
+                                <td class="subject-cell">
+                                    <div class="subject">{c.subject}</div>
+                                    <template lwc:if={c.summary}>
+                                        <div class="case-summary slds-text-body_small slds-text-color_weak">
+                                            {c.summary}
+                                        </div>
+                                    </template>
+                                </td>
+                                <td>
+                                    <span class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-icon
+                                            icon-name={c.channelIcon}
+                                            size="xx-small"
+                                            class="slds-m-right_xx-small"
+                                            alternative-text=""
+                                        ></lightning-icon>
+                                        {c.channel}
+                                    </span>
+                                </td>
+                                <td class="nowrap">
+                                    <lightning-formatted-date-time
+                                        value={c.opened}
+                                        year="numeric"
+                                        month="short"
+                                        day="numeric"
+                                    ></lightning-formatted-date-time>
+                                </td>
+                                <td class="nowrap slds-text-color_weak">
+                                    <template lwc:if={c.closed}>
+                                        <lightning-formatted-date-time
+                                            value={c.closed}
+                                            year="numeric"
+                                            month="short"
+                                            day="numeric"
+                                        ></lightning-formatted-date-time>
+                                    </template>
+                                    <template lwc:else>—</template>
+                                </td>
+                                <td class="nowrap">{c.owner}</td>
+                                <td><span class={c.statusClass}>{c.status}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="empty slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                    No cases match this filter.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

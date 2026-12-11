@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Programs & Engagement" icon-name="standard:campaign">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative spinner-holder">
+                    <lightning-spinner alternative-text="Loading programs" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert">Programs couldn't load: {errorMessage}</div>
+            </template>
+
+            <template lwc:if={summary}>
+                <div class="stat-row">
+                    <template for:each={stats} for:item="s">
+                        <div key={s.key} class="stat">
+                            <div class="stat-value">{s.value}</div>
+                            <div class="stat-label">{s.label}</div>
+                        </div>
+                    </template>
+                </div>
+
+                <template lwc:if={hasPrograms}>
+                    <h3 class="section-label">Program participation</h3>
+                    <ul>
+                        <template for:each={programs} for:item="p">
+                            <li key={p.key} class="prog">
+                                <span class="prog-icon" style={p.iconStyle}>
+                                    <lightning-icon
+                                        icon-name="utility:like"
+                                        size="x-small"
+                                        variant="inverse"
+                                        alternative-text=""
+                                    ></lightning-icon>
+                                </span>
+                                <div class="prog-name">
+                                    <a href="#" data-id={p.id} onclick={handleOpen}>{p.name}</a>
+                                    <div class="prog-meta">{p.meta}</div>
+                                </div>
+                                <div class="prog-bar" role="img" aria-label={p.ariaLabel}>
+                                    <span style={p.barStyle}></span>
+                                </div>
+                                <span class="prog-total">{p.total}</span>
+                                <span class={p.badgeClass}>{p.status}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasEvents}>
+                    <h3 class="section-label">Event &amp; campaign history</h3>
+                    <ul>
+                        <template for:each={events} for:item="e">
+                            <li key={e.key} class="event-row">
+                                <span class="event-icon">
+                                    <lightning-icon
+                                        icon-name={e.icon}
+                                        size="x-small"
+                                        variant="inverse"
+                                        alternative-text=""
+                                    ></lightning-icon>
+                                </span>
+                                <div class="event-body">
+                                    <a href="#" data-id={e.id} onclick={handleOpen} class="event-name">{e.name}</a>
+                                    <div class="prog-meta">{e.meta}</div>
+                                </div>
+                                <template lwc:if={e.raised}>
+                                    <span class="slds-badge slds-theme_success">{e.raised}</span>
+                                </template>
+                                <span class="event-date">{e.date}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={showEmpty}>
+                    <div class="empty slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                        No program enrollments, gifts to programs or events yet.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

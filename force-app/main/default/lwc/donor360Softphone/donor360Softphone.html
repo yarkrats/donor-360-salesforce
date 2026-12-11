@@ -1,0 +1,152 @@
+<template>
+    <div class="phone">
+        <template lwc:if={isIdle}>
+            <div class="status slds-text-align_center">
+                <lightning-icon icon-name="utility:phone_portrait" size="medium" alternative-text=""></lightning-icon>
+                <div class="status-title">No active call</div>
+                <div class="status-sub">Available · Inbound queue {queueCount}</div>
+                <lightning-button
+                    class="simulate slds-m-top_small"
+                    label="Simulate incoming call"
+                    icon-name="utility:call"
+                    variant="brand"
+                    disabled={noQueue}
+                    onclick={handleSimulate}
+                ></lightning-button>
+            </div>
+
+            <template lwc:if={error}>
+                <div class="slds-text-color_error slds-p-around_small" role="alert">
+                    Queue couldn't load: {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:if={hasQueue}>
+                <div class="omni-head">
+                    <lightning-icon
+                        icon-name="utility:notification"
+                        size="x-small"
+                        variant="inverse"
+                        alternative-text=""
+                    ></lightning-icon>
+                    Omni-Channel · Online
+                </div>
+                <ul class="queue">
+                    <template for:each={queueRows} for:item="q">
+                        <li key={q.key} class="queue-row">
+                            <lightning-icon
+                                icon-name={q.icon}
+                                size="x-small"
+                                alternative-text={q.channel}
+                            ></lightning-icon>
+                            <div class="queue-body">
+                                <div class="queue-name">{q.name}</div>
+                                <div class="queue-reason">{q.reason}</div>
+                            </div>
+                            <lightning-button
+                                label="Accept"
+                                variant="success"
+                                data-id={q.contactId}
+                                onclick={handleAcceptFromQueue}
+                            ></lightning-button>
+                            <span class="queue-wait">{q.wait}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </template>
+
+        <template lwc:if={isRinging}>
+            <div class="incoming" role="alert">
+                <div class="incoming-head">
+                    <lightning-icon
+                        icon-name="utility:call"
+                        size="x-small"
+                        variant="inverse"
+                        alternative-text=""
+                    ></lightning-icon>
+                    Incoming call · Inbound queue
+                </div>
+                <div class="incoming-body">
+                    <span class="avatar ring">{callerInitials}</span>
+                    <div class="incoming-who">
+                        <div class="caller-name">{caller.name}</div>
+                        <div class="status-sub">{caller.phone} · {caller.reason}</div>
+                    </div>
+                </div>
+                <div class="incoming-actions">
+                    <lightning-button
+                        class="decline"
+                        label="Decline"
+                        variant="destructive"
+                        icon-name="utility:end_call"
+                        onclick={handleDecline}
+                    ></lightning-button>
+                    <lightning-button
+                        class="answer"
+                        label="Answer"
+                        variant="success"
+                        icon-name="utility:call"
+                        onclick={handleAnswer}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template lwc:if={isActive}>
+            <div class="status slds-text-align_center">
+                <span class="avatar live">{callerInitials}</span>
+                <div class="caller-name slds-m-top_x-small">{caller.name}</div>
+                <div class="status-sub">{caller.phone} · Connected</div>
+                <div class="timer">{duration}</div>
+                <lightning-textarea
+                    class="notes slds-text-align_left"
+                    label="Call notes"
+                    value={notes}
+                    onchange={handleNotes}
+                    placeholder="Type notes while you talk…"
+                ></lightning-textarea>
+                <lightning-button
+                    class="end slds-m-top_small"
+                    label="End call"
+                    variant="destructive"
+                    icon-name="utility:end_call"
+                    onclick={handleEnd}
+                ></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isWrapUp}>
+            <div class="wrapup">
+                <div class="wrapup-title">Log a call · {caller.name}</div>
+                <dl class="wrapup-facts">
+                    <div>
+                        <dt>Duration</dt>
+                        <dd class="tabnums">{duration}</dd>
+                    </div>
+                    <div>
+                        <dt>Channel</dt>
+                        <dd>Phone (inbound)</dd>
+                    </div>
+                </dl>
+                <lightning-textarea
+                    class="notes"
+                    label="Call notes"
+                    value={notes}
+                    onchange={handleNotes}
+                ></lightning-textarea>
+                <div class="wrapup-actions">
+                    <lightning-button label="Discard" onclick={handleDiscard}></lightning-button>
+                    <lightning-button
+                        class="save"
+                        label="Save Activity"
+                        variant="brand"
+                        icon-name="utility:check"
+                        disabled={saveDisabled}
+                        onclick={handleSave}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

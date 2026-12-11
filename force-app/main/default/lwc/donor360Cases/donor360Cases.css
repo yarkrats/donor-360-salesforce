@@ -1,0 +1,22 @@
+.cases-table td {
+    vertical-align: top;
+    white-space: normal;
+}
+.subject {
+    font-weight: 700;
+}
+.case-summary {
+    max-width: 32rem;
+    margin-top: 2px;
+}
+.case-number {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+.nowrap {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.filter {
+    min-width: 9rem;
+}

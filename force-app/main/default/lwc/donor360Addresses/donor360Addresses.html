@@ -1,0 +1,59 @@
+<template>
+    <lightning-card title="Addresses & Mailing Preferences" icon-name="standard:address">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}>
+                <div class="slds-text-color_error" role="alert">Addresses couldn't load: {errorMessage}</div>
+            </template>
+
+            <template lwc:if={hasAddresses}>
+                <lightning-map
+                    class="map"
+                    map-markers={mapMarkers}
+                    zoom-level={zoomLevel}
+                    selected-marker-value={selectedKey}
+                    onmarkerselect={handleMarkerSelect}
+                    list-view="hidden"
+                ></lightning-map>
+
+                <div class="addr-grid">
+                    <template for:each={addresses} for:item="a">
+                        <button
+                            key={a.key}
+                            type="button"
+                            class={a.cardClass}
+                            data-key={a.key}
+                            onclick={handleCardClick}
+                        >
+                            <div class="addr-kind">
+                                <span class="addr-kind-label">{a.kind}</span>
+                                <template lwc:if={a.isDefault}>
+                                    <span class="slds-badge slds-badge_lightest default-badge">Default</span>
+                                </template>
+                            </div>
+                            <div class="addr-line">{a.line1}</div>
+                            <div class="addr-line">{a.line2}</div>
+                            <div class="addr-season">{a.season}</div>
+                            <span class={a.mailClass}>{a.mailLabel}</span>
+                        </button>
+                    </template>
+                </div>
+
+                <div class="note slds-m-top_small">
+                    <lightning-icon
+                        icon-name="utility:info"
+                        size="x-small"
+                        alternative-text="Note"
+                        class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    <span class="mail-note">{mailNote}</span>
+                </div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="empty slds-text-align_center slds-text-color_weak slds-p-vertical_large">
+                    No addresses on file.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
