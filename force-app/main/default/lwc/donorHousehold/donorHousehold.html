@@ -1,0 +1,167 @@
+<template>
+    <lightning-card title={config.title} icon-name={config.icon}>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative loading">
+                    <lightning-spinner alternative-text="Loading household" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+            <!-- Addresses -->
+            <template lwc:if={showAddresses}>
+                <div class="split">
+                    <ul class="addresses">
+                        <template for:each={addresses} for:item="a">
+                            <li key={a.key} class={a.cardClass}>
+                                <div class="row">
+                                    <span class="address-title">{a.title}</span>
+                                    <template lwc:if={a.isPrimary}
+                                        ><span class="pill pill_brand">Default</span></template
+                                    >
+                                    <span class={a.mailClass}>Mail {a.mailStatus}</span>
+                                </div>
+                                <template for:each={a.lines} for:item="line">
+                                    <p key={line} class="line">{line}</p>
+                                </template>
+                                <p class="meta">{a.residentsText}</p>
+                                <template lwc:if={a.mailNote}><p class="meta">{a.mailNote}</p></template>
+                            </li>
+                        </template>
+                    </ul>
+                    <template lwc:if={hasMap}>
+                        <lightning-map
+                            map-markers={mapMarkers}
+                            zoom-level="9"
+                            list-view="hidden"
+                            class="map"
+                        ></lightning-map>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Individuals -->
+            <template lwc:if={showIndividuals}>
+                <ul class="people">
+                    <template for:each={members} for:item="m">
+                        <li key={m.id} class="person">
+                            <div class="row">
+                                <span class="avatar">{m.initials}</span>
+                                <div class="who">
+                                    <a href="#" data-id={m.id} onclick={handleOpen} class="person-name">{m.name}</a>
+                                    <p class="meta">{m.line}</p>
+                                </div>
+                            </div>
+                            <div class="badges">
+                                <template for:each={m.badges} for:item="b">
+                                    <span key={b} class="pill">{b}</span>
+                                </template>
+                            </div>
+                            <div class="giving">
+                                <span class="giving-value">{m.giving}</span>
+                                <span class="meta">lifetime · {m.lastGift}</span>
+                            </div>
+                            <p class="meta contact">
+                                <template lwc:if={m.email}
+                                    ><lightning-formatted-email value={m.email} hide-icon></lightning-formatted-email
+                                ></template>
+                                <template lwc:if={m.phone}
+                                    ><span> · </span
+                                    ><lightning-formatted-phone value={m.phone}></lightning-formatted-phone
+                                ></template>
+                            </p>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <!-- Interactions -->
+            <template lwc:if={showInteractions}>
+                <template lwc:if={hasLandline}>
+                    <p class="note">Showing direct mail to this household and calls to its landline.</p>
+                </template>
+                <template lwc:else>
+                    <p class="note">This household has no landline, so only direct mail is shown.</p>
+                </template>
+                <template lwc:if={noInteractions}>
+                    <div class="empty">No direct mail or calls yet.</div>
+                </template>
+                <ol class="interactions">
+                    <template for:each={interactions} for:item="i">
+                        <li key={i.recordId} class="interaction">
+                            <lightning-icon icon-name={i.icon} size="small" class="icon"></lightning-icon>
+                            <div class="content">
+                                <a href="#" data-id={i.recordId} onclick={handleOpen} class="person-name">{i.title}</a>
+                                <p class="meta">{i.kindLabel} · {i.date}</p>
+                                <p class="body">{i.body}</p>
+                            </div>
+                        </li>
+                    </template>
+                </ol>
+            </template>
+
+            <!-- Preferences -->
+            <template lwc:if={showPreferences}>
+                <div class="pref-summary">
+                    <div>
+                        <span class="meta">Household direct mail</span>
+                        <span class={householdMailClass}>{householdMail}</span>
+                    </div>
+                    <div>
+                        <span class="meta">Mail frequency</span>
+                        <span class="pill">{mailFrequency}</span>
+                    </div>
+                </div>
+                <h3 class="section-label">Direct mail by address</h3>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer prefs">
+                    <thead>
+                        <tr>
+                            <th scope="col">Address</th>
+                            <th scope="col">Who</th>
+                            <th scope="col">Direct mail</th>
+                            <th scope="col">Note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={addresses} for:item="a">
+                            <tr key={a.key}>
+                                <td>
+                                    <strong>{a.title}</strong>
+                                    <div class="meta">{a.street}, {a.city}</div>
+                                </td>
+                                <td>{a.residentsText}</td>
+                                <td><span class={a.mailClass}>{a.mailStatus}</span></td>
+                                <td class="meta">{a.mailNote}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <h3 class="section-label">Channel preferences by person</h3>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer prefs">
+                    <thead>
+                        <tr>
+                            <th scope="col">Person</th>
+                            <th scope="col">Prefers</th>
+                            <th scope="col">Mail</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={memberPrefs} for:item="p">
+                            <tr key={p.id}>
+                                <td><a href="#" data-id={p.id} onclick={handleOpen}>{p.name}</a></td>
+                                <td>{p.channel}</td>
+                                <td><span class={p.mailClass}>{p.mail}</span></td>
+                                <td><span class={p.emailClass}>{p.email}</span></td>
+                                <td><span class={p.phoneClass}>{p.phone}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+        </div>
+    </lightning-card>
+</template>

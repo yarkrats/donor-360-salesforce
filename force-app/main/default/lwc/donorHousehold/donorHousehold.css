@@ -1,0 +1,155 @@
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+.addresses,
+.people,
+.interactions {
+    display: grid;
+    gap: 0.75rem;
+}
+.people {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.address,
+.person {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+}
+.address_primary {
+    border-color: #06a59a;
+    box-shadow: inset 4px 0 0 #06a59a;
+}
+.row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.address-title {
+    font-weight: 700;
+}
+.line {
+    font-size: 0.875rem;
+}
+.meta {
+    font-size: 0.75rem;
+    color: #747474;
+}
+.pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid #c9c9c9;
+    color: #444;
+    background: #fff;
+}
+.pill_brand {
+    border-color: #0176d3;
+    color: #0176d3;
+}
+.pill_ok {
+    background: #ebf7e6;
+    border-color: #2e844a;
+    color: #2e844a;
+}
+.pill_warn {
+    background: #fef1e8;
+    border-color: #dd7a01;
+    color: #8c4b02;
+}
+.pill_off {
+    background: #feded8;
+    border-color: #ba0517;
+    color: #ba0517;
+}
+.map {
+    min-height: 260px;
+}
+.avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    background: #9050e9;
+}
+.person-name {
+    font-weight: 700;
+}
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.5rem 0;
+}
+.giving {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+.giving-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #032d60;
+}
+.contact {
+    margin-top: 0.25rem;
+}
+.note {
+    font-size: 0.8rem;
+    color: #444;
+    margin-bottom: 0.75rem;
+}
+.interaction {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+}
+.interaction:hover {
+    background: #f3f9ff;
+}
+.icon {
+    flex: none;
+    align-self: flex-start;
+}
+.body {
+    font-size: 0.8125rem;
+}
+.pref-summary {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+.pref-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #747474;
+    margin: 1rem 0 0.5rem;
+}
+.prefs {
+    margin-bottom: 0.5rem;
+}
+.empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: #747474;
+}
+.loading {
+    min-height: 120px;
+}

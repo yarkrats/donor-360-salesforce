@@ -1,5 +1,10 @@
 <template>
     <lightning-card title={title} icon-name="standard:opportunity">
+        <div slot="actions">
+            <template lwc:if={hasSelection}>
+                <lightning-button label="Show all years" onclick={handleClear}></lightning-button>
+            </template>
+        </div>
         <div class="slds-p-horizontal_medium">
             <template lwc:if={isLoading}>
                 <div class="slds-is-relative loading">
@@ -13,30 +18,33 @@
                 <div class="empty">No gifts yet. Their first gift will show up here.</div>
             </template>
             <template lwc:if={hasGifts}>
-                <h3 class="section-label">By year</h3>
-                <svg class="chart" viewBox={viewBox} preserveAspectRatio="none" role="img" aria-label="Giving by year">
+                <h3 class="section-label">By year <span class="hint">· click a bar to focus on that year</span></h3>
+                <div class="chart" role="group" aria-label="Giving by year">
                     <template for:each={bars} for:item="b">
-                        <g key={b.key}>
-                            <rect
-                                class={b.cls}
-                                style={b.style}
-                                x={b.x}
-                                y={b.y}
-                                width={b.width}
-                                height={b.height}
-                                rx="4"
-                            >
-                                <title>{b.tooltip}</title>
-                            </rect>
-                            <text class="bar-value" x={b.cx} y={b.valueY} text-anchor="middle">{b.value}</text>
-                            <text class="bar-label" x={b.cx} y={b.labelY} text-anchor="middle">{b.year}</text>
-                        </g>
+                        <button
+                            key={b.key}
+                            class={b.columnClass}
+                            data-year={b.year}
+                            title={b.tooltip}
+                            aria-pressed={b.pressed}
+                            onclick={handleBarClick}
+                        >
+                            <span class="plot">
+                                <span class={b.barClass} style={b.barStyle}>
+                                    <span class="bar-value">{b.value}</span>
+                                </span>
+                            </span>
+                            <span class="bar-label">{b.year}</span>
+                        </button>
                     </template>
-                </svg>
+                </div>
 
                 <div class="split">
                     <section>
-                        <h3 class="section-label">Where it goes</h3>
+                        <h3 class="section-label">Where it goes · {scopeLabel}</h3>
+                        <template lwc:if={noDetail}>
+                            <p class="none">No gifts in this year.</p>
+                        </template>
                         <div class="stack" role="img" aria-label="Giving by program">
                             <template for:each={programs} for:item="p">
                                 <span key={p.key} class="segment" style={p.segmentStyle} title={p.label}></span>
@@ -53,7 +61,7 @@
                         </ul>
                     </section>
                     <section>
-                        <h3 class="section-label">How they give</h3>
+                        <h3 class="section-label">How they give · {scopeLabel}</h3>
                         <ul class="methods">
                             <template for:each={methods} for:item="m">
                                 <li key={m.key}>

@@ -14,9 +14,9 @@ jest.mock(
 const flush = () => Promise.resolve();
 const ITEMS = [
     {
-        recordId: '00U000000000001',
-        kind: 'event',
-        title: 'Lunch',
+        recordId: '00T000000000002',
+        kind: 'call',
+        title: 'Follow-up call',
         body: '',
         who: 'Dana',
         occurredAt: '2026-12-20T18:00:00.000Z',
@@ -72,7 +72,7 @@ describe('c-donor-timeline', () => {
         expect(el.shadowRoot.querySelectorAll('li.entry')).toHaveLength(4);
         expect(el.shadowRoot.querySelectorAll('.upcoming')).toHaveLength(1);
         const icons = [...el.shadowRoot.querySelectorAll('lightning-icon')].map((i) => i.iconName);
-        expect(icons).toEqual(['standard:event', 'standard:log_a_call', 'standard:case', 'standard:opportunity']);
+        expect(icons).toEqual(['standard:log_a_call', 'standard:log_a_call', 'standard:case', 'standard:opportunity']);
     });
 
     it('filters by channel', async () => {
@@ -81,7 +81,7 @@ describe('c-donor-timeline', () => {
         await flush();
 
         const buttons = [...el.shadowRoot.querySelectorAll('lightning-button')];
-        expect(buttons.map((b) => b.label)).toEqual(['All (4)', 'Calls (1)', 'Meetings (1)', 'Cases (1)', 'Gifts (1)']);
+        expect(buttons.map((b) => b.label)).toEqual(['All (4)', 'Calls (2)', 'Cases (1)', 'Gifts (1)']);
 
         buttons.find((b) => b.dataset.key === 'case').click();
         await flush();

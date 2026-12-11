@@ -59,7 +59,7 @@ export default class Donor360Header extends LightningElement {
         }
     }
 
-    @wire(getGivingSummary, { contactId: '$recordId' })
+    @wire(getGivingSummary, { recordId: '$recordId' })
     wiredSummary({ data, error }) {
         if (data) {
             this.summary = data;

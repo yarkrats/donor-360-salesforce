@@ -39,6 +39,8 @@ public with sharing class Donor360Controller {
         public List<Bucket> byMethod = new List<Bucket>();
         @AuraEnabled
         public List<Bucket> byProgram = new List<Bucket>();
+        @AuraEnabled
+        public List<YearDetail> byYearDetail = new List<YearDetail>();
     }
 
     public class Gift {
@@ -74,9 +76,26 @@ public with sharing class Donor360Controller {
         }
     }
 
+    /** Program and payment-method split for one year, so the chart can filter when a bar is clicked. */
+    public class YearDetail {
+        @AuraEnabled
+        public String label;
+        @AuraEnabled
+        public List<Bucket> byMethod = new List<Bucket>();
+        @AuraEnabled
+        public List<Bucket> byProgram = new List<Bucket>();
+    }
+
+    /**
+     * Giving totals for a donor (Contact) or a whole household (Account).
+     * A household's numbers are the sum of every gift recorded against it.
+     */
     @AuraEnabled(cacheable=true)
-    public static GivingSummary getGivingSummary(Id contactId) {
+    public static GivingSummary getGivingSummary(Id recordId) {
         GivingSummary summary = new GivingSummary();
+        Boolean isHousehold = recordId != null && recordId.getSobjectType() == Account.SObjectType;
+        Id contactId = isHousehold ? null : recordId;
+        Id accountId = isHousehold ? recordId : null;
         Integer thisYear = Date.today().year();
 
         Map<Integer, Bucket> years = new Map<Integer, Bucket>();
@@ -85,12 +104,20 @@ public with sharing class Donor360Controller {
         }
         Map<String, Bucket> methods = new Map<String, Bucket>();
         Map<String, Bucket> programs = new Map<String, Bucket>();
+        Map<Integer, Map<String, Bucket>> yearMethods = new Map<Integer, Map<String, Bucket>>();
+        Map<Integer, Map<String, Bucket>> yearPrograms = new Map<Integer, Map<String, Bucket>>();
         Set<Integer> yearsWithGifts = new Set<Integer>();
 
         for (Opportunity o : [
             SELECT Id, Amount, CloseDate, Payment_Method__c, Program__r.Name, Program__r.Color__c
             FROM Opportunity
-            WHERE Primary_Contact__c = :contactId AND IsWon = TRUE AND Amount != NULL
+            WHERE
+                ((Primary_Contact__c = :contactId
+                AND Primary_Contact__c != NULL)
+                OR (AccountId = :accountId
+                AND AccountId != NULL))
+                AND IsWon = TRUE
+                AND Amount != NULL
             WITH USER_MODE
             ORDER BY CloseDate DESC
         ]) {
@@ -113,13 +140,19 @@ public with sharing class Donor360Controller {
             if (years.containsKey(y)) {
                 years.get(y).amount += o.Amount;
             }
-            add(methods, o.Payment_Method__c == null ? 'Other' : o.Payment_Method__c, null, o.Amount);
-            add(
-                programs,
-                o.Program__r == null ? 'Unrestricted' : o.Program__r.Name,
-                o.Program__r == null ? null : o.Program__r.Color__c,
-                o.Amount
-            );
+            String method = o.Payment_Method__c == null ? 'Other' : o.Payment_Method__c;
+            String program = o.Program__r == null ? 'Unrestricted' : o.Program__r.Name;
+            String color = o.Program__r == null ? null : o.Program__r.Color__c;
+            add(methods, method, null, o.Amount);
+            add(programs, program, color, o.Amount);
+            if (years.containsKey(y)) {
+                if (!yearMethods.containsKey(y)) {
+                    yearMethods.put(y, new Map<String, Bucket>());
+                    yearPrograms.put(y, new Map<String, Bucket>());
+                }
+                add(yearMethods.get(y), method, null, o.Amount);
+                add(yearPrograms.get(y), program, color, o.Amount);
+            }
         }
 
         if (summary.giftCount > 0) {
@@ -134,6 +167,15 @@ public with sharing class Donor360Controller {
         summary.byYear = years.values();
         summary.byMethod = sortByAmount(methods.values());
         summary.byProgram = sortByAmount(programs.values());
+        for (Integer yr : years.keySet()) {
+            YearDetail d = new YearDetail();
+            d.label = String.valueOf(yr);
+            if (yearMethods.containsKey(yr)) {
+                d.byMethod = sortByAmount(yearMethods.get(yr).values());
+                d.byProgram = sortByAmount(yearPrograms.get(yr).values());
+            }
+            summary.byYearDetail.add(d);
+        }
         return summary;
     }
 
@@ -212,16 +254,7 @@ public with sharing class Donor360Controller {
                 : t.CreatedDate;
             items.add(new TimelineItem(t.Id, kind, t.Subject, t.Description, t.Owner.Name, at));
         }
-        for (Event e : [
-            SELECT Id, Subject, Description, StartDateTime, Owner.Name
-            FROM Event
-            WHERE WhoId = :contactId
-            WITH USER_MODE
-            ORDER BY StartDateTime DESC
-            LIMIT :lim
-        ]) {
-            items.add(new TimelineItem(e.Id, 'event', e.Subject, e.Description, e.Owner.Name, e.StartDateTime));
-        }
+        // Meetings (Events) are left out of this timeline by design.
         for (Case c : [
             SELECT Id, CaseNumber, Subject, Description, Status, Origin, CreatedDate, Owner.Name
             FROM Case
@@ -352,7 +385,11 @@ public with sharing class Donor360Controller {
     }
 
     @AuraEnabled(cacheable=true)
-    public static Graph getRelationshipGraph(Id contactId) {
+    public static Graph getRelationshipGraph(Id recordId) {
+        if (recordId != null && recordId.getSobjectType() == Account.SObjectType) {
+            return getHouseholdGraph(recordId);
+        }
+        Id contactId = recordId;
         Graph g = new Graph();
         Set<Id> seen = new Set<Id>();
 
@@ -397,6 +434,47 @@ public with sharing class Donor360Controller {
                 g.edges.add(new GraphEdge(donor.Id, r.Related_Account__c, r.Type__c));
                 seen.add(r.Related_Account__c);
             }
+        }
+        return g;
+    }
+
+    /**
+     * Household view: the household on top, its members below it, and the
+     * organizations those members are connected to below them.
+     */
+    private static Graph getHouseholdGraph(Id accountId) {
+        Graph g = new Graph();
+        Account household = [SELECT Id, Name FROM Account WHERE Id = :accountId WITH USER_MODE];
+        g.nodes.add(new GraphNode(household.Id, household.Name, 'Household', 'household'));
+
+        Map<Id, Contact> members = new Map<Id, Contact>(
+            [
+                SELECT Id, Name, Donor_Segment__c
+                FROM Contact
+                WHERE AccountId = :accountId
+                WITH USER_MODE
+                ORDER BY Birthdate ASC NULLS LAST, Name
+            ]
+        );
+        for (Contact c : members.values()) {
+            g.nodes.add(new GraphNode(c.Id, c.Name, c.Donor_Segment__c, 'person'));
+            g.edges.add(new GraphEdge(household.Id, c.Id, 'Member'));
+        }
+
+        Set<Id> seen = new Set<Id>{ household.Id };
+        seen.addAll(members.keySet());
+        for (Donor_Relationship__c r : [
+            SELECT Contact__c, Type__c, Related_Account__c, Related_Account__r.Name
+            FROM Donor_Relationship__c
+            WHERE Contact__c IN :members.keySet() AND Related_Account__c != NULL
+            WITH USER_MODE
+            ORDER BY Type__c
+        ]) {
+            if (!seen.contains(r.Related_Account__c)) {
+                g.nodes.add(new GraphNode(r.Related_Account__c, r.Related_Account__r.Name, r.Type__c, 'organization'));
+                seen.add(r.Related_Account__c);
+            }
+            g.edges.add(new GraphEdge(r.Contact__c, r.Related_Account__c, r.Type__c));
         }
         return g;
     }

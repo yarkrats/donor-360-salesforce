@@ -1,0 +1,122 @@
+<template>
+    <div class="page">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">My Work</p>
+                <h1 class="title">{greeting}</h1>
+                <p class="subtitle">Your phone, email and chat cases, and what's due next.</p>
+            </div>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh"
+                variant="border-inverse"
+                onclick={handleRefresh}
+            ></lightning-button-icon>
+        </header>
+        <ul class="kpis">
+            <template for:each={kpis} for:item="k">
+                <li key={k.key} class="kpi">
+                    <span class="kpi-label">{k.label}</span>
+                    <span class="kpi-value">{k.value}</span>
+                </li>
+            </template>
+        </ul>
+
+        <template lwc:if={error}>
+            <p class="slds-text-color_error slds-p-around_medium">{error}</p>
+        </template>
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative loading">
+                <lightning-spinner alternative-text="Loading my work" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <div class="columns">
+            <lightning-card title="My cases" icon-name="standard:case" class="cases">
+                <div class="slds-p-horizontal_medium">
+                    <div class="toolbar">
+                        <lightning-radio-group
+                            name="view"
+                            label="Show"
+                            variant="label-hidden"
+                            type="button"
+                            options={viewOptions}
+                            value={view}
+                            onchange={handleView}
+                        ></lightning-radio-group>
+                        <div class="channels">
+                            <template for:each={channelButtons} for:item="ch">
+                                <lightning-button
+                                    key={ch.key}
+                                    data-key={ch.key}
+                                    label={ch.label}
+                                    icon-name={ch.icon}
+                                    variant={ch.variant}
+                                    onclick={handleChannel}
+                                ></lightning-button>
+                            </template>
+                        </div>
+                        <lightning-input
+                            type="search"
+                            label="Search cases"
+                            variant="label-hidden"
+                            placeholder="Search subject, donor or number"
+                            onchange={handleSearch}
+                            class="search"
+                        ></lightning-input>
+                    </div>
+                    <template lwc:if={noCases}>
+                        <div class="empty">Nothing here. Nice work.</div>
+                    </template>
+                    <ul class="case-list">
+                        <template for:each={visibleCases} for:item="c">
+                            <li key={c.id} class="case">
+                                <lightning-icon
+                                    icon-name={c.icon}
+                                    size="small"
+                                    class="channel-icon"
+                                    alternative-text={c.channel}
+                                ></lightning-icon>
+                                <div class="case-body">
+                                    <div class="row">
+                                        <a href="#" data-id={c.id} onclick={handleOpen} class="case-subject"
+                                            >{c.subject}</a
+                                        >
+                                        <span class={c.priorityClass}>{c.priority}</span>
+                                        <span class="pill">{c.status}</span>
+                                    </div>
+                                    <p class="meta">
+                                        #{c.caseNumber} · {c.channel} ·
+                                        <a href="#" data-id={c.contactId} onclick={handleOpen}>{c.contactName}</a>
+                                        · {c.when}
+                                    </p>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </lightning-card>
+
+            <lightning-card title="My tasks" icon-name="standard:task" class="tasks">
+                <div class="slds-p-horizontal_medium">
+                    <template lwc:if={noTasks}>
+                        <div class="empty">No open tasks.</div>
+                    </template>
+                    <ul class="task-list">
+                        <template for:each={tasks} for:item="t">
+                            <li key={t.id} class="task">
+                                <a href="#" data-id={t.id} onclick={handleOpen} class="case-subject">{t.subject}</a>
+                                <p class={t.dueClass}>
+                                    {t.due}
+                                    <template lwc:if={t.whoName}>
+                                        · <a href="#" data-id={t.whoId} onclick={handleOpen}>{t.whoName}</a>
+                                    </template>
+                                </p>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+</template>

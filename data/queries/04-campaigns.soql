@@ -1,1 +1,1 @@
-SELECT Id, Name, Type, Status, IsActive, StartDate, EndDate, Event_Type__c, Program__c FROM Campaign WHERE Name IN ('Spring Gala','Bay-to-Breakers Charity Run','Year-End Appeal','Food Bank Sort: Volunteer Day','Salon Dinner for Donors','Year-End Donor Reception')
+SELECT Id, Name, Type, Status, IsActive, StartDate, EndDate, Event_Type__c, Program__c FROM Campaign WHERE Name IN ('Spring Gala','Bay-to-Breakers Charity Run','Year-End Appeal','Food Bank Sort: Volunteer Day','Salon Dinner for Donors','Year-End Donor Reception','Spring Impact Mailer')

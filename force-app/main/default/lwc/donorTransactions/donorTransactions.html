@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Transactions" icon-name="standard:partner_fund_allocation">
+        <div slot="actions">
+            <lightning-combobox
+                label="Status"
+                variant="label-hidden"
+                value={statusFilter}
+                options={statusOptions}
+                onchange={handleStatus}
+                class="status"
+            ></lightning-combobox>
+        </div>
+        <div class="slds-p-horizontal_medium">
+            <p class="sample">
+                <lightning-icon icon-name="utility:info" size="xx-small"></lightning-icon>
+                Sample data. These rows will come from the payments API.
+            </p>
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative loading">
+                    <lightning-spinner alternative-text="Loading transactions" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <ul class="tiles">
+                <template for:each={tiles} for:item="t">
+                    <li key={t.key} class="tile">
+                        <span class="tile-label">{t.label}</span>
+                        <span class="tile-value">{t.value}</span>
+                    </li>
+                </template>
+            </ul>
+            <div class="table">
+                <lightning-datatable
+                    key-field="id"
+                    data={visibleRows}
+                    columns={columns}
+                    hide-checkbox-column
+                    column-widths-mode="auto"
+                ></lightning-datatable>
+            </div>
+        </div>
+    </lightning-card>
+</template>

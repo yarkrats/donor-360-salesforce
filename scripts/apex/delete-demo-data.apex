@@ -15,7 +15,8 @@ List<String> demoCampaignNames = new List<String>{
     'Year-End Appeal',
     'Food Bank Sort: Volunteer Day',
     'Salon Dinner for Donors',
-    'Year-End Donor Reception'
+    'Year-End Donor Reception',
+    'Spring Impact Mailer'
 };
 List<String> demoProgramNames = new List<String>{
     'Clean Water Initiative',

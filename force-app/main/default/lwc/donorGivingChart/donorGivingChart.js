@@ -2,22 +2,20 @@ import { LightningElement, api, wire } from 'lwc';
 import getGivingSummary from '@salesforce/apex/Donor360Controller.getGivingSummary';
 import { formatCurrency, formatCompactCurrency, PALETTE, reduceErrors } from 'c/donor360Utils';
 
-// Chart geometry (SVG user units; the SVG scales to its container).
-const WIDTH = 560;
-const HEIGHT = 220;
-const PAD_TOP = 24;
-const PAD_BOTTOM = 28;
-const BAR_GAP = 14;
-
+/**
+ * Giving by year (click a bar to focus on that year), where the money goes and how they give.
+ * Works on a Contact (one donor) or an Account (the whole household).
+ * Bars are plain HTML/CSS, so text never stretches when the column is resized.
+ */
 export default class DonorGivingChart extends LightningElement {
     @api recordId;
     @api title = 'Giving history';
 
     summary;
     error;
-    viewBox = `0 0 ${WIDTH} ${HEIGHT}`;
+    selectedYear;
 
-    @wire(getGivingSummary, { contactId: '$recordId' })
+    @wire(getGivingSummary, { recordId: '$recordId' })
     wired({ data, error }) {
         if (data) {
             this.summary = data;
@@ -43,38 +41,57 @@ export default class DonorGivingChart extends LightningElement {
             return [];
         }
         const max = Math.max(...years.map((y) => y.amount), 1);
-        const slot = WIDTH / years.length;
-        const barWidth = slot - BAR_GAP;
-        const plotHeight = HEIGHT - PAD_TOP - PAD_BOTTOM;
         const peak = years.reduce((a, b) => (b.amount > a.amount ? b : a), years[0]);
         return years.map((y, i) => {
-            const h = Math.max(y.amount > 0 ? 3 : 0, (y.amount / max) * plotHeight);
-            const x = i * slot + BAR_GAP / 2;
-            const top = HEIGHT - PAD_BOTTOM - h;
+            const pct = y.amount > 0 ? Math.max(2, (y.amount / max) * 100) : 0;
+            const classes = ['bar'];
+            if (y === peak && y.amount > 0) {
+                classes.push('bar_peak');
+            }
+            if (this.selectedYear === y.label) {
+                classes.push('bar_selected');
+            } else if (this.selectedYear) {
+                classes.push('bar_dim');
+            }
             return {
                 key: y.label,
-                x,
-                y: top,
-                width: barWidth,
-                height: h,
-                cx: x + barWidth / 2,
-                labelY: HEIGHT - 8,
-                valueY: Math.max(top - 6, 12),
                 year: y.label,
                 value: y.amount > 0 ? formatCompactCurrency(y.amount) : '',
-                tooltip: `${y.label}: ${formatCurrency(y.amount)}`,
-                cls: y === peak && y.amount > 0 ? 'bar bar_peak' : 'bar',
-                style: `animation-delay: ${i * 60}ms`
+                tooltip: `${y.label}: ${formatCurrency(y.amount)}. Click to see this year only.`,
+                columnClass: this.selectedYear === y.label ? 'column column_selected' : 'column',
+                barClass: classes.join(' '),
+                barStyle: `height: ${pct}%; animation-delay: ${i * 50}ms;`,
+                pressed: this.selectedYear === y.label ? 'true' : 'false'
             };
         });
     }
 
-    get programs() {
+    /** Buckets for the selected year, or all time. */
+    get detail() {
         if (!this.summary) {
-            return [];
+            return { byProgram: [], byMethod: [] };
         }
-        const total = this.summary.byProgram.reduce((sum, p) => sum + p.amount, 0) || 1;
-        return this.summary.byProgram.map((p, i) => {
+        if (this.selectedYear) {
+            const d = (this.summary.byYearDetail || []).find((x) => x.label === this.selectedYear);
+            if (d) {
+                return d;
+            }
+        }
+        return this.summary;
+    }
+
+    get scopeLabel() {
+        return this.selectedYear ? `in ${this.selectedYear}` : 'all time';
+    }
+
+    get hasSelection() {
+        return !!this.selectedYear;
+    }
+
+    get programs() {
+        const list = this.detail.byProgram || [];
+        const total = list.reduce((sum, p) => sum + p.amount, 0) || 1;
+        return list.map((p, i) => {
             const color = p.color || PALETTE[i % PALETTE.length];
             const pct = (p.amount / total) * 100;
             return {
@@ -89,15 +106,26 @@ export default class DonorGivingChart extends LightningElement {
     }
 
     get methods() {
-        if (!this.summary) {
-            return [];
-        }
-        const max = Math.max(...this.summary.byMethod.map((m) => m.amount), 1);
-        return this.summary.byMethod.map((m) => ({
+        const list = this.detail.byMethod || [];
+        const max = Math.max(...list.map((m) => m.amount), 1);
+        return list.map((m) => ({
             key: m.label,
             label: m.label,
             amount: formatCompactCurrency(m.amount),
             barStyle: `width: ${(m.amount / max) * 100}%;`
         }));
+    }
+
+    get noDetail() {
+        return this.programs.length === 0;
+    }
+
+    handleBarClick(event) {
+        const year = event.currentTarget.dataset.year;
+        this.selectedYear = this.selectedYear === year ? undefined : year;
+    }
+
+    handleClear() {
+        this.selectedYear = undefined;
     }
 }

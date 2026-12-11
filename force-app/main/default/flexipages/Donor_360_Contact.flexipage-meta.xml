@@ -20,10 +20,10 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>tabs</name>
-                    <value>Facet-44</value>
+                    <value>Facet-56</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
-                <identifier>flexipage_tabset_45</identifier>
+                <identifier>flexipage_tabset_57</identifier>
             </componentInstance>
         </itemInstances>
         <name>main</name>
@@ -37,17 +37,121 @@
                     <value>Relationships</value>
                 </componentInstanceProperties>
                 <componentName>donorRelationshipGraph</componentName>
-                <identifier>c_donorRelationshipGraph_46</identifier>
+                <identifier>c_donorRelationshipGraph_58</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentName>runtime_sales_activities:activityPanel</componentName>
-                <identifier>runtime_sales_activities_activityPanel_47</identifier>
+                <identifier>runtime_sales_activities_activityPanel_59</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>
         <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>daysToShow</name>
+                    <value>120</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>earliestRange</name>
+                    <value>3</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>iconStyle</name>
+                    <value>Circular</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>latestRange</name>
+                    <value>0.5</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>preferredHeight</name>
+                    <value>4 - Big</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showToday</name>
+                    <value>Blue</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>timelineParent</name>
+                    <value>Default_Picklist_Value</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>timelineTitle</name>
+                    <value>Interactions</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>zoomTo</name>
+                    <value>Current Date</value>
+                </componentInstanceProperties>
+                <componentName>bmpyrckt:timeline</componentName>
+                <identifier>bmpyrckt_timeline_2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-4</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>hideRecurringGifts</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxItems</name>
+                    <value>40</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Every touchpoint</value>
+                </componentInstanceProperties>
+                <componentName>donorTimeline</componentName>
+                <identifier>c_donorTimeline_3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-6</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>active</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-4</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Timeline</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_5</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-6</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Cards</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-8</name>
+        <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
@@ -100,7 +204,7 @@
                 <identifier>RecordNPS_Category__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-7</name>
+        <name>Facet-15</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -154,7 +258,7 @@
                 <identifier>RecordIncome_Band__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-9</name>
+        <name>Facet-17</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -162,23 +266,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-7</value>
+                    <value>Facet-15</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_8</identifier>
+                <identifier>flexipage_column_16</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-9</value>
+                    <value>Facet-17</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_10</identifier>
+                <identifier>flexipage_column_18</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-11</name>
+        <name>Facet-19</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -222,7 +326,7 @@
                 <identifier>RecordHomePhoneField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-13</name>
+        <name>Facet-21</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -260,13 +364,13 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.OwnerId</fieldItem>
                 <identifier>RecordOwnerIdField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-15</name>
+        <name>Facet-23</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -274,23 +378,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-13</value>
+                    <value>Facet-21</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_14</identifier>
+                <identifier>flexipage_column_22</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-15</value>
+                    <value>Facet-23</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_16</identifier>
+                <identifier>flexipage_column_24</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-17</name>
+        <name>Facet-25</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -304,7 +408,7 @@
                 <identifier>RecordRecurring_Amount__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-19</name>
+        <name>Facet-27</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -318,7 +422,7 @@
                 <identifier>RecordRecurring_Cadence__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-21</name>
+        <name>Facet-29</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -326,23 +430,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-19</value>
+                    <value>Facet-27</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_20</identifier>
+                <identifier>flexipage_column_28</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-21</value>
+                    <value>Facet-29</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_22</identifier>
+                <identifier>flexipage_column_30</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-23</name>
+        <name>Facet-31</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -356,7 +460,7 @@
                 <identifier>RecordSentiment_Score__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-25</name>
+        <name>Facet-33</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -370,7 +474,7 @@
                 <identifier>RecordVolunteer_Hours__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-27</name>
+        <name>Facet-35</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -378,23 +482,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-25</value>
+                    <value>Facet-33</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_26</identifier>
+                <identifier>flexipage_column_34</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-27</value>
+                    <value>Facet-35</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column_28</identifier>
+                <identifier>flexipage_column_36</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-29</name>
+        <name>Facet-37</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -405,28 +509,38 @@
                     <value>Giving history</value>
                 </componentInstanceProperties>
                 <componentName>donorGivingChart</componentName>
-                <identifier>c_donorGivingChart_2</identifier>
+                <identifier>c_donorGivingChart_10</identifier>
             </componentInstance>
         </itemInstances>
+        <name>Facet-40</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>hideRecurringGifts</name>
-                    <value>true</value>
+                    <name>tabs</name>
+                    <value>Facet-8</value>
                 </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>maxItems</name>
-                    <value>40</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Every touchpoint</value>
-                </componentInstanceProperties>
-                <componentName>donorTimeline</componentName>
-                <identifier>c_donorTimeline_3</identifier>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>flexipage_tabset_9</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-32</name>
+        <name>Facet-42</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>maxRows</name>
+                    <value>100</value>
+                </componentInstanceProperties>
+                <componentName>donorTransactions</componentName>
+                <identifier>c_donorTransactions_11</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-44</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -437,20 +551,20 @@
                     <value>10</value>
                 </componentInstanceProperties>
                 <componentName>donor360Cases</componentName>
-                <identifier>c_donor360Cases_4</identifier>
+                <identifier>c_donor360Cases_12</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-34</name>
+        <name>Facet-46</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentName>donor360Programs</componentName>
-                <identifier>c_donor360Programs_5</identifier>
+                <identifier>c_donor360Programs_13</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-36</name>
+        <name>Facet-48</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -461,10 +575,10 @@
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentName>donor360Addresses</componentName>
-                <identifier>c_donor360Addresses_6</identifier>
+                <identifier>c_donor360Addresses_14</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-38</name>
+        <name>Facet-50</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -472,7 +586,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-11</value>
+                    <value>Facet-19</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -483,14 +597,14 @@
                     <value>Donor Profile</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection_12</identifier>
+                <identifier>flexipage_fieldSection_20</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-17</value>
+                    <value>Facet-25</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -501,14 +615,14 @@
                     <value>Contact Information</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection_18</identifier>
+                <identifier>flexipage_fieldSection_26</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-23</value>
+                    <value>Facet-31</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -519,7 +633,7 @@
                     <value>Sustainer</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection_24</identifier>
+                <identifier>flexipage_fieldSection_32</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Recurring_Amount__c}</leftValue>
@@ -533,7 +647,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-29</value>
+                    <value>Facet-37</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -544,20 +658,20 @@
                     <value>Engagement</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection_30</identifier>
+                <identifier>flexipage_fieldSection_38</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-40</name>
+        <name>Facet-52</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
                 <componentName>force:relatedListContainer</componentName>
-                <identifier>force_relatedListContainer_31</identifier>
+                <identifier>force_relatedListContainer_39</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-42</name>
+        <name>Facet-54</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -569,67 +683,11 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-32</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Donor 360</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab_33</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-34</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Cases</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab_35</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-36</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Programs</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab_37</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-38</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Addresses</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab_39</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
                     <value>Facet-40</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Standard.Tab.detail</value>
+                    <value>Giving</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab_41</identifier>
@@ -643,13 +701,97 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Standard.Tab.relatedLists</value>
+                    <value>Interactions</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab_43</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-44</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-44</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Transactions</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_45</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-46</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Cases</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_47</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-48</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Campaigns</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_49</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-50</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Addresses</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_51</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-52</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Standard.Tab.detail</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_53</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-54</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Standard.Tab.relatedLists</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab_55</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-56</name>
         <type>Facet</type>
     </flexiPageRegions>
     <masterLabel>Donor 360 Contact</masterLabel>

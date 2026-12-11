@@ -36,6 +36,7 @@ if ($assigned -gt 0) {
 if ($Seed) {
     Invoke-Sf apex run --file scripts/apex/seed-demo-data.apex --target-org $TargetOrg
     Invoke-Sf apex run --file scripts/apex/seed-panels-data.apex --target-org $TargetOrg
+    Invoke-Sf apex run --file scripts/apex/seed-console-data.apex --target-org $TargetOrg
 }
 
 Write-Host "`nDone. Open the app with: sf org open --path lightning/app/c__Donor_360 --target-org $TargetOrg" -ForegroundColor Green
