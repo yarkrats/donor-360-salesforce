@@ -43,10 +43,12 @@ The presenter's org already has Donor 360 deployed (see README quick start).
 
 ## 2. Tour the finished thing (5 min, presenter)
 
-Open **Donor 360 app → Contacts → Eleanor Whitfield**.
+Open **Service Console Experiment app**. It lands on **My Work**. Then go to **Contacts → Eleanor Whitfield**.
 
 - Header: identity, NPS badge (a **formula field**, no code), health ring, giving KPIs.
-- *Donor 360* tab: giving chart and unified timeline (**LWC + Apex**).
+- *Giving* tab: giving chart; click a year to filter it (**LWC + Apex**).
+- *Interactions* tab: an **open-source package** (Time Warp) configured with custom metadata, next to our own filterable cards.
+- Open her household (Accounts → Whitfield Household): the Account page reuses the same components.
 - *Details* tab: **Dynamic Forms**. Open Marcus Reyes: the *Sustainer* section shows because of a **visibility rule**, also no code.
 - Sidebar: relationship graph (LWC); click a node to jump to that record.
 - Switch the page to `Donor 360 Contact (Standard)` in App Builder to show the **zero-code** version. Ask: "How much of this would you have hand-built?"
@@ -62,9 +64,12 @@ cd donor-360-salesforce
 # Log in to YOUR Developer Edition org. A browser opens.
 sf org login web --alias donor360 --set-default
 
-# Push the project to your org (the first deploy also runs Apex tests)
+# Install the open-source timeline package, then push the project
+# (the first deploy also runs Apex tests)
+sf package install --package 04tIg0000004fiDIAQ --wait 20 --no-prompt --security-type AllUsers
 sf project deploy start --manifest manifest/package.xml --test-level RunLocalTests
 sf org assign permset --name Donor_360
+sf org assign permset --name bmpyrckt__Timeline_User
 sf apex run --file scripts/apex/seed-demo-data.apex
 sf org open --path lightning/app/c__Donor_360
 ```
@@ -143,4 +148,5 @@ Now go the other way. An admin changes the page in the browser, and we bring tha
 | Components show "No access" or blank | `sf org assign permset --name Donor_360` |
 | Seed script fails on Campaign | Tick **Marketing User** on your user |
 | Apex test coverage error | Deploy with `--test-level RunLocalTests` so `Donor360ControllerTest` runs |
-| Contact doesn't open on the Donor 360 page | Make sure you're in the **Donor 360** app; the page is the app default there |
+| Contact doesn't open on the Donor 360 page | Make sure you're in the **Service Console Experiment** app; the page is the app default there |
+| Deploy says `bmpyrckt:timeline` or `bmpyrckt__Timeline_Configuration__mdt` doesn't exist | Install Time Warp first (the `sf package install` line above) |

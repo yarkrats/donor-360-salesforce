@@ -18,6 +18,17 @@ function Invoke-Sf {
     if ($LASTEXITCODE -ne 0) { throw "sf $($args[0]) $($args[1]) $($args[2]) failed (exit $LASTEXITCODE)" }
 }
 
+# 0. Install Time Warp (open-source timeline-lwc, namespace bmpyrckt) if it isn't there yet.
+#    The Contact page's Interactions tab uses its timeline component.
+$TimeWarp = "04tIg0000004fiDIAQ"   # Time Warp v1.15
+$twQuery = "SELECT Id FROM InstalledSubscriberPackage WHERE SubscriberPackage.NamespacePrefix = 'bmpyrckt'"
+$twCount = (& sf data query --use-tooling-api --query $twQuery --target-org $TargetOrg --json | ConvertFrom-Json).result.totalSize
+if ($twCount -gt 0) {
+    Write-Host "`nTime Warp is already installed." -ForegroundColor Green
+} else {
+    Invoke-Sf package install --package $TimeWarp --wait 20 --no-prompt --security-type AllUsers --target-org $TargetOrg
+}
+
 # 1. Deploy all metadata in the manifest. Orgs that count as production (Developer
 #    Edition included) require the Apex tests to pass with 75% coverage.
 Invoke-Sf project deploy start --manifest manifest/package.xml --test-level RunLocalTests --wait 30 --target-org $TargetOrg
@@ -31,6 +42,8 @@ if ($assigned -gt 0) {
 } else {
     Invoke-Sf org assign permset --name Donor_360 --target-org $TargetOrg
 }
+# Time Warp's own permission set. Ignore the error if it's already assigned.
+& sf org assign permset --name bmpyrckt__Timeline_User --target-org $TargetOrg 2>$null | Out-Null
 
 # 3. Optional demo data.
 if ($Seed) {
