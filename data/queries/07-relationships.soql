@@ -1,0 +1,1 @@
+SELECT Id, Contact__c, Related_Contact__c, Related_Account__c, Type__c, Notes__c FROM Donor_Relationship__c WHERE Contact__r.Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

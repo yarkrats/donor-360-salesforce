@@ -1,0 +1,1 @@
+SELECT Id, Contact__c, Program__c, Role__c, Start_Date__c, Status__c FROM Program_Enrollment__c WHERE Contact__r.Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

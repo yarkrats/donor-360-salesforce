@@ -1,0 +1,1 @@
+SELECT Id, Name, AccountId, Primary_Contact__c, Program__c, Amount, CloseDate, StageName, Gift_Type__c, Payment_Method__c FROM Opportunity WHERE Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

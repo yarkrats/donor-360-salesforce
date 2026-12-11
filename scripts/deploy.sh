@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Deploy the Donor 360 app to an org, give yourself access, and optionally load demo data.
+#   ./scripts/deploy.sh                 # deploy to the org with alias donor360
+#   ./scripts/deploy.sh myorg --seed    # deploy to "myorg" and load demo data
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ORG="${1:-donor360}"
+SEED="${2:-}"
+
+run() { echo; echo "> sf $*"; sf "$@"; }
+
+# 1. Deploy all metadata in the manifest (Developer Edition requires Apex tests to pass).
+run project deploy start --manifest manifest/package.xml --test-level RunLocalTests --wait 30 --target-org "$ORG"
+
+# 2. Assign the permission set. A second run says it's already assigned; that's fine.
+run org assign permset --name Donor_360 --target-org "$ORG" || echo "(Already assigned, or see the message above.)"
+
+# 3. Optional demo data.
+if [ "$SEED" = "--seed" ]; then
+  run apex run --file scripts/apex/seed-demo-data.apex --target-org "$ORG"
+  run apex run --file scripts/apex/seed-panels-data.apex --target-org "$ORG"
+fi
+
+echo; echo "Done. Open the app with: sf org open --path lightning/app/c__Donor_360 --target-org $ORG"

@@ -1,0 +1,1 @@
+SELECT Id, Name, Focus_Area__c, Color__c FROM Program__c WHERE Name IN ('Clean Water Initiative','Girls Who Lead: Education','Disaster Relief Fund','Food Security Program','Capital Campaign 2030')

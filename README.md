@@ -37,6 +37,22 @@ sf org open --path lightning/app/c__Donor_360
 
 Open **Contacts → Eleanor Whitfield** (major donor) or **Marcus Reyes** (lapsing sustainer).
 
+## Scripts
+
+Each script has a PowerShell version for Windows and a bash version for Mac/Linux. All take the org alias (default `donor360`).
+
+| Script | What it does |
+| --- | --- |
+| `scripts/deploy.ps1 [-Seed]` / `deploy.sh [org] [--seed]` | Deploy everything in the manifest (runs Apex tests) and assign the permission set; `-Seed` also runs the Apex seed scripts |
+| `scripts/retrieve.ps1 [-Metadata Type:Name]` / `retrieve.sh [org] [Type:Name]` | Pull metadata down from the org and show what changed compared with Git |
+| `scripts/data-export.ps1` / `data-export.sh` | Export the demo records to `data/demo` (JSON + plan) using the queries in `data/queries` |
+| `scripts/data-import.ps1 [-Reset]` / `data-import.sh [org] [--reset]` | Import `data/demo` into an org; `-Reset` first deletes existing demo records |
+| `scripts/apex/delete-demo-data.apex` | Deletes all demo records (used by `-Reset`) |
+
+Two ways to load demo data: the **Apex seed scripts** (dates move with today, includes activities) or **data import** (an exact copy of an exported org; good for showing `sf data` commands).
+
+On Windows, if PowerShell blocks the scripts, run them as `powershell -ExecutionPolicy Bypass -File scripts\deploy.ps1`.
+
 ## Project layout
 
 ```
