@@ -4,7 +4,7 @@ private class Donor360ControllerTest {
     static void makeData() {
         // The controller queries WITH USER_MODE, so the running user needs the
         // Donor 360 permission set (field-level security) just like a real agent.
-        grantDonor360Access();
+        Donor360TestUsers.agent();
 
         Account household = new Account(Name = 'Test Household');
         Account employer = new Account(Name = 'Test University');
@@ -61,22 +61,6 @@ private class Donor360ControllerTest {
         insert new CampaignMember(CampaignId = gala.Id, ContactId = donor.Id, Status = 'Sent');
     }
 
-    static void grantDonor360Access() {
-        Id psId = [SELECT Id FROM PermissionSet WHERE Name = 'Donor_360' LIMIT 1].Id;
-        Boolean assigned = ![
-                SELECT Id
-                FROM PermissionSetAssignment
-                WHERE AssigneeId = :UserInfo.getUserId() AND PermissionSetId = :psId
-            ]
-            .isEmpty();
-        if (!assigned) {
-            // runAs avoids MIXED_DML_OPERATION (setup + non-setup DML in one transaction)
-            System.runAs(new User(Id = UserInfo.getUserId())) {
-                insert new PermissionSetAssignment(AssigneeId = UserInfo.getUserId(), PermissionSetId = psId);
-            }
-        }
-    }
-
     static Opportunity gift(Id contactId, Id accountId, Id programId, Decimal amount, Date d, String method) {
         return new Opportunity(
             Name = 'Gift ' + amount,
@@ -96,70 +80,78 @@ private class Donor360ControllerTest {
 
     @IsTest
     static void givingSummaryRollsUpGifts() {
-        Test.startTest();
-        Donor360Controller.GivingSummary s = Donor360Controller.getGivingSummary(donorId());
-        Test.stopTest();
+        System.runAs(Donor360TestUsers.agent()) {
+            Test.startTest();
+            Donor360Controller.GivingSummary s = Donor360Controller.getGivingSummary(donorId());
+            Test.stopTest();
 
-        Assert.areEqual(5425, s.lifetime, 'lifetime should sum all won gifts');
-        Assert.areEqual(100, s.ytd, 'ytd should only count this year');
-        Assert.areEqual(4, s.giftCount);
-        Assert.areEqual(3, s.consecutiveYears, 'this year, last year and the year before');
-        Assert.areEqual(5000, s.largestGift.amount);
-        Assert.areEqual(100, s.lastGift.amount);
-        Assert.areEqual('Clean Water', s.lastGift.program);
-        Assert.areEqual(Date.today().year() - 5, s.donorSinceYear);
-        Assert.areEqual(8, s.byYear.size());
-        Assert.areEqual('Securities', s.byMethod[0].label, 'methods sorted largest first');
-        Assert.areEqual('Clean Water', s.byProgram[0].label);
-        Assert.areEqual('#0176D3', s.byProgram[0].color);
+            Assert.areEqual(5425, s.lifetime, 'lifetime should sum all won gifts');
+            Assert.areEqual(100, s.ytd, 'ytd should only count this year');
+            Assert.areEqual(4, s.giftCount);
+            Assert.areEqual(3, s.consecutiveYears, 'this year, last year and the year before');
+            Assert.areEqual(5000, s.largestGift.amount);
+            Assert.areEqual(100, s.lastGift.amount);
+            Assert.areEqual('Clean Water', s.lastGift.program);
+            Assert.areEqual(Date.today().year() - 5, s.donorSinceYear);
+            Assert.areEqual(8, s.byYear.size());
+            Assert.areEqual('Securities', s.byMethod[0].label, 'methods sorted largest first');
+            Assert.areEqual('Clean Water', s.byProgram[0].label);
+            Assert.areEqual('#0176D3', s.byProgram[0].color);
+        }
     }
 
     @IsTest
     static void givingSummaryHandlesNoGifts() {
-        Contact c = new Contact(LastName = 'Newbie');
-        insert c;
-        Donor360Controller.GivingSummary s = Donor360Controller.getGivingSummary(c.Id);
-        Assert.areEqual(0, s.lifetime);
-        Assert.areEqual(0, s.consecutiveYears);
-        Assert.isNull(s.lastGift);
+        System.runAs(Donor360TestUsers.agent()) {
+            Contact c = new Contact(LastName = 'Newbie');
+            insert c;
+            Donor360Controller.GivingSummary s = Donor360Controller.getGivingSummary(c.Id);
+            Assert.areEqual(0, s.lifetime);
+            Assert.areEqual(0, s.consecutiveYears);
+            Assert.isNull(s.lastGift);
+        }
     }
 
     @IsTest
     static void timelineMergesAllChannelsNewestFirst() {
-        List<Donor360Controller.TimelineItem> items = Donor360Controller.getTimeline(donorId(), null, true);
+        System.runAs(Donor360TestUsers.agent()) {
+            List<Donor360Controller.TimelineItem> items = Donor360Controller.getTimeline(donorId(), null, true);
 
-        Set<String> kinds = new Set<String>();
-        for (Donor360Controller.TimelineItem i : items) {
-            kinds.add(i.kind);
-        }
-        Assert.isTrue(
-            kinds.containsAll(new Set<String>{ 'call', 'task', 'event', 'case', 'gift', 'campaign' }),
-            'got ' + kinds
-        );
-        Assert.isTrue(items[0].upcoming, 'the future lunch should sort first');
-        for (Integer i = 1; i < items.size(); i++) {
-            if (items[i].occurredAt != null && items[i - 1].occurredAt != null) {
-                Assert.isTrue(items[i - 1].occurredAt >= items[i].occurredAt, 'not sorted');
+            Set<String> kinds = new Set<String>();
+            for (Donor360Controller.TimelineItem i : items) {
+                kinds.add(i.kind);
             }
-        }
+            Assert.isTrue(
+                kinds.containsAll(new Set<String>{ 'call', 'task', 'event', 'case', 'gift', 'campaign' }),
+                'got ' + kinds
+            );
+            Assert.isTrue(items[0].upcoming, 'the future lunch should sort first');
+            for (Integer i = 1; i < items.size(); i++) {
+                if (items[i].occurredAt != null && items[i - 1].occurredAt != null) {
+                    Assert.isTrue(items[i - 1].occurredAt >= items[i].occurredAt, 'not sorted');
+                }
+            }
 
-        List<Donor360Controller.TimelineItem> trimmed = Donor360Controller.getTimeline(donorId(), 3, false);
-        Assert.areEqual(3, trimmed.size());
+            List<Donor360Controller.TimelineItem> trimmed = Donor360Controller.getTimeline(donorId(), 3, false);
+            Assert.areEqual(3, trimmed.size());
+        }
     }
 
     @IsTest
     static void graphIncludesHouseholdAndRelationships() {
-        Donor360Controller.Graph g = Donor360Controller.getRelationshipGraph(donorId());
+        System.runAs(Donor360TestUsers.agent()) {
+            Donor360Controller.Graph g = Donor360Controller.getRelationshipGraph(donorId());
 
-        Map<String, Integer> byType = new Map<String, Integer>();
-        for (Donor360Controller.GraphNode n : g.nodes) {
-            byType.put(n.type, (byType.containsKey(n.type) ? byType.get(n.type) : 0) + 1);
+            Map<String, Integer> byType = new Map<String, Integer>();
+            for (Donor360Controller.GraphNode n : g.nodes) {
+                byType.put(n.type, (byType.containsKey(n.type) ? byType.get(n.type) : 0) + 1);
+            }
+            Assert.areEqual(1, byType.get('donor'));
+            Assert.areEqual(1, byType.get('household'));
+            Assert.areEqual(1, byType.get('person'));
+            Assert.areEqual(1, byType.get('organization'));
+            // donor->household, donor->spouse, spouse->household, donor->employer
+            Assert.areEqual(4, g.edges.size());
         }
-        Assert.areEqual(1, byType.get('donor'));
-        Assert.areEqual(1, byType.get('household'));
-        Assert.areEqual(1, byType.get('person'));
-        Assert.areEqual(1, byType.get('organization'));
-        // donor->household, donor->spouse, spouse->household, donor->employer
-        Assert.areEqual(4, g.edges.size());
     }
 }

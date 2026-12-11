@@ -6,6 +6,7 @@
     <types>
         <members>Donor360Controller</members>
         <members>Donor360ControllerTest</members>
+        <members>Donor360TestUsers</members>
         <members>Donor360PanelsController</members>
         <members>Donor360PanelsControllerTest</members>
         <name>ApexClass</name>

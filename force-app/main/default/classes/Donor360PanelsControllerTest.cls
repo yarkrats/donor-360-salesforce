@@ -4,7 +4,7 @@ private class Donor360PanelsControllerTest {
     static void makeData() {
         // The controller queries WITH USER_MODE, so the running user needs the
         // Donor 360 permission set (field-level security) just like a real agent.
-        grantDonor360Access();
+        Donor360TestUsers.agent();
 
         Account household = new Account(Name = 'Panels Household');
         insert household;
@@ -74,21 +74,6 @@ private class Donor360PanelsControllerTest {
         insert new Case(ContactId = donor.Id, Subject = 'Confirm stock gift', Origin = 'Phone', Status = 'New');
     }
 
-    static void grantDonor360Access() {
-        Id psId = [SELECT Id FROM PermissionSet WHERE Name = 'Donor_360' LIMIT 1].Id;
-        Boolean assigned = ![
-                SELECT Id
-                FROM PermissionSetAssignment
-                WHERE AssigneeId = :UserInfo.getUserId() AND PermissionSetId = :psId
-            ]
-            .isEmpty();
-        if (!assigned) {
-            System.runAs(new User(Id = UserInfo.getUserId())) {
-                insert new PermissionSetAssignment(AssigneeId = UserInfo.getUserId(), PermissionSetId = psId);
-            }
-        }
-    }
-
     static Opportunity gift(Id contactId, Id accountId, Id programId, Decimal amount) {
         return new Opportunity(
             Name = 'Gift',
@@ -107,65 +92,73 @@ private class Donor360PanelsControllerTest {
 
     @IsTest
     static void programSummaryRollsUpEnrollmentsGiftsAndEvents() {
-        Test.startTest();
-        Donor360PanelsController.ProgramSummary s = Donor360PanelsController.getProgramSummary(donor().Id);
-        Test.stopTest();
+        System.runAs(Donor360TestUsers.agent()) {
+            Test.startTest();
+            Donor360PanelsController.ProgramSummary s = Donor360PanelsController.getProgramSummary(donor().Id);
+            Test.stopTest();
 
-        Assert.areEqual(42, s.volunteerHours.intValue());
-        Assert.areEqual(2, s.eventsAttended);
-        Assert.areEqual(1, s.eventsHosted);
-        Assert.areEqual(1, s.racesRun);
+            Assert.areEqual(42, s.volunteerHours.intValue());
+            Assert.areEqual(2, s.eventsAttended);
+            Assert.areEqual(1, s.eventsHosted);
+            Assert.areEqual(1, s.racesRun);
 
-        Assert.areEqual(2, s.programs.size(), 'One enrolled program plus one from gifts only');
-        // Sorted by total given, largest first.
-        Assert.areEqual('Food Security', s.programs[0].name);
-        Assert.areEqual(4000, s.programs[0].totalGiven.intValue());
-        Assert.areEqual('Donor', s.programs[0].role, 'Gift-only programs default to Donor');
-        Assert.areEqual('Clean Water', s.programs[1].name);
-        Assert.areEqual(1500, s.programs[1].totalGiven.intValue());
-        Assert.areEqual('Lead Funder', s.programs[1].role);
-        Assert.areEqual(2014, s.programs[1].sinceYear);
+            Assert.areEqual(2, s.programs.size(), 'One enrolled program plus one from gifts only');
+            // Sorted by total given, largest first.
+            Assert.areEqual('Food Security', s.programs[0].name);
+            Assert.areEqual(4000, s.programs[0].totalGiven.intValue());
+            Assert.areEqual('Donor', s.programs[0].role, 'Gift-only programs default to Donor');
+            Assert.areEqual('Clean Water', s.programs[1].name);
+            Assert.areEqual(1500, s.programs[1].totalGiven.intValue());
+            Assert.areEqual('Lead Funder', s.programs[1].role);
+            Assert.areEqual(2014, s.programs[1].sinceYear);
 
-        Assert.areEqual(2, s.events.size());
-        Assert.areEqual('Salon Dinner', s.events[0].name, 'Most recent event first');
-        Assert.areEqual('Clean Water', s.events[0].programName);
-        Assert.isTrue(s.events[0].isHost);
+            Assert.areEqual(2, s.events.size());
+            Assert.areEqual('Salon Dinner', s.events[0].name, 'Most recent event first');
+            Assert.areEqual('Clean Water', s.events[0].programName);
+            Assert.isTrue(s.events[0].isHost);
+        }
     }
 
     @IsTest
     static void programSummaryHandlesNullAndEmptyContacts() {
-        Contact empty = new Contact(LastName = 'Empty');
-        insert empty;
+        System.runAs(Donor360TestUsers.agent()) {
+            Contact empty = new Contact(LastName = 'Empty');
+            insert empty;
 
-        Donor360PanelsController.ProgramSummary none = Donor360PanelsController.getProgramSummary(null);
-        Donor360PanelsController.ProgramSummary blank = Donor360PanelsController.getProgramSummary(empty.Id);
+            Donor360PanelsController.ProgramSummary none = Donor360PanelsController.getProgramSummary(null);
+            Donor360PanelsController.ProgramSummary blank = Donor360PanelsController.getProgramSummary(empty.Id);
 
-        Assert.areEqual(0, none.programs.size());
-        Assert.areEqual(0, blank.programs.size());
-        Assert.areEqual(0, blank.events.size());
-        Assert.areEqual(0, blank.volunteerHours.intValue());
+            Assert.areEqual(0, none.programs.size());
+            Assert.areEqual(0, blank.programs.size());
+            Assert.areEqual(0, blank.events.size());
+            Assert.areEqual(0, blank.volunteerHours.intValue());
+        }
     }
 
     @IsTest
     static void callQueuePutsPinnedCallerFirstWithOpenCaseReason() {
-        Contact other = [SELECT Id FROM Contact WHERE LastName = 'Queue' LIMIT 1];
-        Id donorId = donor().Id;
+        System.runAs(Donor360TestUsers.agent()) {
+            Contact other = [SELECT Id FROM Contact WHERE LastName = 'Queue' LIMIT 1];
+            Id donorId = donor().Id;
 
-        List<Donor360PanelsController.Caller> queue = Donor360PanelsController.getCallQueue(donorId, 2);
+            List<Donor360PanelsController.Caller> queue = Donor360PanelsController.getCallQueue(donorId, 2);
 
-        Assert.areEqual(2, queue.size());
-        Assert.areEqual(donorId, queue[0].contactId);
-        Assert.areEqual('Confirm stock gift', queue[0].reason);
-        Assert.areEqual('(415) 555-0100', queue[0].phone, 'Mobile is preferred');
-        Assert.areEqual('call', queue[0].channel);
-        Assert.areEqual(other.Id, queue[1].contactId);
-        Assert.areEqual('General inquiry', queue[1].reason);
+            Assert.areEqual(2, queue.size());
+            Assert.areEqual(donorId, queue[0].contactId);
+            Assert.areEqual('Confirm stock gift', queue[0].reason);
+            Assert.areEqual('(415) 555-0100', queue[0].phone, 'Mobile is preferred');
+            Assert.areEqual('call', queue[0].channel);
+            Assert.areEqual(other.Id, queue[1].contactId);
+            Assert.areEqual('General inquiry', queue[1].reason);
+        }
     }
 
     @IsTest
     static void callQueueDefaultsSizeWithoutPinnedCaller() {
-        List<Donor360PanelsController.Caller> queue = Donor360PanelsController.getCallQueue(null, null);
-        Assert.isTrue(queue.size() <= 3);
-        Assert.isTrue(queue.size() >= 2, 'Both test contacts have a phone');
+        System.runAs(Donor360TestUsers.agent()) {
+            List<Donor360PanelsController.Caller> queue = Donor360PanelsController.getCallQueue(null, null);
+            Assert.isTrue(queue.size() <= 3);
+            Assert.isTrue(queue.size() >= 2, 'Both test contacts have a phone');
+        }
     }
 }
