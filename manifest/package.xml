@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Everything in the Donor 360 app. Used by:
+<!-- Everything in the Donor 360 app. CustomField does not support wildcards, so each field is listed.
+     Used by:
      sf project retrieve start --manifest manifest/package.xml
      sf project deploy start  --manifest manifest/package.xml -->
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
@@ -15,13 +16,43 @@
         <name>CustomApplication</name>
     </types>
     <types>
-        <members>Campaign.*</members>
-        <members>CampaignMember.*</members>
-        <members>Contact.*</members>
-        <members>Opportunity.*</members>
-        <members>Program__c.*</members>
-        <members>Program_Enrollment__c.*</members>
-        <members>Donor_Relationship__c.*</members>
+        <members>Campaign.Event_Type__c</members>
+        <members>Campaign.Program__c</members>
+        <members>CampaignMember.Amount_Raised__c</members>
+        <members>CampaignMember.Event_Role__c</members>
+        <members>CampaignMember.Is_Host__c</members>
+        <members>Contact.Age__c</members>
+        <members>Contact.Do_Not_Mail__c</members>
+        <members>Contact.Donor_Segment__c</members>
+        <members>Contact.Donor_Status__c</members>
+        <members>Contact.Income_Band__c</members>
+        <members>Contact.NPS_Category__c</members>
+        <members>Contact.NPS_Score__c</members>
+        <members>Contact.Other_Address_Label__c</members>
+        <members>Contact.Other_Address_Season__c</members>
+        <members>Contact.Preferred_Channel__c</members>
+        <members>Contact.Preferred_Name__c</members>
+        <members>Contact.Pronouns__c</members>
+        <members>Contact.Recurring_Amount__c</members>
+        <members>Contact.Recurring_Cadence__c</members>
+        <members>Contact.Sentiment_Score__c</members>
+        <members>Contact.Volunteer_Hours__c</members>
+        <members>Donor_Relationship__c.Contact__c</members>
+        <members>Donor_Relationship__c.Notes__c</members>
+        <members>Donor_Relationship__c.Related_Account__c</members>
+        <members>Donor_Relationship__c.Related_Contact__c</members>
+        <members>Donor_Relationship__c.Type__c</members>
+        <members>Opportunity.Gift_Type__c</members>
+        <members>Opportunity.Payment_Method__c</members>
+        <members>Opportunity.Primary_Contact__c</members>
+        <members>Opportunity.Program__c</members>
+        <members>Program_Enrollment__c.Contact__c</members>
+        <members>Program_Enrollment__c.Program__c</members>
+        <members>Program_Enrollment__c.Role__c</members>
+        <members>Program_Enrollment__c.Start_Date__c</members>
+        <members>Program_Enrollment__c.Status__c</members>
+        <members>Program__c.Color__c</members>
+        <members>Program__c.Focus_Area__c</members>
         <name>CustomField</name>
     </types>
     <types>
