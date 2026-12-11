@@ -21,5 +21,13 @@ if ($Metadata) {
 }
 if ($LASTEXITCODE -ne 0) { throw "Retrieve failed (exit $LASTEXITCODE)" }
 
+# The org returns Apex and LWC files with CRLF and no final newline. Put back any file
+# whose only difference is line endings or trailing whitespace, so git shows real changes only.
+foreach ($f in (& git diff --name-only -- force-app)) {
+    $mine = (& git show "HEAD:$f" | Out-String) -replace "\r\n", "`n"
+    $theirs = (Get-Content -Raw -Encoding UTF8 $f) -replace "\r\n", "`n"
+    if ($mine.TrimEnd() -eq $theirs.TrimEnd()) { & git checkout -- $f }
+}
+
 Write-Host "`nWhat changed compared with Git:" -ForegroundColor Green
 & git status --short force-app
