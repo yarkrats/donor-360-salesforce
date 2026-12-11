@@ -25,6 +25,10 @@
     box-shadow: 0 0 0 1px #0176d3;
 }
 .addr-kind {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     font-weight: 700;
     margin-bottom: 0.25rem;
 }
@@ -43,4 +47,8 @@
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
     font-size: 0.8125rem;
+}
+
+.default-badge {
+    margin: 0;
 }

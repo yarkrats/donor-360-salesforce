@@ -80,6 +80,9 @@ describe('c-donor360-addresses', () => {
         });
         const cards = el.shadowRoot.querySelectorAll('.addr');
         expect(cards.length).toBe(3);
+        // Label and Default badge are separate elements, so they never run together.
+        expect(cards[0].querySelector('.addr-kind-label').textContent).toBe('Primary — Mailing');
+        expect(cards[0].querySelector('.default-badge').textContent).toBe('Default');
         expect(cards[1].textContent).toContain('Seasonal — Vineyard');
         expect(cards[1].textContent).toContain('Direct mail Paused');
         expect(cards[2].textContent).toContain('Household — Whitfield Household');

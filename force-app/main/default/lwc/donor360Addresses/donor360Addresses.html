@@ -25,9 +25,9 @@
                             onclick={handleCardClick}
                         >
                             <div class="addr-kind">
-                                {a.kind}
+                                <span class="addr-kind-label">{a.kind}</span>
                                 <template lwc:if={a.isDefault}>
-                                    <span class="slds-badge slds-badge_lightest slds-m-left_x-small">Default</span>
+                                    <span class="slds-badge slds-badge_lightest default-badge">Default</span>
                                 </template>
                             </div>
                             <div class="addr-line">{a.line1}</div>
