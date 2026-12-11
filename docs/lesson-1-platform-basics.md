@@ -123,6 +123,10 @@ Now go the other way. An admin changes the page in the browser, and we bring tha
 
 6. The diff shows a new `<fieldInstance>` for `Record.MailingAddress`. **The click became code.** Commit it.
 
+**Variation: reorder the tabs.** Open the **Whitfield Household** account → **⚙ → Edit Page**. Click the tabs component, and in the properties panel drag **Details** to the top of the tab list. Save, refresh, and Details is now the first tab. Retrieve `FlexiPage:Donor_360_Household`: the diff is the Details `<itemInstances>` block moving up, and `<value>true</value>` for `active` moving to it from Addresses.
+
+Both Details tabs use **Dynamic Forms** and include the object's required field (Contact **Name**, Account **Name**, marked *Required* in the field properties). App Builder warns when a Dynamic Forms page leaves a required field out, because a user editing inline couldn't save the record.
+
 **Talking points:** this is how admins and developers share one source of truth. Retrieving before you deploy is a habit. Deploying an old copy of a page would silently undo an admin's change.
 
 ---
