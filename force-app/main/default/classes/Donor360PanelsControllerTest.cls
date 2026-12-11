@@ -16,7 +16,13 @@ private class Donor360PanelsControllerTest {
             MobilePhone = '(415) 555-0100',
             Volunteer_Hours__c = 42
         );
-        Contact other = new Contact(FirstName = 'Quinn', LastName = 'Queue', Phone = '(415) 555-0101');
+        Contact other = new Contact(
+            FirstName = 'Quinn',
+            LastName = 'Queue',
+            // Contacts without an Account are private to their owner, so the agent user couldn't see this one.
+            AccountId = household.Id,
+            Phone = '(415) 555-0101'
+        );
         insert new List<Contact>{ donor, other };
 
         Program__c water = new Program__c(Name = 'Clean Water', Color__c = '#0176D3');
