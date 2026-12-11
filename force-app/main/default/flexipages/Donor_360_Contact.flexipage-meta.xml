@@ -8,7 +8,7 @@
                     <name>showKpis</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName>c:donor360Header</componentName>
+                <componentName>donor360Header</componentName>
                 <identifier>c_donor360Header_1</identifier>
             </componentInstance>
         </itemInstances>
@@ -36,7 +36,7 @@
                     <name>title</name>
                     <value>Relationships</value>
                 </componentInstanceProperties>
-                <componentName>c:donorRelationshipGraph</componentName>
+                <componentName>donorRelationshipGraph</componentName>
                 <identifier>c_donorRelationshipGraph_46</identifier>
             </componentInstance>
         </itemInstances>
@@ -260,7 +260,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.OwnerId</fieldItem>
                 <identifier>RecordOwnerIdField</identifier>
@@ -404,7 +404,7 @@
                     <name>title</name>
                     <value>Giving history</value>
                 </componentInstanceProperties>
-                <componentName>c:donorGivingChart</componentName>
+                <componentName>donorGivingChart</componentName>
                 <identifier>c_donorGivingChart_2</identifier>
             </componentInstance>
         </itemInstances>
@@ -422,7 +422,7 @@
                     <name>title</name>
                     <value>Every touchpoint</value>
                 </componentInstanceProperties>
-                <componentName>c:donorTimeline</componentName>
+                <componentName>donorTimeline</componentName>
                 <identifier>c_donorTimeline_3</identifier>
             </componentInstance>
         </itemInstances>
@@ -436,7 +436,7 @@
                     <name>maxRows</name>
                     <value>10</value>
                 </componentInstanceProperties>
-                <componentName>c:donor360Cases</componentName>
+                <componentName>donor360Cases</componentName>
                 <identifier>c_donor360Cases_4</identifier>
             </componentInstance>
         </itemInstances>
@@ -446,7 +446,7 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentName>c:donor360Programs</componentName>
+                <componentName>donor360Programs</componentName>
                 <identifier>c_donor360Programs_5</identifier>
             </componentInstance>
         </itemInstances>
@@ -460,7 +460,7 @@
                     <name>showHousehold</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName>c:donor360Addresses</componentName>
+                <componentName>donor360Addresses</componentName>
                 <identifier>c_donor360Addresses_6</identifier>
             </componentInstance>
         </itemInstances>

@@ -1,0 +1,1 @@
+SELECT Id, CampaignId, ContactId, Status, Event_Role__c, Amount_Raised__c, Is_Host__c FROM CampaignMember WHERE Contact.Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

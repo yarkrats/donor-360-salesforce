@@ -4,7 +4,7 @@
     <description>How often the recurring gift is charged.</description>
     <label>Recurring Cadence</label>
     <required>false</required>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

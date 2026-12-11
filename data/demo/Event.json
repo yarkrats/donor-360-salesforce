@@ -1,0 +1,29 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Event",
+                "referenceId": "EventRef1"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Hosted salon dinner for Girls Who Lead",
+            "Description": "Hosted 14 prospective donors at home; raised $18,500 in pledges.",
+            "StartDateTime": "2026-10-12T01:00:00.000+0000",
+            "EndDateTime": "2026-10-12T04:00:00.000+0000"
+        },
+        {
+            "attributes": {
+                "type": "Event",
+                "referenceId": "EventRef2"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Lunch: Capital Campaign naming opportunity",
+            "Description": "Discuss naming the new water lab.",
+            "Location": "Harbor Street Bistro",
+            "StartDateTime": "2026-12-22T20:30:00.000+0000",
+            "EndDateTime": "2026-12-22T22:00:00.000+0000"
+        }
+    ]
+}

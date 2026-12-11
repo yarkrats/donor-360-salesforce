@@ -1,0 +1,73 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Task",
+                "referenceId": "TaskRef1"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Send Sonoma land-gift agreement",
+            "Description": "Gift Planning to deliver final bargain-sale paperwork.",
+            "TaskSubtype": "Task",
+            "Status": "Not Started",
+            "Priority": "High",
+            "ActivityDate": "2026-12-15"
+        },
+        {
+            "attributes": {
+                "type": "Task",
+                "referenceId": "TaskRef2"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Note: mentioned estate plans",
+            "Description": "Ellie said the foundation is in her will. Flag for planned giving.",
+            "TaskSubtype": "Task",
+            "Status": "Completed",
+            "Priority": "Normal",
+            "ActivityDate": "2026-10-31"
+        },
+        {
+            "attributes": {
+                "type": "Task",
+                "referenceId": "TaskRef3"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Spring Impact Report opened 3x",
+            "Description": "Clicked the Clean Water wells story.",
+            "TaskSubtype": "Email",
+            "Status": "Completed",
+            "Priority": "Normal",
+            "ActivityDate": "2026-11-25"
+        },
+        {
+            "attributes": {
+                "type": "Task",
+                "referenceId": "TaskRef4"
+            },
+            "WhoId": "@ContactRef1",
+            "WhatId": "@AccountRef1",
+            "Subject": "Stewardship call: thanked for $25k gift",
+            "Description": "Thanked Ellie for the spring securities gift. Discussed the Sonoma land pledge; she wants to finalize before year-end. Very warm.",
+            "TaskSubtype": "Call",
+            "Status": "Completed",
+            "Priority": "Normal",
+            "ActivityDate": "2026-12-04"
+        },
+        {
+            "attributes": {
+                "type": "Task",
+                "referenceId": "TaskRef5"
+            },
+            "WhoId": "@ContactRef5",
+            "WhatId": "@AccountRef2",
+            "Subject": "Call to update card details",
+            "TaskSubtype": "Call",
+            "Status": "Not Started",
+            "Priority": "Normal",
+            "ActivityDate": "2026-12-11"
+        }
+    ]
+}

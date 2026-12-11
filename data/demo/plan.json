@@ -1,0 +1,68 @@
+[
+    {
+        "sobject": "Donor_Relationship__c",
+        "files": [
+            "Donor_Relationship__c.json"
+        ]
+    },
+    {
+        "sobject": "CampaignMember",
+        "files": [
+            "CampaignMember.json"
+        ]
+    },
+    {
+        "sobject": "Campaign",
+        "files": [
+            "Campaign.json"
+        ]
+    },
+    {
+        "sobject": "Program_Enrollment__c",
+        "files": [
+            "Program_Enrollment__c.json"
+        ]
+    },
+    {
+        "sobject": "Program__c",
+        "files": [
+            "Program__c.json"
+        ]
+    },
+    {
+        "sobject": "Case",
+        "files": [
+            "Case.json"
+        ]
+    },
+    {
+        "sobject": "Opportunity",
+        "files": [
+            "Opportunity.json"
+        ]
+    },
+    {
+        "sobject": "Task",
+        "files": [
+            "Task.json"
+        ]
+    },
+    {
+        "sobject": "Contact",
+        "files": [
+            "Contact.json"
+        ]
+    },
+    {
+        "sobject": "Account",
+        "files": [
+            "Account.json"
+        ]
+    },
+    {
+        "sobject": "Event",
+        "files": [
+            "Event.json"
+        ]
+    }
+]

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Other_Address_Label__c</fullName>
+    <description>What the Other address is, e.g. &quot;Seasonal — Vineyard&quot;.</description>
+    <externalId>false</externalId>
     <label>Other Address Label</label>
-    <description>What the Other address is, e.g. "Seasonal — Vineyard".</description>
-    <type>Text</type>
     <length>60</length>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
 </CustomField>

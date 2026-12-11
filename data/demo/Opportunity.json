@@ -1,0 +1,2098 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef1"
+            },
+            "Name": "Sustainer Circle - 12/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef2"
+            },
+            "Name": "Sustainer Circle - 11/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef3"
+            },
+            "Name": "Sustainer Circle - 10/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef4"
+            },
+            "Name": "Sustainer Circle - 9/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef5"
+            },
+            "Name": "Sustainer Circle - 8/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef6"
+            },
+            "Name": "Sustainer Circle - 7/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef7"
+            },
+            "Name": "Sustainer Circle - 6/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef8"
+            },
+            "Name": "Sustainer Circle - 5/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef9"
+            },
+            "Name": "Sustainer Circle - 4/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef10"
+            },
+            "Name": "Sustainer Circle - 3/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef11"
+            },
+            "Name": "Sustainer Circle - 2/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef12"
+            },
+            "Name": "Sustainer Circle - 1/1/2026",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2026-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef13"
+            },
+            "Name": "Sustainer Circle - 12/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef14"
+            },
+            "Name": "Sustainer Circle - 11/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef15"
+            },
+            "Name": "Sustainer Circle - 10/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef16"
+            },
+            "Name": "Sustainer Circle - 9/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef17"
+            },
+            "Name": "Sustainer Circle - 8/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef18"
+            },
+            "Name": "Sustainer Circle - 7/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef19"
+            },
+            "Name": "Sustainer Circle - 6/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef20"
+            },
+            "Name": "Sustainer Circle - 5/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef21"
+            },
+            "Name": "Sustainer Circle - 4/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef22"
+            },
+            "Name": "Sustainer Circle - 3/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef23"
+            },
+            "Name": "Sustainer Circle - 2/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef24"
+            },
+            "Name": "Sustainer Circle - 1/1/2025",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2025-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef25"
+            },
+            "Name": "Sustainer Circle - 12/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef26"
+            },
+            "Name": "Sustainer Circle - 11/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef27"
+            },
+            "Name": "Sustainer Circle - 10/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef28"
+            },
+            "Name": "Sustainer Circle - 9/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef29"
+            },
+            "Name": "Sustainer Circle - 8/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef30"
+            },
+            "Name": "Sustainer Circle - 7/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef31"
+            },
+            "Name": "Sustainer Circle - 6/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef32"
+            },
+            "Name": "Sustainer Circle - 5/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef33"
+            },
+            "Name": "Sustainer Circle - 4/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef34"
+            },
+            "Name": "Sustainer Circle - 3/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef35"
+            },
+            "Name": "Sustainer Circle - 2/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef36"
+            },
+            "Name": "Sustainer Circle - 1/1/2024",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2024-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef37"
+            },
+            "Name": "Sustainer Circle - 12/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef38"
+            },
+            "Name": "Sustainer Circle - 11/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef39"
+            },
+            "Name": "Sustainer Circle - 10/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef40"
+            },
+            "Name": "Sustainer Circle - 9/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef41"
+            },
+            "Name": "Sustainer Circle - 8/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef42"
+            },
+            "Name": "Sustainer Circle - 7/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef43"
+            },
+            "Name": "Sustainer Circle - 6/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef44"
+            },
+            "Name": "Sustainer Circle - 5/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef45"
+            },
+            "Name": "Sustainer Circle - 4/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef46"
+            },
+            "Name": "Sustainer Circle - 3/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef47"
+            },
+            "Name": "Sustainer Circle - 2/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef48"
+            },
+            "Name": "Sustainer Circle - 1/1/2023",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2023-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef49"
+            },
+            "Name": "Sustainer Circle - 12/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef50"
+            },
+            "Name": "Sustainer Circle - 11/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef51"
+            },
+            "Name": "Sustainer Circle - 10/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef52"
+            },
+            "Name": "Sustainer Circle - 9/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef53"
+            },
+            "Name": "Sustainer Circle - 8/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef54"
+            },
+            "Name": "Sustainer Circle - 7/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef55"
+            },
+            "Name": "Sustainer Circle - 6/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef56"
+            },
+            "Name": "Sustainer Circle - 5/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef57"
+            },
+            "Name": "Sustainer Circle - 4/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef58"
+            },
+            "Name": "Sustainer Circle - 3/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef59"
+            },
+            "Name": "Sustainer Circle - 2/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef60"
+            },
+            "Name": "Sustainer Circle - 1/1/2022",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2022-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef61"
+            },
+            "Name": "Sustainer Circle - 12/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef62"
+            },
+            "Name": "Sustainer Circle - 11/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef63"
+            },
+            "Name": "Sustainer Circle - 10/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef64"
+            },
+            "Name": "Sustainer Circle - 9/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef65"
+            },
+            "Name": "Sustainer Circle - 8/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef66"
+            },
+            "Name": "Sustainer Circle - 7/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef67"
+            },
+            "Name": "Sustainer Circle - 6/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef68"
+            },
+            "Name": "Sustainer Circle - 5/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef69"
+            },
+            "Name": "Sustainer Circle - 4/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef70"
+            },
+            "Name": "Sustainer Circle - 3/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef71"
+            },
+            "Name": "Sustainer Circle - 2/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef72"
+            },
+            "Name": "Sustainer Circle - 1/1/2021",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2021-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef73"
+            },
+            "Name": "Sustainer Circle - 12/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef74"
+            },
+            "Name": "Sustainer Circle - 11/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef75"
+            },
+            "Name": "Sustainer Circle - 10/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef76"
+            },
+            "Name": "Sustainer Circle - 9/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef77"
+            },
+            "Name": "Sustainer Circle - 8/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef78"
+            },
+            "Name": "Sustainer Circle - 7/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef79"
+            },
+            "Name": "Sustainer Circle - 6/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef80"
+            },
+            "Name": "Sustainer Circle - 5/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef81"
+            },
+            "Name": "Sustainer Circle - 4/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef82"
+            },
+            "Name": "Sustainer Circle - 3/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef83"
+            },
+            "Name": "Sustainer Circle - 2/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef84"
+            },
+            "Name": "Sustainer Circle - 1/1/2020",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2020-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef85"
+            },
+            "Name": "Sustainer Circle - 12/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef86"
+            },
+            "Name": "Sustainer Circle - 11/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef87"
+            },
+            "Name": "Sustainer Circle - 10/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef88"
+            },
+            "Name": "Sustainer Circle - 9/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef89"
+            },
+            "Name": "Sustainer Circle - 8/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef90"
+            },
+            "Name": "Sustainer Circle - 7/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef91"
+            },
+            "Name": "Sustainer Circle - 6/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef92"
+            },
+            "Name": "Sustainer Circle - 5/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef93"
+            },
+            "Name": "Sustainer Circle - 4/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef94"
+            },
+            "Name": "Sustainer Circle - 3/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef95"
+            },
+            "Name": "Sustainer Circle - 2/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef96"
+            },
+            "Name": "Sustainer Circle - 1/1/2019",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Amount": 500,
+            "CloseDate": "2019-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Bank (ACH)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef97"
+            },
+            "Name": "Major Gift - Clean Water Initiative",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Amount": 25000,
+            "CloseDate": "2026-03-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Securities"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef98"
+            },
+            "Name": "Major Gift - Girls Who Lead: Education",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef2",
+            "Amount": 15000,
+            "CloseDate": "2025-12-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "IRA (QCD)"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef99"
+            },
+            "Name": "One-time - Disaster Relief Fund",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef3",
+            "Amount": 5000,
+            "CloseDate": "2025-11-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "One-time",
+            "Payment_Method__c": "DAF Grant"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef100"
+            },
+            "Name": "Major Gift - Clean Water Initiative",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Amount": 12000,
+            "CloseDate": "2024-05-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Securities"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef101"
+            },
+            "Name": "Major Gift - Capital Campaign 2030",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef5",
+            "Amount": 100000,
+            "CloseDate": "2023-12-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Securities"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef102"
+            },
+            "Name": "In-Kind - Disaster Relief Fund",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef3",
+            "Amount": 21000,
+            "CloseDate": "2023-08-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "In-Kind",
+            "Payment_Method__c": "In-Kind"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef103"
+            },
+            "Name": "Major Gift - Food Security Program",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef4",
+            "Amount": 8000,
+            "CloseDate": "2022-06-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Check"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef104"
+            },
+            "Name": "Major Gift - Clean Water Initiative",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Amount": 10000,
+            "CloseDate": "2021-04-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef105"
+            },
+            "Name": "One-time - Girls Who Lead: Education",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef2",
+            "Amount": 6000,
+            "CloseDate": "2020-10-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "One-time",
+            "Payment_Method__c": "DAF Grant"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef106"
+            },
+            "Name": "One-time - Clean Water Initiative",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Amount": 5000,
+            "CloseDate": "2019-02-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "One-time",
+            "Payment_Method__c": "Check"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef107"
+            },
+            "Name": "One-time - Clean Water Initiative",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Amount": 100,
+            "CloseDate": "2017-11-15",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "One-time",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef108"
+            },
+            "Name": "Real-estate pledge - Sonoma parcel",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef5",
+            "Amount": 250000,
+            "CloseDate": "2027-06-10",
+            "StageName": "Prospecting",
+            "Gift_Type__c": "Planned Gift",
+            "Payment_Method__c": "In-Kind"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef109"
+            },
+            "Name": "Major Gift - Capital",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef2",
+            "Program__c": "@Program__cRef5",
+            "Amount": 50000,
+            "CloseDate": "2023-12-10",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Major Gift",
+            "Payment_Method__c": "Securities"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef110"
+            },
+            "Name": "Giving Tuesday",
+            "AccountId": "@AccountRef1",
+            "Primary_Contact__c": "@ContactRef3",
+            "Program__c": "@Program__cRef4",
+            "Amount": 250,
+            "CloseDate": "2025-12-02",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "One-time",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef111"
+            },
+            "Name": "Monthly gift - 8/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef112"
+            },
+            "Name": "Monthly gift - 7/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef113"
+            },
+            "Name": "Monthly gift - 6/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef114"
+            },
+            "Name": "Monthly gift - 5/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef115"
+            },
+            "Name": "Monthly gift - 4/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef116"
+            },
+            "Name": "Monthly gift - 3/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef117"
+            },
+            "Name": "Monthly gift - 2/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef118"
+            },
+            "Name": "Monthly gift - 1/1/2026",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2026-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef119"
+            },
+            "Name": "Monthly gift - 12/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef120"
+            },
+            "Name": "Monthly gift - 11/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef121"
+            },
+            "Name": "Monthly gift - 10/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef122"
+            },
+            "Name": "Monthly gift - 9/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef123"
+            },
+            "Name": "Monthly gift - 8/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef124"
+            },
+            "Name": "Monthly gift - 7/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef125"
+            },
+            "Name": "Monthly gift - 6/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef126"
+            },
+            "Name": "Monthly gift - 5/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef127"
+            },
+            "Name": "Monthly gift - 4/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef128"
+            },
+            "Name": "Monthly gift - 3/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef129"
+            },
+            "Name": "Monthly gift - 2/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef130"
+            },
+            "Name": "Monthly gift - 1/1/2025",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2025-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef131"
+            },
+            "Name": "Monthly gift - 12/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef132"
+            },
+            "Name": "Monthly gift - 11/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef133"
+            },
+            "Name": "Monthly gift - 10/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef134"
+            },
+            "Name": "Monthly gift - 9/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef135"
+            },
+            "Name": "Monthly gift - 8/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-08-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef136"
+            },
+            "Name": "Monthly gift - 7/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-07-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef137"
+            },
+            "Name": "Monthly gift - 6/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-06-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef138"
+            },
+            "Name": "Monthly gift - 5/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-05-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef139"
+            },
+            "Name": "Monthly gift - 4/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-04-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef140"
+            },
+            "Name": "Monthly gift - 3/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-03-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef141"
+            },
+            "Name": "Monthly gift - 2/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-02-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef142"
+            },
+            "Name": "Monthly gift - 1/1/2024",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2024-01-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef143"
+            },
+            "Name": "Monthly gift - 12/1/2023",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2023-12-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef144"
+            },
+            "Name": "Monthly gift - 11/1/2023",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2023-11-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef145"
+            },
+            "Name": "Monthly gift - 10/1/2023",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2023-10-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        },
+        {
+            "attributes": {
+                "type": "Opportunity",
+                "referenceId": "OpportunityRef146"
+            },
+            "Name": "Monthly gift - 9/1/2023",
+            "AccountId": "@AccountRef2",
+            "Primary_Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Amount": 25,
+            "CloseDate": "2023-09-01",
+            "StageName": "Closed Won",
+            "Gift_Type__c": "Recurring",
+            "Payment_Method__c": "Credit Card"
+        }
+    ]
+}

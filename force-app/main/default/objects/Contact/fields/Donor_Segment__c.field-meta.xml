@@ -4,7 +4,7 @@
     <description>Fundraising segment used to route and prioritize this donor.</description>
     <label>Donor Segment</label>
     <required>false</required>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

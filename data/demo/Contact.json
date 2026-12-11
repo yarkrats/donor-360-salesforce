@@ -1,0 +1,125 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef1"
+            },
+            "AccountId": "@AccountRef1",
+            "Salutation": "Dr.",
+            "FirstName": "Eleanor",
+            "LastName": "Whitfield",
+            "Title": "Professor Emerita",
+            "Email": "ellie.whitfield@example.org",
+            "Phone": "(415) 555-0310",
+            "MobilePhone": "(415) 555-0142",
+            "HomePhone": "(415) 555-0199",
+            "Birthdate": "1962-03-04",
+            "LeadSource": "Event",
+            "MailingStreet": "2480 Pacific Avenue",
+            "MailingCity": "San Francisco",
+            "MailingState": "California",
+            "MailingPostalCode": "94115",
+            "MailingCountry": "United States",
+            "OtherStreet": "9 Vine Hill Road",
+            "OtherCity": "Sonoma",
+            "OtherState": "California",
+            "OtherPostalCode": "95476",
+            "OtherCountry": "United States",
+            "Preferred_Name__c": "Ellie",
+            "Pronouns__c": "she/her",
+            "Donor_Status__c": "Active Donor",
+            "Donor_Segment__c": "Major Gift",
+            "Preferred_Channel__c": "Phone",
+            "NPS_Score__c": 9,
+            "Sentiment_Score__c": 86,
+            "Recurring_Amount__c": 500,
+            "Recurring_Cadence__c": "Monthly",
+            "Volunteer_Hours__c": 96,
+            "Income_Band__c": "$250k+",
+            "Do_Not_Mail__c": false,
+            "Other_Address_Label__c": "Seasonal — Vineyard",
+            "Other_Address_Season__c": "Summer (May–Oct)"
+        },
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef2"
+            },
+            "AccountId": "@AccountRef1",
+            "FirstName": "Arthur",
+            "LastName": "Whitfield",
+            "Birthdate": "1959-09-12",
+            "Donor_Status__c": "Active Donor",
+            "Donor_Segment__c": "Major Gift",
+            "Do_Not_Mail__c": false
+        },
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef3"
+            },
+            "AccountId": "@AccountRef1",
+            "FirstName": "Clara",
+            "LastName": "Whitfield",
+            "Birthdate": "1992-05-20",
+            "Donor_Status__c": "Active Donor",
+            "Donor_Segment__c": "Annual Fund",
+            "Volunteer_Hours__c": 40,
+            "Do_Not_Mail__c": false
+        },
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef4"
+            },
+            "AccountId": "@AccountRef1",
+            "FirstName": "Miles",
+            "LastName": "Whitfield",
+            "Birthdate": "1995-11-02",
+            "Donor_Status__c": "Prospect",
+            "Do_Not_Mail__c": false
+        },
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef5"
+            },
+            "AccountId": "@AccountRef2",
+            "FirstName": "Marcus",
+            "LastName": "Reyes",
+            "Email": "marcus.reyes@example.org",
+            "MobilePhone": "(415) 555-0777",
+            "Birthdate": "1988-07-14",
+            "MailingStreet": "77 Mission Bay Blvd",
+            "MailingCity": "San Francisco",
+            "MailingState": "California",
+            "MailingPostalCode": "94158",
+            "MailingCountry": "United States",
+            "Pronouns__c": "he/him",
+            "Donor_Status__c": "Lapsing",
+            "Donor_Segment__c": "Sustainer",
+            "Preferred_Channel__c": "Email",
+            "NPS_Score__c": 6,
+            "Sentiment_Score__c": 48,
+            "Recurring_Amount__c": 25,
+            "Recurring_Cadence__c": "Monthly",
+            "Volunteer_Hours__c": 12,
+            "Income_Band__c": "$100k-$250k",
+            "Do_Not_Mail__c": false
+        },
+        {
+            "attributes": {
+                "type": "Contact",
+                "referenceId": "ContactRef6"
+            },
+            "AccountId": "@AccountRef4",
+            "Salutation": "Dr.",
+            "FirstName": "Priya",
+            "LastName": "Anand",
+            "Title": "Professor, Earth Science",
+            "Donor_Status__c": "Prospect",
+            "Do_Not_Mail__c": false
+        }
+    ]
+}

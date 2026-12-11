@@ -1,0 +1,1 @@
+SELECT Id, ContactId, AccountId, Subject, Description, Status, Priority, Origin FROM Case WHERE Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

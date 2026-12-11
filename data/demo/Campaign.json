@@ -1,0 +1,81 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef1"
+            },
+            "Name": "Food Bank Sort: Volunteer Day",
+            "Type": "Event",
+            "Status": "Completed",
+            "IsActive": true,
+            "StartDate": "2026-08-12",
+            "Event_Type__c": "Volunteer Day",
+            "Program__c": "@Program__cRef4"
+        },
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef2"
+            },
+            "Name": "Salon Dinner for Donors",
+            "Type": "Event",
+            "Status": "Completed",
+            "IsActive": true,
+            "StartDate": "2026-07-13",
+            "Event_Type__c": "Hosted Event",
+            "Program__c": "@Program__cRef2"
+        },
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef3"
+            },
+            "Name": "Year-End Donor Reception",
+            "Type": "Event",
+            "Status": "Completed",
+            "IsActive": true,
+            "StartDate": "2025-12-05",
+            "Event_Type__c": "Reception",
+            "Program__c": "@Program__cRef5"
+        },
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef4"
+            },
+            "Name": "Spring Gala",
+            "Type": "Event",
+            "Status": "Completed",
+            "IsActive": true,
+            "StartDate": "2026-11-10",
+            "Event_Type__c": "Gala",
+            "Program__c": "@Program__cRef1"
+        },
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef5"
+            },
+            "Name": "Bay-to-Breakers Charity Run",
+            "Type": "Event",
+            "Status": "Completed",
+            "IsActive": true,
+            "StartDate": "2026-09-11",
+            "Event_Type__c": "Run",
+            "Program__c": "@Program__cRef3"
+        },
+        {
+            "attributes": {
+                "type": "Campaign",
+                "referenceId": "CampaignRef6"
+            },
+            "Name": "Year-End Appeal",
+            "Type": "Direct Mail",
+            "Status": "In Progress",
+            "IsActive": true,
+            "StartDate": "2026-11-30",
+            "Event_Type__c": "Reception"
+        }
+    ]
+}

@@ -69,6 +69,8 @@ sf apex run --file scripts/apex/seed-demo-data.apex
 sf org open --path lightning/app/c__Donor_360
 ```
 
+Shortcut for later: `scripts/deploy.ps1 -Seed` (Windows) or `scripts/deploy.sh donor360 --seed` does all of the above. Open one and show it's just these commands.
+
 **Talking points**
 
 - `sfdx-project.json` says where the source lives (`force-app`) and which API version to use.
@@ -112,6 +114,8 @@ Now go the other way. An admin changes the page in the browser, and we bring tha
    git diff
    ```
 
+   (or `scripts/retrieve.ps1 -Metadata FlexiPage:Donor_360_Contact`, which also hides line-ending noise on Windows)
+
 6. The diff shows a new `<fieldInstance>` for `Record.MailingAddress`. **The click became code.** Commit it.
 
 **Talking points:** this is how admins and developers share one source of truth. Retrieving before you deploy is a habit. Deploying an old copy of a page would silently undo an admin's change.
@@ -124,6 +128,8 @@ Now go the other way. An admin changes the page in the browser, and we bring tha
 - **Clicks before code.** Formula fields, Dynamic Forms and visibility rules did a lot here with zero code.
 - **Code where it adds value.** LWCs for the experience and Apex only for what Lightning Data Service can't do (aggregates, cross-object timelines).
 - **Security is metadata too.** Remove the `Donor_360` permission set from a test user and watch the components fail politely. `WITH USER_MODE` enforces field-level security.
+
+**Bonus: data is not metadata.** Records move with `sf data`, not deploys. `scripts/data-export.ps1` exports the demo donors to JSON, and `scripts/data-import.ps1 -Reset` loads them into any org.
 
 **Next lessons (suggested):** Lightning Data Service vs Apex; writing an LWC from scratch; Flow vs Apex triggers; scratch orgs and CI with GitHub Actions.
 

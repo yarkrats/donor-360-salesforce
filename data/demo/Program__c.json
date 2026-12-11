@@ -1,0 +1,49 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Program__c",
+                "referenceId": "Program__cRef1"
+            },
+            "Name": "Clean Water Initiative",
+            "Focus_Area__c": "Water",
+            "Color__c": "#0176D3"
+        },
+        {
+            "attributes": {
+                "type": "Program__c",
+                "referenceId": "Program__cRef2"
+            },
+            "Name": "Girls Who Lead: Education",
+            "Focus_Area__c": "Education",
+            "Color__c": "#9050E9"
+        },
+        {
+            "attributes": {
+                "type": "Program__c",
+                "referenceId": "Program__cRef3"
+            },
+            "Name": "Disaster Relief Fund",
+            "Focus_Area__c": "Disaster Relief",
+            "Color__c": "#FE9339"
+        },
+        {
+            "attributes": {
+                "type": "Program__c",
+                "referenceId": "Program__cRef4"
+            },
+            "Name": "Food Security Program",
+            "Focus_Area__c": "Food Security",
+            "Color__c": "#06A59A"
+        },
+        {
+            "attributes": {
+                "type": "Program__c",
+                "referenceId": "Program__cRef5"
+            },
+            "Name": "Capital Campaign 2030",
+            "Focus_Area__c": "Capital",
+            "Color__c": "#5867E8"
+        }
+    ]
+}

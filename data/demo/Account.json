@@ -1,0 +1,53 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Account",
+                "referenceId": "AccountRef1"
+            },
+            "Name": "Whitfield Household",
+            "Phone": "(415) 555-0199",
+            "BillingStreet": "2480 Pacific Avenue",
+            "BillingCity": "San Francisco",
+            "BillingState": "California",
+            "BillingPostalCode": "94115",
+            "BillingCountry": "United States"
+        },
+        {
+            "attributes": {
+                "type": "Account",
+                "referenceId": "AccountRef2"
+            },
+            "Name": "Reyes Household",
+            "BillingStreet": "77 Mission Bay Blvd",
+            "BillingCity": "San Francisco",
+            "BillingState": "California",
+            "BillingPostalCode": "94158",
+            "BillingCountry": "United States"
+        },
+        {
+            "attributes": {
+                "type": "Account",
+                "referenceId": "AccountRef3"
+            },
+            "Name": "Whitfield Family Foundation",
+            "Type": "Other"
+        },
+        {
+            "attributes": {
+                "type": "Account",
+                "referenceId": "AccountRef4"
+            },
+            "Name": "Bayview University",
+            "Type": "Other"
+        },
+        {
+            "attributes": {
+                "type": "Account",
+                "referenceId": "AccountRef5"
+            },
+            "Name": "Northshore Charitable (DAF)",
+            "Type": "Other"
+        }
+    ]
+}

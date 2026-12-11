@@ -1,0 +1,56 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "CaseRef1"
+            },
+            "ContactId": "@ContactRef1",
+            "AccountId": "@AccountRef1",
+            "Subject": "Confirm securities transfer received",
+            "Description": "Donor confirming her 220 share gift posted; awaiting brokerage settlement.",
+            "Status": "Working",
+            "Priority": "High",
+            "Origin": "Phone"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "CaseRef2"
+            },
+            "ContactId": "@ContactRef1",
+            "AccountId": "@AccountRef1",
+            "Subject": "Update recurring gift bank account",
+            "Description": "Switched ACH to a new account; verified micro-deposits.",
+            "Status": "Closed",
+            "Priority": "Medium",
+            "Origin": "Web"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "CaseRef3"
+            },
+            "ContactId": "@ContactRef1",
+            "AccountId": "@AccountRef1",
+            "Subject": "Real-estate gift: appraisal question",
+            "Description": "Routed to Gift Planning; appraisal scheduled.",
+            "Status": "Closed",
+            "Priority": "High",
+            "Origin": "Email"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "CaseRef4"
+            },
+            "ContactId": "@ContactRef5",
+            "AccountId": "@AccountRef2",
+            "Subject": "Card declined on monthly gift",
+            "Description": "Monthly gift failing since card expired.",
+            "Status": "New",
+            "Priority": "Medium",
+            "Origin": "Email"
+        }
+    ]
+}

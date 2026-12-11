@@ -1,0 +1,92 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef1"
+            },
+            "CampaignId": "@CampaignRef1",
+            "ContactId": "@ContactRef1",
+            "Status": "Responded",
+            "Event_Role__c": "Volunteer · 8 hrs",
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef2"
+            },
+            "CampaignId": "@CampaignRef2",
+            "ContactId": "@ContactRef1",
+            "Status": "Responded",
+            "Event_Role__c": "Host · 14 guests",
+            "Amount_Raised__c": 18500,
+            "Is_Host__c": true
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef3"
+            },
+            "CampaignId": "@CampaignRef3",
+            "ContactId": "@ContactRef1",
+            "Status": "Responded",
+            "Event_Role__c": "Guest",
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef4"
+            },
+            "CampaignId": "@CampaignRef4",
+            "ContactId": "@ContactRef1",
+            "Status": "Responded",
+            "Event_Role__c": "Head Table · Patron",
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef5"
+            },
+            "CampaignId": "@CampaignRef5",
+            "ContactId": "@ContactRef1",
+            "Status": "Responded",
+            "Event_Role__c": "Runner",
+            "Amount_Raised__c": 3200,
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef6"
+            },
+            "CampaignId": "@CampaignRef6",
+            "ContactId": "@ContactRef1",
+            "Status": "Sent",
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef7"
+            },
+            "CampaignId": "@CampaignRef1",
+            "ContactId": "@ContactRef3",
+            "Status": "Responded",
+            "Event_Role__c": "Volunteer · 6 hrs",
+            "Is_Host__c": false
+        },
+        {
+            "attributes": {
+                "type": "CampaignMember",
+                "referenceId": "CampaignMemberRef8"
+            },
+            "CampaignId": "@CampaignRef6",
+            "ContactId": "@ContactRef5",
+            "Status": "Sent",
+            "Is_Host__c": false
+        }
+    ]
+}

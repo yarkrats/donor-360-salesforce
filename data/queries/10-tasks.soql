@@ -1,0 +1,1 @@
+SELECT Id, WhoId, WhatId, Subject, Description, TaskSubtype, Status, Priority, ActivityDate FROM Task WHERE WhoId IN (SELECT Id FROM Contact WHERE Account.Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)'))
