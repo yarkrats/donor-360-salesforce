@@ -184,7 +184,11 @@ private class Donor360ConsoleTest {
                     charges++;
                 }
                 processors.add(t.processor);
-                Assert.areEqual(t.amount - t.fee, t.net, 'net is amount minus fee');
+                if (t.status != 'Failed') {
+                    Assert.areEqual(t.amount - t.fee, t.net, 'net is amount minus fee');
+                } else {
+                    Assert.areEqual(0, t.net, 'a failed charge moves no money');
+                }
                 Assert.isTrue(t.reference.startsWith('RCPT-'));
             }
             Assert.areEqual(14, charges, 'one successful charge per gift');
