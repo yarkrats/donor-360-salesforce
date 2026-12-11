@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Everything in the Donor 360 app. CustomField does not support wildcards, so each field is listed.
-     Used by:
-     sf project retrieve start --manifest manifest/package.xml
-     sf project deploy start  --manifest manifest/package.xml -->
+     Used by sf project retrieve start and sf project deploy start with the manifest flag.
+     See the README for the full commands. (XML comments can't contain two hyphens in a row.) -->
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>Donor360Controller</members>
