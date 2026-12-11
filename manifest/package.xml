@@ -5,10 +5,16 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>Donor360Controller</members>
+        <members>Donor360ConsoleTest</members>
         <members>Donor360ControllerTest</members>
-        <members>Donor360TestUsers</members>
+        <members>Donor360HouseholdController</members>
+        <members>Donor360MockTransactionSource</members>
+        <members>Donor360MyWorkController</members>
         <members>Donor360PanelsController</members>
         <members>Donor360PanelsControllerTest</members>
+        <members>Donor360TestUsers</members>
+        <members>Donor360TransactionService</members>
+        <members>Donor360TransactionSource</members>
         <name>ApexClass</name>
     </types>
     <types>
@@ -16,6 +22,8 @@
         <name>CustomApplication</name>
     </types>
     <types>
+        <members>Account.Direct_Mail_Status__c</members>
+        <members>Account.Mail_Frequency__c</members>
         <members>Campaign.Event_Type__c</members>
         <members>Campaign.Program__c</members>
         <members>CampaignMember.Amount_Raised__c</members>
@@ -56,36 +64,51 @@
         <name>CustomField</name>
     </types>
     <types>
-        <members>Program__c</members>
-        <members>Program_Enrollment__c</members>
+        <members>bmpyrckt__Timeline_Configuration.Contact_Donor360_Gifts</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
         <members>Donor_Relationship__c</members>
+        <members>Program_Enrollment__c</members>
+        <members>Program__c</members>
         <name>CustomObject</name>
     </types>
     <types>
+        <members>My_Work</members>
         <members>Program__c</members>
         <name>CustomTab</name>
     </types>
     <types>
         <members>Donor_360_Contact</members>
         <members>Donor_360_Contact_Standard</members>
+        <members>Donor_360_Household</members>
         <members>Donor_360_UtilityBar</members>
+        <members>My_Work</members>
         <name>FlexiPage</name>
     </types>
     <types>
         <members>donor360Addresses</members>
         <members>donor360Cases</members>
         <members>donor360Header</members>
+        <members>donor360MyWork</members>
         <members>donor360Programs</members>
         <members>donor360Softphone</members>
         <members>donor360Utils</members>
         <members>donorGivingChart</members>
+        <members>donorHousehold</members>
+        <members>donorHouseholdHeader</members>
         <members>donorRelationshipGraph</members>
         <members>donorTimeline</members>
+        <members>donorTransactions</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
         <members>Donor_360</members>
         <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>CaseOrigin</members>
+        <name>StandardValueSet</name>
     </types>
     <version>64.0</version>
 </Package>

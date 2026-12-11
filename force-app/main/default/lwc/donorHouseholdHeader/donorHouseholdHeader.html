@@ -1,0 +1,41 @@
+<template>
+    <article class="header slds-card">
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium slds-text-color_error">{error}</div>
+        </template>
+        <template lwc:if={isLoaded}>
+            <div class="banner">
+                <div class="identity">
+                    <div class="avatar" aria-hidden="true">{initials}</div>
+                    <div class="who">
+                        <p class="eyebrow">Household 360</p>
+                        <h1 class="name">{name}</h1>
+                        <p class="subtitle">{subtitle}</p>
+                        <p class="preferred">{preferredLine}</p>
+                        <div class="badges">
+                            <template for:each={badges} for:item="b">
+                                <span key={b.key} class={b.cls}>{b.label}</span>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <template lwc:if={hasKpis}>
+                <ul class="kpis">
+                    <template for:each={kpis} for:item="k">
+                        <li key={k.key} class="kpi">
+                            <span class="kpi-label">{k.label}</span>
+                            <span class="kpi-value">{k.value}</span>
+                            <span class="kpi-hint">{k.hint}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </template>
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative loading">
+                <lightning-spinner alternative-text="Loading household" size="small"></lightning-spinner>
+            </div>
+        </template>
+    </article>
+</template>

@@ -12,6 +12,7 @@
             <property name="title" type="String" default="Relationships" label="Card title"/>
             <objects>
                 <object>Contact</object>
+                <object>Account</object>
             </objects>
         </targetConfig>
     </targetConfigs>

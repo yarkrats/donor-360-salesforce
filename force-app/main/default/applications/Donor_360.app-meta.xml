@@ -2,25 +2,35 @@
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>View</actionName>
-        <comment>In the Donor 360 app, Contacts open on the Donor 360 record page.</comment>
+        <comment>In this app, Contacts open on the Donor 360 record page.</comment>
         <content>Donor_360_Contact</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
         <pageOrSobjectType>Contact</pageOrSobjectType>
     </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>In this app, Accounts (households) open on the Household page.</comment>
+        <content>Donor_360_Household</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+    </actionOverrides>
     <brand>
         <headerColor>#0B5CAB</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>Donor service console: every donor&apos;s giving, touchpoints and relationships on one page.</description>
+    <description>Service Console Experiment: my work, plus every donor&apos;s and household&apos;s giving, interactions and relationships on one page.</description>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
-    <label>Donor 360</label>
+    <label>Service Console Experiment</label>
     <navType>Standard</navType>
+    <tabs>My_Work</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Account</tabs>
     <tabs>standard-Opportunity</tabs>

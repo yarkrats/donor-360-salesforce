@@ -1,1 +1,1 @@
-SELECT Id, Name, Type, Phone, BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry FROM Account WHERE Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')
+SELECT Id, Name, Type, Phone, BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry, Direct_Mail_Status__c, Mail_Frequency__c FROM Account WHERE Name IN ('Whitfield Household','Reyes Household','Whitfield Family Foundation','Bayview University','Northshore Charitable (DAF)')

@@ -122,10 +122,10 @@ private class Donor360ControllerTest {
                 kinds.add(i.kind);
             }
             Assert.isTrue(
-                kinds.containsAll(new Set<String>{ 'call', 'task', 'event', 'case', 'gift', 'campaign' }),
+                kinds.containsAll(new Set<String>{ 'call', 'task', 'case', 'gift', 'campaign' }),
                 'got ' + kinds
             );
-            Assert.isTrue(items[0].upcoming, 'the future lunch should sort first');
+            Assert.isFalse(kinds.contains('event'), 'meetings are left out of the timeline');
             for (Integer i = 1; i < items.size(); i++) {
                 if (items[i].occurredAt != null && items[i - 1].occurredAt != null) {
                     Assert.isTrue(items[i - 1].occurredAt >= items[i].occurredAt, 'not sorted');
@@ -152,6 +152,40 @@ private class Donor360ControllerTest {
             Assert.areEqual(1, byType.get('organization'));
             // donor->household, donor->spouse, spouse->household, donor->employer
             Assert.areEqual(4, g.edges.size());
+        }
+    }
+
+    static Id householdId() {
+        return [SELECT Id FROM Account WHERE Name = 'Test Household' LIMIT 1].Id;
+    }
+
+    @IsTest
+    static void givingSummaryRollsUpWholeHousehold() {
+        System.runAs(Donor360TestUsers.agent()) {
+            Donor360Controller.GivingSummary s = Donor360Controller.getGivingSummary(householdId());
+            Assert.areEqual(5425, s.lifetime, 'household total is every gift on the household');
+            Assert.areEqual(8, s.byYearDetail.size(), 'one detail per year in the chart');
+            Donor360Controller.YearDetail lastYear = s.byYearDetail[6];
+            Assert.areEqual(String.valueOf(Date.today().year() - 1), lastYear.label);
+            Assert.areEqual('Securities', lastYear.byMethod[0].label);
+            Assert.areEqual(5000, lastYear.byProgram[0].amount);
+        }
+    }
+
+    @IsTest
+    static void householdGraphPutsMembersUnderHousehold() {
+        System.runAs(Donor360TestUsers.agent()) {
+            Donor360Controller.Graph g = Donor360Controller.getRelationshipGraph(householdId());
+            Map<String, Integer> byType = new Map<String, Integer>();
+            for (Donor360Controller.GraphNode n : g.nodes) {
+                byType.put(n.type, (byType.containsKey(n.type) ? byType.get(n.type) : 0) + 1);
+            }
+            Assert.areEqual(1, byType.get('household'));
+            Assert.areEqual(2, byType.get('person'));
+            Assert.areEqual(1, byType.get('organization'), 'the employer of a member');
+            Assert.isNull(byType.get('donor'));
+            // household->2 members, member->employer
+            Assert.areEqual(3, g.edges.size());
         }
     }
 }

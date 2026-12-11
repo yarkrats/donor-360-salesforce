@@ -1,0 +1,41 @@
+.sample {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: #747474;
+    margin-bottom: 0.75rem;
+}
+.status {
+    width: 140px;
+}
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.tile {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.5rem;
+    background: #f3f9ff;
+}
+.tile-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #747474;
+}
+.tile-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #032d60;
+}
+.table {
+    height: 420px;
+}
+.loading {
+    min-height: 120px;
+}

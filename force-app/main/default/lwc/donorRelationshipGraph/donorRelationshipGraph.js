@@ -18,7 +18,34 @@ const STYLE = {
  * Lays the donor out in the middle and everyone else on a circle around them,
  * household first, then people, then organizations, so related things sit together.
  */
+function spread(count, y) {
+    // Wide enough that a long label centred on the outer nodes stays inside the SVG.
+    const margin = 100;
+    const step = count > 1 ? (SIZE - 2 * margin) / (count - 1) : 0;
+    return Array.from({ length: count }, (_, i) => ({ x: count > 1 ? margin + i * step : CENTER, y }));
+}
+
+/**
+ * Household view (no donor in the middle): household on top, members in a row
+ * below it, and the organizations they're connected to in a row below that.
+ */
+function treeLayout(graph) {
+    const positions = new Map();
+    const household = graph.nodes.find((n) => n.type === 'household');
+    const people = graph.nodes.filter((n) => n.type === 'person');
+    const orgs = graph.nodes.filter((n) => n.type === 'organization');
+    positions.set(household.id, { x: CENTER, y: 70 });
+    spread(people.length, 250).forEach((p, i) => positions.set(people[i].id, p));
+    // Organisation names are long, so stagger the row: neighbours sit at different heights
+    // and their labels can't run into each other.
+    spread(orgs.length, 450).forEach((p, i) => positions.set(orgs[i].id, { x: p.x, y: i % 2 ? 380 : 450 }));
+    return positions;
+}
+
 function layout(graph) {
+    if (!graph.nodes.some((n) => n.type === 'donor') && graph.nodes.some((n) => n.type === 'household')) {
+        return treeLayout(graph);
+    }
     const order = { household: 0, person: 1, organization: 2 };
     const center = graph.nodes.find((n) => n.type === 'donor') || graph.nodes[0];
     const others = graph.nodes.filter((n) => n !== center).sort((a, b) => order[a.type] - order[b.type]);
@@ -40,7 +67,7 @@ export default class DonorRelationshipGraph extends NavigationMixin(LightningEle
     hoveredId;
     viewBox = `0 0 ${SIZE} ${SIZE}`;
 
-    @wire(getRelationshipGraph, { contactId: '$recordId' })
+    @wire(getRelationshipGraph, { recordId: '$recordId' })
     wired({ data, error }) {
         if (data) {
             this.graph = data;

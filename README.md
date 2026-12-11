@@ -1,6 +1,6 @@
 # Donor 360 for Salesforce
 
-A Contact record page for nonprofit donor service: open a Contact and see who the donor is, how they give, every touchpoint and who they are connected to, on one page.
+A service console for nonprofit donor care, shown in the **Service Console Experiment** app: a **My Work** home for agents, a Contact page that shows who the donor is, how they give, every touchpoint and who they are connected to, and a matching Household (Account) page.
 
 It was built for a Salesforce learning-community kickoff, so it deliberately does things **the Salesforce way**:
 
@@ -8,7 +8,8 @@ It was built for a Salesforce learning-community kickoff, so it deliberately doe
 | --- | --- |
 | Data model | Standard objects first (Contact, Account as household, Opportunity as gift, Case, Task/Event, Campaign) plus two small custom objects (`Program__c`, `Donor_Relationship__c`) and formula fields |
 | Out-of-the-box UI | `Donor_360_Contact_Standard`: Highlights Panel, Dynamic Forms sections with a visibility rule, related lists, Activity timeline. No code |
-| Lightning Web Components | `Donor_360_Contact`: hero header with health ring and KPIs, giving chart, unified timeline and interactive relationship graph |
+| Lightning Web Components | `Donor_360_Contact`: hero header with health ring and KPIs, clickable giving chart, transactions, interactions and interactive relationship graph. `Donor_360_Household`: the same for a household. `My_Work`: the agent's cases and tasks |
+| Open source | [Time Warp (timeline-lwc)](https://github.com/deejay-hub/timeline-lwc), installed as a package and configured with custom metadata, on the Interactions tab |
 | Apex | One read-only controller (`Donor360Controller`) using `with sharing` and `WITH USER_MODE`, plus tests |
 | Security | A `Donor_360` permission set that grants the app, objects, fields and Apex |
 
@@ -20,22 +21,26 @@ Prerequisites: [Salesforce CLI](https://developer.salesforce.com/tools/salesforc
 # 1. Connect your org (opens a browser to log in)
 sf org login web --alias donor360 --set-default
 
-# 2. Deploy everything (runs the Apex tests, which production/DE orgs require)
+# 2. Install Time Warp (the open-source timeline on the Interactions tab), then deploy
+#    everything (runs the Apex tests, which production/DE orgs require)
+sf package install --package 04tIg0000004fiDIAQ --wait 20 --no-prompt --security-type AllUsers
 sf project deploy start --manifest manifest/package.xml --test-level RunLocalTests
 
 # 3. Give yourself access
 sf org assign permset --name Donor_360
+sf org assign permset --name bmpyrckt__Timeline_User
 
 # 4. Load demo donors (safe to re-run; dates are relative to today)
 #    Your user needs "Marketing User" checked to create Campaigns: Setup > Users > Edit.
 sf apex run --file scripts/apex/seed-demo-data.apex
 sf apex run --file scripts/apex/seed-panels-data.apex   # programs, events, seasonal address
+sf apex run --file scripts/apex/seed-console-data.apex  # phone/email/chat cases, direct mail, household mail preferences
 
 # 5. Open the app
 sf org open --path lightning/app/c__Donor_360
 ```
 
-Open **Contacts → Eleanor Whitfield** (major donor) or **Marcus Reyes** (lapsing sustainer).
+The app opens on **My Work**. Open **Contacts → Eleanor Whitfield** (major donor) or **Marcus Reyes** (lapsing sustainer), or their households under **Accounts**.
 
 ## Scripts
 
@@ -43,7 +48,7 @@ Each script has a PowerShell version for Windows and a bash version for Mac/Linu
 
 | Script | What it does |
 | --- | --- |
-| `scripts/deploy.ps1 [-Seed]` / `deploy.sh [org] [--seed]` | Deploy everything in the manifest (runs Apex tests) and assign the permission set; `-Seed` also runs the Apex seed scripts |
+| `scripts/deploy.ps1 [-Seed]` / `deploy.sh [org] [--seed]` | Install Time Warp if needed, deploy everything in the manifest (runs Apex tests) and assign the permission sets; `-Seed` also runs the Apex seed scripts |
 | `scripts/retrieve.ps1 [-Metadata Type:Name]` / `retrieve.sh [org] [Type:Name]` | Pull metadata down from the org and show what changed compared with Git |
 | `scripts/data-export.ps1` / `data-export.sh` | Export the demo records to `data/demo` (JSON + plan) using the queries in `data/queries` |
 | `scripts/data-import.ps1 [-Reset]` / `data-import.sh [org] [--reset]` | Import `data/demo` into an org; `-Reset` first deletes existing demo records |
@@ -57,17 +62,22 @@ On Windows, if PowerShell blocks the scripts, run them as `powershell -Execution
 
 ```
 force-app/main/default/
-  applications/   Donor_360 Lightning app (Contacts open on the Donor 360 page in this app)
-  classes/        Donor360Controller + tests
-  flexipages/     Donor_360_Contact (polished) and Donor_360_Contact_Standard (no code)
+  applications/   Donor_360 Lightning app, labelled "Service Console Experiment" (Contacts and Accounts
+                  open on the Donor 360 pages in this app)
+  classes/        Donor360Controller, Donor360HouseholdController, Donor360MyWorkController,
+                  Donor360TransactionService (+ mock source) and tests
+  customMetadata/ Time Warp configuration for gifts
+  flexipages/     Donor_360_Contact (polished), Donor_360_Contact_Standard (no code),
+                  Donor_360_Household (Account), My_Work (app page)
   lwc/            donor360Header, donorGivingChart, donorTimeline, donorRelationshipGraph, donor360Utils,
-                  donor360Cases, donor360Programs, donor360Addresses, donor360Softphone (utility bar)
+                  donor360Cases, donor360Programs, donor360Addresses, donor360Softphone (utility bar),
+                  donorTransactions, donorHouseholdHeader, donorHousehold, donor360MyWork
   objects/        Contact/Opportunity/Campaign/CampaignMember custom fields, Program__c,
                   Program_Enrollment__c, Donor_Relationship__c
   permissionsets/ Donor_360
-  tabs/           Program__c
+  tabs/           Program__c, My_Work
 manifest/package.xml   the list of metadata to retrieve/deploy
-scripts/apex/          seed-demo-data.apex, seed-panels-data.apex
+scripts/apex/          seed-demo-data.apex, seed-panels-data.apex, seed-console-data.apex
 jest-mocks/            Jest stubs for platform modules (navigation, utility bar API)
 ```
 
@@ -90,4 +100,14 @@ Four more components port the rest of the prototype. Three go on the Contact pag
 | `donor360Addresses` | Mailing, Other and household addresses as pins on a real map, with direct-mail status | `getRecord` plus the `lightning-map` base component. `Do_Not_Mail__c`, `Other_Address_Label__c` and `Other_Address_Season__c` drive the mail badges |
 | `donor360Softphone` | A simulated softphone in the **Phone** utility: ring, answer (opens the donor's page), live timer in the utility bar, notes, then **Save Activity** | `getCallQueue` (Apex) for the queue; `createRecord` saves a real call `Task`, so it appears in the standard Activity timeline |
 
-To demo the call: open the **Phone** utility, click **Simulate incoming call**, then **Answer**. Talk for a bit, click **End call** and **Save Activity**. The call shows up under Activity on the contact. To make the same donor ring every time, set **Caller Contact Id** on the utility in App Manager (Donor 360, Utility Items).
+To demo the call: open the **Phone** utility, click **Simulate incoming call**, then **Answer**. Talk for a bit, click **End call** and **Save Activity**. The call shows up under Activity on the contact. To make the same donor ring every time, set **Caller Contact Id** on the utility in App Manager (Service Console Experiment, Utility Items).
+
+## Round 2: households, My Work, transactions
+
+| Piece | Notes |
+| --- | --- |
+| **My Work** (`donor360MyWork`) | The app's first tab. The agent's own Phone, Email and Chat cases (Web is left out), open or completed, with channel filters and search, plus open tasks with overdue flags |
+| **Giving** tab | Was "Donor 360". Click a year's bar to see where that year's money went and how it was given; click again or **Show all years** to reset |
+| **Interactions** tab | Two sub-tabs: **Timeline** is Time Warp (open source), **Cards** is our filterable `donorTimeline`. Meetings are no longer shown in the cards |
+| **Transactions** tab | `donorTransactions` reads `Donor360TransactionService`. Today the rows come from `Donor360MockTransactionSource`, generated from the donor's real gifts. To plug in the payments API, write a class that implements `Donor360TransactionSource` and change `SOURCE_CLASS` |
+| **Household** page | Account page with a banner and household giving bar, a graph with the household on top and its people below, and Addresses, Individuals, Giving, Interactions (direct mail, plus calls only when the household has a landline in Account Phone) and Preferences (direct mail by address) tabs |

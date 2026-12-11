@@ -8,7 +8,6 @@ const KINDS = {
     call: { label: 'Calls', icon: 'standard:log_a_call', accent: '#48c3cc' },
     email: { label: 'Emails', icon: 'standard:email', accent: '#939393' },
     task: { label: 'Tasks', icon: 'standard:task', accent: '#3ba755' },
-    event: { label: 'Meetings', icon: 'standard:event', accent: '#cb65ff' },
     case: { label: 'Cases', icon: 'standard:case', accent: '#f2cf5b' },
     gift: { label: 'Gifts', icon: 'standard:opportunity', accent: '#ff5d2d' },
     campaign: { label: 'Campaigns', icon: 'standard:campaign', accent: '#f49756' }
