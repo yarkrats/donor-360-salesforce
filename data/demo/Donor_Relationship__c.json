@@ -1,0 +1,81 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef1"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Contact__c": "@ContactRef2",
+            "Type__c": "Spouse",
+            "Notes__c": "Co-trustee of the family foundation"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef2"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Contact__c": "@ContactRef3",
+            "Type__c": "Child",
+            "Notes__c": "Volunteers at the food bank"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef3"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Contact__c": "@ContactRef4",
+            "Type__c": "Child",
+            "Notes__c": "Prospect"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef4"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Contact__c": "@ContactRef6",
+            "Type__c": "Colleague",
+            "Notes__c": "Introduced at the Spring Gala"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef5"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Account__c": "@AccountRef3",
+            "Type__c": "Foundation Trustee"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef6"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Account__c": "@AccountRef4",
+            "Type__c": "Employer",
+            "Notes__c": "Emerita; matching gifts eligible"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef7"
+            },
+            "Contact__c": "@ContactRef1",
+            "Related_Account__c": "@AccountRef5",
+            "Type__c": "DAF Advisor"
+        },
+        {
+            "attributes": {
+                "type": "Donor_Relationship__c",
+                "referenceId": "Donor_Relationship__cRef8"
+            },
+            "Contact__c": "@ContactRef2",
+            "Related_Contact__c": "@ContactRef1",
+            "Type__c": "Spouse"
+        }
+    ]
+}

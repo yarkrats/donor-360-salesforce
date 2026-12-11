@@ -1,0 +1,81 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef1"
+            },
+            "Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef1",
+            "Role__c": "Lead Funder",
+            "Start_Date__c": "2014-03-01",
+            "Status__c": "Active"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef2"
+            },
+            "Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef2",
+            "Role__c": "Sustaining Donor",
+            "Start_Date__c": "2018-09-01",
+            "Status__c": "Active"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef3"
+            },
+            "Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef3",
+            "Role__c": "Donor",
+            "Start_Date__c": "2020-08-01",
+            "Status__c": "Active"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef4"
+            },
+            "Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef4",
+            "Role__c": "Volunteer + Donor",
+            "Start_Date__c": "2021-01-15",
+            "Status__c": "Active"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef5"
+            },
+            "Contact__c": "@ContactRef1",
+            "Program__c": "@Program__cRef5",
+            "Role__c": "Pledge",
+            "Start_Date__c": "2022-11-01",
+            "Status__c": "Pledged"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef6"
+            },
+            "Contact__c": "@ContactRef5",
+            "Program__c": "@Program__cRef4",
+            "Role__c": "Volunteer",
+            "Start_Date__c": "2023-04-01",
+            "Status__c": "Lapsed"
+        },
+        {
+            "attributes": {
+                "type": "Program_Enrollment__c",
+                "referenceId": "Program_Enrollment__cRef7"
+            },
+            "Contact__c": "@ContactRef3",
+            "Program__c": "@Program__cRef4",
+            "Role__c": "Volunteer",
+            "Start_Date__c": "2024-06-01",
+            "Status__c": "Active"
+        }
+    ]
+}
