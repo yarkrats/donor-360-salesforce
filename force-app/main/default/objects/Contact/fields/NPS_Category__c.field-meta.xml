@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>NPS_Category__c</fullName>
     <description>Promoter / Passive / Detractor, calculated from NPS Score. A formula field: no code needed.</description>
+    <externalId>false</externalId>
     <formula>IF(ISBLANK(NPS_Score__c), &quot;&quot;,
   IF(NPS_Score__c &gt;= 9, &quot;Promoter&quot;,
   IF(NPS_Score__c &gt;= 7, &quot;Passive&quot;, &quot;Detractor&quot;)))</formula>

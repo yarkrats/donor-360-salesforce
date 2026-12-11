@@ -4,7 +4,7 @@
     <description>How the donor prefers to be contacted.</description>
     <label>Preferred Channel</label>
     <required>false</required>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

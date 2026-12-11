@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Do_Not_Mail__c</fullName>
-    <label>Do Not Mail</label>
-    <description>Suppresses direct mail to every address on this donor.</description>
-    <type>Checkbox</type>
     <defaultValue>false</defaultValue>
+    <description>Suppresses direct mail to every address on this donor.</description>
+    <label>Do Not Mail</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
 </CustomField>

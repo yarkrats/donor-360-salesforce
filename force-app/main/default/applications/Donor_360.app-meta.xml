@@ -5,18 +5,20 @@
         <comment>In the Donor 360 app, Contacts open on the Donor 360 record page.</comment>
         <content>Donor_360_Contact</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Contact</pageOrSobjectType>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
+        <pageOrSobjectType>Contact</pageOrSobjectType>
     </actionOverrides>
     <brand>
         <headerColor>#0B5CAB</headerColor>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
-    <description>Donor service console: every donor's giving, touchpoints and relationships on one page.</description>
+    <description>Donor service console: every donor&apos;s giving, touchpoints and relationships on one page.</description>
     <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Donor 360</label>
     <navType>Standard</navType>
     <tabs>standard-Contact</tabs>

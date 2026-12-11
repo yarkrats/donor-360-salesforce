@@ -1,19 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Event_Type__c</fullName>
-    <label>Event Type</label>
     <description>Drives the icon on the Donor 360 Programs panel and the Races Run / Events Hosted counts.</description>
-    <type>Picklist</type>
+    <label>Event Type</label>
     <required>false</required>
+    <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
-            <value><fullName>Gala</fullName><default>false</default><label>Gala</label></value>
-            <value><fullName>Run</fullName><default>false</default><label>Run</label></value>
-            <value><fullName>Volunteer Day</fullName><default>false</default><label>Volunteer Day</label></value>
-            <value><fullName>Hosted Event</fullName><default>false</default><label>Hosted Event</label></value>
-            <value><fullName>Reception</fullName><default>true</default><label>Reception</label></value>
+            <value>
+                <fullName>Gala</fullName>
+                <default>false</default>
+                <label>Gala</label>
+            </value>
+            <value>
+                <fullName>Run</fullName>
+                <default>false</default>
+                <label>Run</label>
+            </value>
+            <value>
+                <fullName>Volunteer Day</fullName>
+                <default>false</default>
+                <label>Volunteer Day</label>
+            </value>
+            <value>
+                <fullName>Hosted Event</fullName>
+                <default>false</default>
+                <label>Hosted Event</label>
+            </value>
+            <value>
+                <fullName>Reception</fullName>
+                <default>true</default>
+                <label>Reception</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

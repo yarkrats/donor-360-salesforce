@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Color__c</fullName>
     <description>Hex color used for this program in Donor 360 charts, e.g. #0176D3.</description>
+    <externalId>false</externalId>
     <label>Chart Color</label>
     <length>7</length>
     <required>false</required>

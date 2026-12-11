@@ -4,7 +4,7 @@
     <description>Self-reported or modeled household income band.</description>
     <label>Income Band</label>
     <required>false</required>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

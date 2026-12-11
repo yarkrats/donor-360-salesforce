@@ -2,10 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Sentiment_Score__c</fullName>
     <description>Relationship health score from 0 (at risk) to 100 (thriving).</description>
+    <externalId>false</externalId>
     <label>Sentiment Score</label>
     <precision>3</precision>
     <required>false</required>
     <scale>0</scale>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Number</type>
+    <unique>false</unique>
 </CustomField>

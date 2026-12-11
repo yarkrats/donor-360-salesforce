@@ -4,6 +4,7 @@
     <description>How the gift was paid.</description>
     <label>Payment Method</label>
     <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

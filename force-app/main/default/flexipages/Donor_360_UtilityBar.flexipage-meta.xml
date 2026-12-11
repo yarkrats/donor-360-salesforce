@@ -24,6 +24,10 @@
                     <value>Phone</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+                    <name>queueSize</name>
+                    <value>3</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>scrollable</name>
                     <type>decorator</type>
                     <value>true</value>
@@ -33,11 +37,7 @@
                     <type>decorator</type>
                     <value>360</value>
                 </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>queueSize</name>
-                    <value>3</value>
-                </componentInstanceProperties>
-                <componentName>c:donor360Softphone</componentName>
+                <componentName>donor360Softphone</componentName>
                 <identifier>c_donor360Softphone_1</identifier>
             </componentInstance>
         </itemInstances>

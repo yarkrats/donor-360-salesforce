@@ -2,10 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Volunteer_Hours__c</fullName>
     <description>Lifetime volunteer hours logged.</description>
+    <externalId>false</externalId>
     <label>Volunteer Hours</label>
     <precision>6</precision>
     <required>false</required>
     <scale>1</scale>
-    <trackTrending>false</trackTrending>
+    <trackFeedHistory>false</trackFeedHistory>
     <type>Number</type>
+    <unique>false</unique>
 </CustomField>
