@@ -16,7 +16,6 @@
                 <identifier>force_highlightsPanel_1</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>header</name>
         <type>Region</type>
     </flexiPageRegions>
@@ -31,7 +30,6 @@
                 <identifier>flexipage_tabset_32</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
@@ -42,7 +40,6 @@
                 <identifier>runtime_sales_activities_activityPanel_33</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>

@@ -15,10 +15,8 @@
     </brand>
     <description>Donor service console: every donor's giving, touchpoints and relationships on one page.</description>
     <formFactors>Large</formFactors>
-    <isNavAutomaticallyCollapsed>false</isNavAutomaticallyCollapsed>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
-    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Donor 360</label>
     <navType>Standard</navType>
     <tabs>standard-Contact</tabs>

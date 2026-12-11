@@ -12,7 +12,6 @@
                 <identifier>c_donor360Header_1</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>header</name>
         <type>Region</type>
     </flexiPageRegions>
@@ -27,7 +26,6 @@
                 <identifier>flexipage_tabset_45</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>main</name>
         <type>Region</type>
     </flexiPageRegions>
@@ -48,7 +46,6 @@
                 <identifier>runtime_sales_activities_activityPanel_47</identifier>
             </componentInstance>
         </itemInstances>
-        <mode>Replace</mode>
         <name>sidebar</name>
         <type>Region</type>
     </flexiPageRegions>
