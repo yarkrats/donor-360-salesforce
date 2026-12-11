@@ -2,6 +2,8 @@
 // Run with:  sf apex run --file scripts/apex/seed-demo-data.apex
 // Safe to re-run: it deletes the previous demo records first.
 // All dates are relative to today, so the demo always looks current.
+// States and countries use full names, so this works whether or not the org
+// has State and Country/Territory picklists turned on.
 
 Date today = Date.today();
 Integer y = today.year();
@@ -59,14 +61,16 @@ Account whitfieldHH = new Account(
     Phone = '(415) 555-0199',
     BillingStreet = '2480 Pacific Avenue',
     BillingCity = 'San Francisco',
-    BillingState = 'CA',
+    BillingState = 'California',
+    BillingCountry = 'United States',
     BillingPostalCode = '94115'
 );
 Account reyesHH = new Account(
     Name = 'Reyes Household',
     BillingStreet = '77 Mission Bay Blvd',
     BillingCity = 'San Francisco',
-    BillingState = 'CA',
+    BillingState = 'California',
+    BillingCountry = 'United States',
     BillingPostalCode = '94158'
 );
 Account foundation = new Account(Name = 'Whitfield Family Foundation', Type = 'Other');
@@ -90,11 +94,13 @@ Contact ellie = new Contact(
     Birthdate = Date.newInstance(y - 64, 3, 4),
     MailingStreet = '2480 Pacific Avenue',
     MailingCity = 'San Francisco',
-    MailingState = 'CA',
+    MailingState = 'California',
+    MailingCountry = 'United States',
     MailingPostalCode = '94115',
     OtherStreet = '9 Vine Hill Road',
     OtherCity = 'Sonoma',
-    OtherState = 'CA',
+    OtherState = 'California',
+    OtherCountry = 'United States',
     OtherPostalCode = '95476',
     Donor_Status__c = 'Active Donor',
     Donor_Segment__c = 'Major Gift',
@@ -149,7 +155,8 @@ Contact marcus = new Contact(
     Birthdate = Date.newInstance(y - 38, 7, 14),
     MailingStreet = '77 Mission Bay Blvd',
     MailingCity = 'San Francisco',
-    MailingState = 'CA',
+    MailingState = 'California',
+    MailingCountry = 'United States',
     MailingPostalCode = '94158',
     Donor_Status__c = 'Lapsing',
     Donor_Segment__c = 'Sustainer',
