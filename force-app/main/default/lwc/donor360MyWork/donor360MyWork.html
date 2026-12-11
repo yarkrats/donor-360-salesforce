@@ -86,9 +86,13 @@
                                         <span class="pill">{c.status}</span>
                                     </div>
                                     <p class="meta">
-                                        #{c.caseNumber} · {c.channel} ·
+                                        <span>#{c.caseNumber}</span>
+                                        <span class="sep">·</span>
+                                        <span>{c.channel}</span>
+                                        <span class="sep">·</span>
                                         <a href="#" data-id={c.contactId} onclick={handleOpen}>{c.contactName}</a>
-                                        · {c.when}
+                                        <span class="sep">·</span>
+                                        <span>{c.when}</span>
                                     </p>
                                 </div>
                             </li>
@@ -107,9 +111,10 @@
                             <li key={t.id} class="task">
                                 <a href="#" data-id={t.id} onclick={handleOpen} class="case-subject">{t.subject}</a>
                                 <p class={t.dueClass}>
-                                    {t.due}
+                                    <span>{t.due}</span>
                                     <template lwc:if={t.whoName}>
-                                        · <a href="#" data-id={t.whoId} onclick={handleOpen}>{t.whoName}</a>
+                                        <span class="sep">·</span>
+                                        <a href="#" data-id={t.whoId} onclick={handleOpen}>{t.whoName}</a>
                                     </template>
                                 </p>
                             </li>

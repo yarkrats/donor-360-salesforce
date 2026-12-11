@@ -19,7 +19,8 @@ const STYLE = {
  * household first, then people, then organizations, so related things sit together.
  */
 function spread(count, y) {
-    const margin = 70;
+    // Wide enough that a long label centred on the outer nodes stays inside the SVG.
+    const margin = 100;
     const step = count > 1 ? (SIZE - 2 * margin) / (count - 1) : 0;
     return Array.from({ length: count }, (_, i) => ({ x: count > 1 ? margin + i * step : CENTER, y }));
 }

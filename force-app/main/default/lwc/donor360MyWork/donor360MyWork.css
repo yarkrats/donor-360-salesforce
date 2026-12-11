@@ -119,6 +119,9 @@
     font-size: 0.75rem;
     color: #747474;
 }
+.sep {
+    margin: 0 0.375rem;
+}
 .overdue {
     color: #ba0517;
     font-weight: 600;
