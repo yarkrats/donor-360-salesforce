@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <description>How the gift was paid.</description>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Credit Card</fullName>
+                <default>false</default>
+                <label>Credit Card</label>
+            </value>
+            <value>
+                <fullName>Bank (ACH)</fullName>
+                <default>false</default>
+                <label>Bank (ACH)</label>
+            </value>
+            <value>
+                <fullName>Check</fullName>
+                <default>false</default>
+                <label>Check</label>
+            </value>
+            <value>
+                <fullName>Securities</fullName>
+                <default>false</default>
+                <label>Securities</label>
+            </value>
+            <value>
+                <fullName>DAF Grant</fullName>
+                <default>false</default>
+                <label>DAF Grant</label>
+            </value>
+            <value>
+                <fullName>IRA (QCD)</fullName>
+                <default>false</default>
+                <label>IRA (QCD)</label>
+            </value>
+            <value>
+                <fullName>In-Kind</fullName>
+                <default>false</default>
+                <label>In-Kind</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Donor_Segment__c</fullName>
+    <description>Fundraising segment used to route and prioritize this donor.</description>
+    <label>Donor Segment</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Major Gift</fullName>
+                <default>false</default>
+                <label>Major Gift</label>
+            </value>
+            <value>
+                <fullName>Mid-Level</fullName>
+                <default>false</default>
+                <label>Mid-Level</label>
+            </value>
+            <value>
+                <fullName>Sustainer</fullName>
+                <default>false</default>
+                <label>Sustainer</label>
+            </value>
+            <value>
+                <fullName>Annual Fund</fullName>
+                <default>false</default>
+                <label>Annual Fund</label>
+            </value>
+            <value>
+                <fullName>Planned Giving</fullName>
+                <default>false</default>
+                <label>Planned Giving</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

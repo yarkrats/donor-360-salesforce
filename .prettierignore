@@ -1,0 +1,5 @@
+**/staticresources/**
+.sf
+.sfdx
+node_modules
+**/*.xml

@@ -1,0 +1,98 @@
+.graph {
+    width: 100%;
+    max-height: 460px;
+    display: block;
+    background: radial-gradient(circle at center, #f3f9ff 0%, #fff 70%);
+    border-radius: 0.75rem;
+}
+.edge line {
+    stroke: #c9c9c9;
+    stroke-width: 1.5;
+    transition:
+        stroke 150ms,
+        opacity 150ms;
+}
+.edge text {
+    font-size: 10px;
+    fill: #747474;
+    opacity: 0;
+    transition: opacity 150ms;
+}
+.edge_active line {
+    stroke: #0b5cab;
+    stroke-width: 2.5;
+}
+.edge_active text {
+    opacity: 1;
+    fill: #0b5cab;
+    font-weight: 700;
+}
+.node {
+    cursor: pointer;
+    transition: opacity 150ms;
+    animation: pop 450ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    outline: none;
+}
+.node circle {
+    stroke: #fff;
+    stroke-width: 3;
+    filter: drop-shadow(0 3px 6px rgba(3, 45, 96, 0.25));
+    transition: transform 150ms;
+}
+.node:hover circle,
+.node:focus circle {
+    transform: scale(1.08);
+}
+.node_donor circle {
+    fill: #0b5cab;
+}
+.node_household circle {
+    fill: #06a59a;
+}
+.node_person circle {
+    fill: #9050e9;
+}
+.node_org circle {
+    fill: #fe9339;
+}
+.badge {
+    fill: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    pointer-events: none;
+}
+.node_donor .badge {
+    font-size: 20px;
+}
+.label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #181818;
+    pointer-events: none;
+}
+.sublabel {
+    font-size: 10px;
+    fill: #747474;
+    pointer-events: none;
+}
+.dim {
+    opacity: 0.25;
+}
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.empty {
+    text-align: center;
+    color: #747474;
+    padding-top: 0.5rem;
+}
+.loading {
+    min-height: 160px;
+}

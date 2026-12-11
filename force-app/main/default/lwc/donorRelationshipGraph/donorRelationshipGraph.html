@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title={title} icon-name="standard:household">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative loading">
+                    <lightning-spinner alternative-text="Loading relationships" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={hasGraph}>
+                <svg class="graph" viewBox={viewBox} role="img" aria-label="Relationship graph">
+                    <g class="edges">
+                        <template for:each={edges} for:item="e">
+                            <g key={e.key} class={e.cls}>
+                                <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2}></line>
+                                <text x={e.mx} y={e.my} text-anchor="middle">{e.label}</text>
+                            </g>
+                        </template>
+                    </g>
+                    <template for:each={nodes} for:item="n">
+                        <g key={n.key} transform={n.transform}>
+                            <g
+                                class={n.cls}
+                                style={n.style}
+                                data-id={n.id}
+                                tabindex="0"
+                                role="link"
+                                aria-label={n.label}
+                                onmouseenter={handleEnter}
+                                onmouseleave={handleLeave}
+                                onfocus={handleEnter}
+                                onblur={handleLeave}
+                                onclick={handleOpen}
+                                onkeydown={handleKey}
+                            >
+                                <circle r={n.r}></circle>
+                                <text class="badge" text-anchor="middle" dy="0.35em">{n.badge}</text>
+                                <text class="label" text-anchor="middle" y={n.labelY}>{n.label}</text>
+                                <text class="sublabel" text-anchor="middle" y={n.sublabelY}>{n.sublabel}</text>
+                            </g>
+                        </g>
+                    </template>
+                </svg>
+                <template lwc:if={isAlone}>
+                    <p class="empty">
+                        No relationships recorded yet. Add one from the Donor Relationships related list.
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

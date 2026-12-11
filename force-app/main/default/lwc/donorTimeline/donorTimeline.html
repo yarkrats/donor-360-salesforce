@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title={title} icon-name="standard:timeline">
+        <div class="slds-p-horizontal_medium">
+            <div class="filters">
+                <template for:each={filters} for:item="f">
+                    <lightning-button
+                        key={f.key}
+                        data-key={f.key}
+                        label={f.label}
+                        variant={f.variant}
+                        class="filter"
+                        onclick={handleFilter}
+                    ></lightning-button>
+                </template>
+            </div>
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative loading">
+                    <lightning-spinner alternative-text="Loading timeline" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <div class="empty">Nothing here yet.</div>
+            </template>
+            <ol class="timeline">
+                <template for:each={entries} for:item="e">
+                    <li key={e.key} class={e.cls}>
+                        <span class="rail" style={e.railStyle}></span>
+                        <lightning-icon icon-name={e.icon} size="small" class="icon"></lightning-icon>
+                        <div class="content">
+                            <div class="title-row">
+                                <a href="#" data-id={e.recordId} onclick={handleOpen} class="title">{e.title}</a>
+                                <template lwc:if={e.upcoming}>
+                                    <span class="upcoming">Upcoming</span>
+                                </template>
+                            </div>
+                            <p class="meta">{e.meta}</p>
+                            <p class="body">{e.body}</p>
+                        </div>
+                    </li>
+                </template>
+            </ol>
+        </div>
+    </lightning-card>
+</template>

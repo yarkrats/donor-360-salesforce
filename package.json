@@ -1,0 +1,17 @@
+{
+  "name": "donor-360-salesforce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Donor 360 Contact record page for Salesforce - learning community kickoff demo",
+  "scripts": {
+    "test": "sfdx-lwc-jest",
+    "test:unit": "sfdx-lwc-jest",
+    "format": "prettier --write \"force-app/**/*.{cls,js,css,html}\" \"scripts/**/*.apex\"",
+    "format:check": "prettier --check \"force-app/**/*.{cls,js,css,html}\" \"scripts/**/*.apex\""
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^8.0.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-apex": "^2.4.0"
+  }
+}

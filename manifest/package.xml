@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Everything in the Donor 360 app. Used by:
+     sf project retrieve start --manifest manifest/package.xml
+     sf project deploy start  --manifest manifest/package.xml -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Donor360Controller</members>
+        <members>Donor360ControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Donor_360</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Contact.*</members>
+        <members>Opportunity.*</members>
+        <members>Program__c.*</members>
+        <members>Donor_Relationship__c.*</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Program__c</members>
+        <members>Donor_Relationship__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Program__c</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>Donor_360_Contact</members>
+        <members>Donor_360_Contact_Standard</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>donor360Header</members>
+        <members>donor360Utils</members>
+        <members>donorGivingChart</members>
+        <members>donorRelationshipGraph</members>
+        <members>donorTimeline</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Donor_360</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>64.0</version>
+</Package>

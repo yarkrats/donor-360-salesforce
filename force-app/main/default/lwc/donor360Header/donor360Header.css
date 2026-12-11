@@ -1,0 +1,178 @@
+:host {
+    display: block;
+}
+.header {
+    overflow: hidden;
+    border: none;
+}
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+        linear-gradient(120deg, #032d60 0%, #0b5cab 55%, #1b96ff 100%);
+}
+.identity {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    min-width: 0;
+}
+.avatar {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.16);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    opacity: 0.75;
+}
+.name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+.subtitle {
+    opacity: 0.9;
+}
+.preferred {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 0.15rem;
+}
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+.badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.badge_promoter {
+    background: #2e844a;
+    border-color: #2e844a;
+}
+.badge_passive {
+    background: #dd7a01;
+    border-color: #dd7a01;
+}
+.badge_detractor {
+    background: #ba0517;
+    border-color: #ba0517;
+}
+.sentiment {
+    position: relative;
+    flex: none;
+    text-align: center;
+}
+.ring {
+    width: 96px;
+    height: 96px;
+    transform: rotate(-90deg);
+}
+.ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 8;
+}
+.ring-value {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 900ms ease-out;
+}
+.ring_good {
+    stroke: #45c65a;
+}
+.ring_ok {
+    stroke: #fcc003;
+}
+.ring_risk {
+    stroke: #fe5c4c;
+}
+.ring-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.ring-score {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.ring-caption {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+}
+.sentiment-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    background: #fff;
+}
+.kpi {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1.25rem;
+    border-right: 1px solid #e5e5e5;
+}
+.kpi:last-child {
+    border-right: none;
+}
+.kpi-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #747474;
+}
+.kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #032d60;
+}
+.kpi-hint {
+    font-size: 0.75rem;
+    color: #747474;
+}
+.loading {
+    min-height: 140px;
+}
+@media (max-width: 600px) {
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

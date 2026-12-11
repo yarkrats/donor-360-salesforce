@@ -1,0 +1,61 @@
+<template>
+    <article class="header slds-card">
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium slds-text-color_error">{error}</div>
+        </template>
+        <template lwc:if={isLoaded}>
+            <div class="banner">
+                <div class="identity">
+                    <div class="avatar" aria-hidden="true">{initials}</div>
+                    <div class="who">
+                        <p class="eyebrow">Donor 360</p>
+                        <h1 class="name">{name}</h1>
+                        <p class="subtitle">{subtitle}</p>
+                        <p class="preferred">{preferredLine}</p>
+                        <div class="badges">
+                            <template for:each={badges} for:item="b">
+                                <span key={b.key} class={b.cls}>{b.label}</span>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <template lwc:if={hasSentiment}>
+                    <div class="sentiment" title="Relationship health score">
+                        <svg viewBox="0 0 80 80" class="ring" role="img" aria-label="Sentiment score">
+                            <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+                            <circle
+                                class={ringClass}
+                                cx="40"
+                                cy="40"
+                                r="34"
+                                stroke-dasharray={ringDasharray}
+                                stroke-dashoffset={ringDashoffset}
+                            ></circle>
+                        </svg>
+                        <div class="ring-text">
+                            <span class="ring-score">{sentiment}</span>
+                            <span class="ring-caption">health</span>
+                        </div>
+                        <p class="sentiment-label">{sentimentLabel}</p>
+                    </div>
+                </template>
+            </div>
+            <template lwc:if={hasKpis}>
+                <ul class="kpis">
+                    <template for:each={kpis} for:item="k">
+                        <li key={k.key} class="kpi">
+                            <span class="kpi-label">{k.label}</span>
+                            <span class="kpi-value">{k.value}</span>
+                            <span class="kpi-hint">{k.hint}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </template>
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative loading">
+                <lightning-spinner alternative-text="Loading donor" size="small"></lightning-spinner>
+            </div>
+        </template>
+    </article>
+</template>
