@@ -36,7 +36,9 @@ function treeLayout(graph) {
     const orgs = graph.nodes.filter((n) => n.type === 'organization');
     positions.set(household.id, { x: CENTER, y: 70 });
     spread(people.length, 250).forEach((p, i) => positions.set(people[i].id, p));
-    spread(orgs.length, 430).forEach((p, i) => positions.set(orgs[i].id, p));
+    // Organisation names are long, so stagger the row: neighbours sit at different heights
+    // and their labels can't run into each other.
+    spread(orgs.length, 450).forEach((p, i) => positions.set(orgs[i].id, { x: p.x, y: i % 2 ? 380 : 450 }));
     return positions;
 }
 
