@@ -65,7 +65,7 @@ public with sharing class Donor360InboundSimulator {
         }
         // Donors only, so the org's own sample contacts don't call in.
         List<Contact> donors = [
-            SELECT Id, AccountId
+            SELECT Id
             FROM Contact
             WHERE Donor_Status__c != NULL
             WITH USER_MODE
@@ -78,7 +78,7 @@ public with sharing class Donor360InboundSimulator {
         Scenario s = scenarios[random(scenarios.size())];
         Case c = new Case(
             ContactId = donor.Id,
-            AccountId = donor.AccountId,
+            // No AccountId: Salesforce fills it in from the contact, and agents can't edit it.
             Subject = s.subject,
             Description = s.message,
             Priority = s.priority,
