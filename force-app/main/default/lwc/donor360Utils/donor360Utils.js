@@ -21,6 +21,12 @@ export function formatDate(value) {
     return DATE.format(d);
 }
 
+/** 75 -> "01:15" */
+export function formatDuration(totalSeconds) {
+    const s = Math.max(0, Math.floor(totalSeconds || 0));
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
 export function initials(name) {
     return (name || '')
         .split(' ')

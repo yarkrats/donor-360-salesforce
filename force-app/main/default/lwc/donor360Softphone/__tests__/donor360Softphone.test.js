@@ -1,5 +1,6 @@
 import { createElement } from 'lwc';
-import Donor360Softphone, { formatDuration } from 'c/donor360Softphone';
+import Donor360Softphone from 'c/donor360Softphone';
+import { formatDuration } from 'c/donor360Utils';
 import getCallQueue from '@salesforce/apex/Donor360PanelsController.getCallQueue';
 import { createRecord, notifyRecordUpdateAvailable } from 'lightning/uiRecordApi';
 import { getNavigateCalledWith } from 'lightning/navigation';

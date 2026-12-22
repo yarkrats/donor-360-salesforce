@@ -1,0 +1,156 @@
+<template>
+    <lightning-modal-header label={title}></lightning-modal-header>
+    <lightning-modal-body>
+        <template lwc:if={error}>
+            <p class="error slds-m-bottom_small" role="alert">{error}</p>
+        </template>
+        <template lwc:if={needsDonor}>
+            <lightning-record-picker
+                class="donor-picker slds-m-bottom_small"
+                label="Donor"
+                placeholder="Search contacts"
+                object-api-name="Contact"
+                disabled={inProgress}
+                onchange={handleDonor}
+            ></lightning-record-picker>
+        </template>
+
+        <template lwc:if={hasDonor}>
+            <div class="donor">
+                <span class={avatarClass} aria-hidden="true">{donorInitials}</span>
+                <div class="donor-text">
+                    <p class="donor-name">{donorName}</p>
+                    <p class="weak">{address}</p>
+                    <template lwc:if={caseLine}><p class="weak">{caseLine}</p></template>
+                </div>
+                <template lwc:if={isPhone}>
+                    <div class="call-state" role="status">
+                        <span class="weak">{callLabel}</span>
+                        <span class="timer" aria-hidden="true">{duration}</span>
+                    </div>
+                </template>
+            </div>
+            <template lwc:if={warning}>
+                <p class="warning">
+                    <lightning-icon
+                        icon-name="utility:warning"
+                        size="x-small"
+                        alternative-text="Warning"
+                    ></lightning-icon>
+                    {warning}
+                </p>
+            </template>
+        </template>
+
+        <template lwc:if={isPhone}>
+            <template lwc:if={message}><blockquote class="quote">{message}</blockquote></template>
+            <template lwc:if={hasDonor}>
+                <div class="call-actions">
+                    <template lwc:if={isReady}>
+                        <lightning-button
+                            class="call"
+                            label="Call"
+                            variant="success"
+                            icon-name="utility:call"
+                            disabled={cannotCall}
+                            onclick={handleCall}
+                        ></lightning-button>
+                    </template>
+                    <template lwc:if={inProgress}>
+                        <lightning-button
+                            class="end"
+                            label="End call"
+                            variant="destructive"
+                            icon-name="utility:end_call"
+                            onclick={handleEndCall}
+                        ></lightning-button>
+                    </template>
+                </div>
+            </template>
+            <lightning-input label="Subject" value={subject} onchange={handleSubject}></lightning-input>
+            <lightning-textarea
+                class="body slds-m-top_x-small"
+                label="Call notes"
+                placeholder="Type notes while you talk…"
+                value={body}
+                onchange={handleBody}
+            ></lightning-textarea>
+        </template>
+
+        <template lwc:if={isEmail}>
+            <template lwc:if={message}><blockquote class="quote">{message}</blockquote></template>
+            <lightning-input label="Subject" value={subject} required onchange={handleSubject}></lightning-input>
+            <lightning-textarea
+                class="body email-body slds-m-top_x-small"
+                label="Message"
+                required
+                value={body}
+                onchange={handleBody}
+            ></lightning-textarea>
+            <p class="weak slds-m-top_xx-small">Demo: the email is logged to Activity but not actually sent.</p>
+        </template>
+
+        <template lwc:if={isChat}>
+            <div class="chat-log" role="log" aria-label="Chat messages" tabindex="0">
+                <template lwc:if={noMessages}><p class="weak chat-empty">Say hello to start the chat.</p></template>
+                <template for:each={messages} for:item="m">
+                    <p key={m.key} class={m.cls}>{m.text}</p>
+                </template>
+                <template lwc:if={donorTyping}><p class="bubble typing">typing…</p></template>
+            </div>
+            <div class="quick">
+                <template for:each={quickReplies} for:item="q">
+                    <button
+                        key={q}
+                        type="button"
+                        class="chip"
+                        data-text={q}
+                        disabled={cannotChat}
+                        onclick={handleQuickReply}
+                    >
+                        {q}
+                    </button>
+                </template>
+            </div>
+            <div class="composer">
+                <lightning-input
+                    class="draft"
+                    label="Your message"
+                    variant="label-hidden"
+                    placeholder="Type a message"
+                    value={draft}
+                    disabled={cannotChat}
+                    onchange={handleDraft}
+                    onkeydown={handleDraftKey}
+                ></lightning-input>
+                <lightning-button
+                    class="send"
+                    label="Send"
+                    icon-name="utility:send"
+                    disabled={cannotChat}
+                    onclick={handleSend}
+                ></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={caseId}>
+            <lightning-combobox
+                class="status slds-m-top_small"
+                label="Case status after this"
+                value={nextStatus}
+                options={statusOptions}
+                onchange={handleStatus}
+            ></lightning-combobox>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" disabled={cancelDisabled} onclick={handleCancel}></lightning-button>
+        <lightning-button
+            class="save slds-m-left_x-small"
+            label={saveLabel}
+            variant="brand"
+            disabled={saveDisabled}
+            onclick={handleSave}
+        ></lightning-button>
+    </lightning-modal-footer>
+</template>

@@ -57,6 +57,9 @@
     gap: 1rem;
     align-items: start;
 }
+.columns_stacked {
+    grid-template-columns: minmax(0, 1fr);
+}
 @media (max-width: 900px) {
     .columns {
         grid-template-columns: 1fr;
@@ -100,7 +103,14 @@
     margin-top: 0.15rem;
 }
 .case-body {
+    flex: 1;
     min-width: 0;
+}
+.case-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
 }
 .row {
     display: flex;
@@ -151,4 +161,176 @@
 }
 .loading {
     min-height: 120px;
+}
+
+/* ---------- hero buttons and demo traffic ---------- */
+.hero {
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.hero-actions,
+.simulator,
+.layouts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.layouts {
+    gap: 1rem;
+}
+.simulator {
+    padding: 0.6rem 1rem;
+    border: 1px dashed #939393;
+    border-radius: 0.75rem;
+}
+.simulator-title {
+    margin-right: 0.5rem;
+    font-weight: 700;
+    color: #444;
+}
+
+/* ---------- inbound tray ---------- */
+.tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 360px));
+    gap: 0.75rem;
+}
+.tray-more {
+    margin-top: 0.5rem;
+}
+.inbound {
+    --channel: #0176d3;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    animation: arrive 0.35s ease-out;
+}
+.inbound_phone {
+    --channel: #2e844a;
+}
+.inbound_chat {
+    --channel: #7526e3;
+}
+.inbound-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--channel);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+.inbound-body {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+.inbound-who {
+    min-width: 0;
+}
+.inbound-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0 0.75rem 0.75rem;
+}
+.avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #032d60;
+    color: #fff;
+    font-weight: 700;
+}
+.inbound_phone .avatar {
+    animation: ring 1.2s ease-out infinite;
+}
+.case_new {
+    animation: highlight 2.5s ease-out;
+}
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+}
+@keyframes highlight {
+    from {
+        background: #cfe9fe;
+    }
+}
+@keyframes ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 132, 74, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 0 12px rgba(46, 132, 74, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .inbound,
+    .inbound_phone .avatar,
+    .case_new {
+        animation: none;
+    }
+}
+
+/* ---------- kanban ---------- */
+.board {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 1fr);
+    gap: 0.75rem;
+    overflow-x: auto;
+}
+.lane {
+    padding: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    background: #f3f3f3;
+}
+.lane_over {
+    border-color: #0176d3;
+    background: #eef4ff;
+}
+.lane-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem 0.5rem;
+    font-weight: 700;
+}
+.lane-count {
+    color: #5c5c5c;
+}
+.lane-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 6rem;
+    max-height: 36rem;
+    overflow-y: auto;
+}
+.card {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    cursor: grab;
+}
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+.card-menu {
+    margin-left: auto;
 }
