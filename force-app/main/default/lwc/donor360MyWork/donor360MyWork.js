@@ -176,8 +176,8 @@ export default class Donor360MyWork extends NavigationMixin(LightningElement) {
         return !this.isKanban;
     }
     get columnsClass() {
-        // The board needs the full width, so tasks move below it.
-        return this.isKanban ? 'columns columns_stacked' : 'columns';
+        // The list and the board need the full width, so tasks move below them.
+        return !this.isCards ? 'columns columns_stacked' : 'columns';
     }
 
     get viewOptions() {

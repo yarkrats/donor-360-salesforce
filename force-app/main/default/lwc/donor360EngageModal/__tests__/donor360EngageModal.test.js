@@ -107,6 +107,14 @@ describe('c-donor360-engage-modal', () => {
         expect($(el, '.quote').textContent).toBe('Please resend it.');
     });
 
+    it('says why an email cannot be sent', async () => {
+        const el = await mount({ channel: 'Email', inbound: true, ...ON_CASE });
+        getRecord.emit({ fields: { ...CONTACT.fields, Email: field(null) } });
+        await flush();
+        expect($(el, '.warning').textContent).toContain('no email address');
+        expect($(el, '.save').disabled).toBe(true);
+    });
+
     it('chats back and forth and saves the transcript', async () => {
         const el = await mount({ channel: 'Chat', inbound: true, ...ON_CASE });
         expect($(el, '.save').disabled).toBe(true);

@@ -52,12 +52,14 @@ for (String n : new List<String>{ 'Eleanor Whitfield', 'Arthur Whitfield', 'Marc
         members.add(new CampaignMember(CampaignId = mailer.Id, ContactId = byName.get(n).Id, Status = 'Sent'));
     }
 }
-// Arthur also got the Year-End Appeal.
+// Arthur also got the Year-End Appeal (unless a previous run already added him).
 for (Campaign c : [SELECT Id FROM Campaign WHERE Name = 'Year-End Appeal' LIMIT 1]) {
-    if (byName.containsKey('Arthur Whitfield')) {
-        members.add(
-            new CampaignMember(CampaignId = c.Id, ContactId = byName.get('Arthur Whitfield').Id, Status = 'Sent')
-        );
+    Contact arthur = byName.get('Arthur Whitfield');
+    if (
+        arthur != null &&
+        [SELECT COUNT() FROM CampaignMember WHERE CampaignId = :c.Id AND ContactId = :arthur.Id] == 0
+    ) {
+        members.add(new CampaignMember(CampaignId = c.Id, ContactId = arthur.Id, Status = 'Sent'));
     }
 }
 insert members;

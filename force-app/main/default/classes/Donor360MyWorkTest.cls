@@ -6,7 +6,18 @@ private class Donor360MyWorkTest {
         Donor360TestUsers.agent();
         Account a = new Account(Name = 'Test Household');
         insert a;
-        insert new Contact(FirstName = 'Pat', LastName = 'Giver', AccountId = a.Id, Donor_Status__c = 'Active Donor');
+        insert new List<Contact>{
+            new Contact(
+                FirstName = 'Pat',
+                LastName = 'Giver',
+                AccountId = a.Id,
+                Donor_Status__c = 'Active Donor',
+                Phone = '(555) 555-0101',
+                Email = 'pat@example.com'
+            ),
+            // Not a donor, so never picked.
+            new Contact(LastName = 'Sample', Phone = '(555) 555-0102', Email = 'sample@example.com')
+        };
     }
 
     static Donor360MyWorkController.Engagement engagement(String channel, Id caseId) {
@@ -38,6 +49,22 @@ private class Donor360MyWorkTest {
             }
             Assert.areEqual(Donor360MyWorkController.CHANNELS, channels);
             Assert.isFalse(w.statuses.isEmpty(), 'kanban needs columns');
+        }
+    }
+
+    @IsTest
+    static void onlyReachableDonorsCallOrWrite() {
+        Contact pat = [SELECT Id FROM Contact WHERE LastName = 'Giver'];
+        pat.Phone = null;
+        update pat;
+        System.runAs(Donor360TestUsers.agent()) {
+            Assert.isNotNull(Donor360InboundSimulator.simulateInbound('Email'));
+            try {
+                Donor360InboundSimulator.simulateInbound('Phone');
+                Assert.fail('Nobody has a phone number');
+            } catch (AuraHandledException e) {
+                Assert.isTrue(e.getMessage().contains('contact details'));
+            }
         }
     }
 

@@ -63,16 +63,27 @@ public with sharing class Donor360InboundSimulator {
         if (scenarios == null) {
             throw error('Channel must be Phone, Email or Chat.');
         }
-        // Donors only, so the org's own sample contacts don't call in.
-        List<Contact> donors = [
-            SELECT Id
+        // Donors only, so the org's own sample contacts don't call in, and only those the agent
+        // can answer: a caller has a phone number and a writer has an email address.
+        List<Contact> donors = new List<Contact>();
+        for (Contact c : [
+            SELECT Id, Phone, MobilePhone, Email
             FROM Contact
             WHERE Donor_Status__c != NULL
             WITH USER_MODE
             LIMIT 100
-        ];
+        ]) {
+            if (
+                channel == 'Chat' ||
+                (channel == 'Phone' && (c.Phone != null || c.MobilePhone != null)) ||
+                (channel == 'Email' &&
+                c.Email != null)
+            ) {
+                donors.add(c);
+            }
+        }
         if (donors.isEmpty()) {
-            throw error('There are no donors to call in. Load the demo data first.');
+            throw error('No donor has the contact details for this channel. Load the demo data first.');
         }
         Contact donor = donors[random(donors.size())];
         Scenario s = scenarios[random(scenarios.size())];

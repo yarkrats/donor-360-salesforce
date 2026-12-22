@@ -157,8 +157,17 @@ export default class Donor360EngageModal extends LightningModal {
         return this.caseId ? `Case ${this.caseNumber}: ${this.caseSubject}` : null;
     }
     get warning() {
-        if (!this.contact || this.inbound) {
+        if (!this.contact) {
             return null;
+        }
+        if (this.isEmail && !this.email) {
+            return `${this.donorName} has no email address, so this can't be sent.`;
+        }
+        if (this.inbound) {
+            return null;
+        }
+        if (this.isPhone && !this.phone) {
+            return `${this.donorName} has no phone number to call.`;
         }
         if (this.isPhone && getFieldValue(this.contact, DO_NOT_CALL)) {
             return `${this.donorName} asked not to be called.`;
