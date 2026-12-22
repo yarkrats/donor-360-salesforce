@@ -4,7 +4,8 @@ module.exports = {
     ...jestConfig,
     moduleNameMapper: {
         ...jestConfig.moduleNameMapper,
-        // Platform modules that sfdx-lwc-jest has no stub for.
+        // Platform modules that sfdx-lwc-jest has no (complete) stub for.
+        '^lightning/modal$': '<rootDir>/jest-mocks/lightning/modal',
         '^lightning/navigation$': '<rootDir>/jest-mocks/lightning/navigation',
         '^lightning/platformUtilityBarApi$': '<rootDir>/jest-mocks/lightning/platformUtilityBarApi'
     },

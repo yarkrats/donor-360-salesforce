@@ -4,7 +4,7 @@ import { createRecord, notifyRecordUpdateAvailable } from 'lightning/uiRecordApi
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { EnclosingUtilityId, updateUtility } from 'lightning/platformUtilityBarApi';
 import getCallQueue from '@salesforce/apex/Donor360PanelsController.getCallQueue';
-import { initials, reduceErrors } from 'c/donor360Utils';
+import { formatDuration, initials, reduceErrors } from 'c/donor360Utils';
 
 const IDLE = 'idle';
 const RINGING = 'ringing';
@@ -12,11 +12,6 @@ const ACTIVE = 'active';
 const WRAP_UP = 'wrapup';
 
 const CHANNEL_ICON = { call: 'utility:call', chat: 'utility:chat', email: 'utility:email' };
-
-export function formatDuration(totalSeconds) {
-    const s = Math.max(0, Math.floor(totalSeconds || 0));
-    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-}
 
 export default class Donor360Softphone extends NavigationMixin(LightningElement) {
     @api pinnedContactId;

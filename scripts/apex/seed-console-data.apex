@@ -63,21 +63,112 @@ for (Campaign c : [SELECT Id FROM Campaign WHERE Name = 'Year-End Appeal' LIMIT 
 insert members;
 
 // ---------- My Work: cases across phone, email and chat, open and completed ----------
-// name, subject, origin, status, priority
+// name, subject, origin, status, priority, what the donor said (quoted in the call, email and chat modals)
 List<List<String>> rows = new List<List<String>>{
-    new List<String>{ 'Eleanor Whitfield', 'Question about stock gift receipt', 'Email', 'New', 'High' },
-    new List<String>{ 'Eleanor Whitfield', 'Wants to add Arthur to monthly gift', 'Phone', 'Working', 'Medium' },
-    new List<String>{ 'Marcus Reyes', 'Update card for monthly gift', 'Chat', 'New', 'High' },
-    new List<String>{ 'Marcus Reyes', 'Unsubscribe from paper mail', 'Email', 'Working', 'Low' },
-    new List<String>{ 'Clara Whitfield', 'Volunteer shift swap', 'Chat', 'New', 'Low' },
-    new List<String>{ 'Arthur Whitfield', 'Matching gift form from employer', 'Phone', 'Escalated', 'High' },
-    new List<String>{ 'Miles Whitfield', 'How do I give through a DAF?', 'Chat', 'Working', 'Medium' },
-    new List<String>{ 'Eleanor Whitfield', 'Gala seating for 10', 'Phone', 'Closed', 'Medium' },
-    new List<String>{ 'Eleanor Whitfield', 'Duplicate year-end receipt', 'Email', 'Closed', 'Low' },
-    new List<String>{ 'Marcus Reyes', 'Address change', 'Phone', 'Closed', 'Low' },
-    new List<String>{ 'Marcus Reyes', 'Refund duplicate gift', 'Chat', 'Closed', 'High' },
-    new List<String>{ 'Clara Whitfield', 'Event photo request', 'Email', 'Closed', 'Low' },
-    new List<String>{ 'Arthur Whitfield', 'Tax ID for foundation grant', 'Email', 'Closed', 'Medium' }
+    new List<String>{
+        'Eleanor Whitfield',
+        'Question about stock gift receipt',
+        'Email',
+        'New',
+        'High',
+        'Could you resend the receipt for my stock gift? The share count looks wrong.'
+    },
+    new List<String>{
+        'Eleanor Whitfield',
+        'Wants to add Arthur to monthly gift',
+        'Phone',
+        'Working',
+        'Medium',
+        'I would like Arthur to be named on our monthly gift.'
+    },
+    new List<String>{
+        'Marcus Reyes',
+        'Update card for monthly gift',
+        'Chat',
+        'New',
+        'High',
+        'My card expired. How do I change it for my monthly gift?'
+    },
+    new List<String>{
+        'Marcus Reyes',
+        'Unsubscribe from paper mail',
+        'Email',
+        'Working',
+        'Low',
+        'Please stop sending me paper mail. Email is fine.'
+    },
+    new List<String>{
+        'Clara Whitfield',
+        'Volunteer shift swap',
+        'Chat',
+        'New',
+        'Low',
+        'I can no longer make Saturday. Can someone swap shifts with me?'
+    },
+    new List<String>{
+        'Arthur Whitfield',
+        'Matching gift form from employer',
+        'Phone',
+        'Escalated',
+        'High',
+        'My employer matches gifts and needs a signed form from you.'
+    },
+    new List<String>{
+        'Miles Whitfield',
+        'How do I give through a DAF?',
+        'Chat',
+        'Working',
+        'Medium',
+        'I have a donor-advised fund. How do I give through it?'
+    },
+    new List<String>{
+        'Eleanor Whitfield',
+        'Gala seating for 10',
+        'Phone',
+        'Closed',
+        'Medium',
+        'We would like a table for 10 at the gala.'
+    },
+    new List<String>{
+        'Eleanor Whitfield',
+        'Duplicate year-end receipt',
+        'Email',
+        'Closed',
+        'Low',
+        'I received two year-end receipts. Which one is right?'
+    },
+    new List<String>{
+        'Marcus Reyes',
+        'Address change',
+        'Phone',
+        'Closed',
+        'Low',
+        'We moved. Please update our address.'
+    },
+    new List<String>{
+        'Marcus Reyes',
+        'Refund duplicate gift',
+        'Chat',
+        'Closed',
+        'High',
+        'I was charged twice for the same gift.'
+    },
+    new List<String>{
+        'Clara Whitfield',
+        'Event photo request',
+        'Email',
+        'Closed',
+        'Low',
+        'Could I get the photos from the event?'
+    },
+    new List<String>{
+        'Arthur Whitfield',
+        'Tax ID for foundation grant',
+        'Email',
+        'Closed',
+        'Medium',
+        'Our foundation needs your tax ID for a grant.'
+    }
 };
 List<Case> cases = new List<Case>();
 for (List<String> r : rows) {
@@ -94,7 +185,7 @@ for (List<String> r : rows) {
             Origin = r[2],
             Status = r[3],
             Priority = r[4],
-            Description = 'Demo case for the My Work page.'
+            Description = r[5]
         )
     );
 }

@@ -9,7 +9,9 @@
         <members>Donor360ControllerTest</members>
         <members>Donor360HouseholdController</members>
         <members>Donor360MockTransactionSource</members>
+        <members>Donor360InboundSimulator</members>
         <members>Donor360MyWorkController</members>
+        <members>Donor360MyWorkTest</members>
         <members>Donor360PanelsController</members>
         <members>Donor360PanelsControllerTest</members>
         <members>Donor360TestUsers</members>
@@ -89,6 +91,7 @@
     <types>
         <members>donor360Addresses</members>
         <members>donor360Cases</members>
+        <members>donor360EngageModal</members>
         <members>donor360Header</members>
         <members>donor360MyWork</members>
         <members>donor360Programs</members>

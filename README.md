@@ -71,14 +71,15 @@ force-app/main/default/
                   Donor_360_Household (Account), My_Work (app page)
   lwc/            donor360Header, donorGivingChart, donorTimeline, donorRelationshipGraph, donor360Utils,
                   donor360Cases, donor360Programs, donor360Addresses, donor360Softphone (utility bar),
-                  donorTransactions, donorHouseholdHeader, donorHousehold, donor360MyWork
+                  donorTransactions, donorHouseholdHeader, donorHousehold, donor360MyWork,
+                  donor360EngageModal
   objects/        Contact/Opportunity/Campaign/CampaignMember custom fields, Program__c,
                   Program_Enrollment__c, Donor_Relationship__c
   permissionsets/ Donor_360
   tabs/           Program__c, My_Work
 manifest/package.xml   the list of metadata to retrieve/deploy
 scripts/apex/          seed-demo-data.apex, seed-panels-data.apex, seed-console-data.apex
-jest-mocks/            Jest stubs for platform modules (navigation, utility bar API)
+jest-mocks/            Jest stubs for platform modules (navigation, utility bar API, modal)
 ```
 
 ## Local checks
@@ -111,3 +112,11 @@ To demo the call: open the **Phone** utility, click **Simulate incoming call**, 
 | **Interactions** tab | Two sub-tabs: **Timeline** is Time Warp (open source), **Cards** is our filterable `donorTimeline`. Meetings are no longer shown in the cards |
 | **Transactions** tab | `donorTransactions` reads `Donor360TransactionService`. Today the rows come from `Donor360MockTransactionSource`, generated from the donor's real gifts. To plug in the payments API, write a class that implements `Donor360TransactionSource` and change `SOURCE_CLASS` |
 | **Household** page | Account page with a banner and household giving bar, a graph with the household on top and its people below, and Addresses, Individuals, Giving, Interactions (direct mail, plus calls only when the household has a landline in Account Phone) and Preferences (direct mail by address) tabs |
+
+## Working from My Work
+
+| Piece | Notes |
+| --- | --- |
+| **Call, Email and Chat modals** (`donor360EngageModal`) | One `LightningModal` for all three channels. Open it from the banner (pick any donor), from a case in any view, or by answering inbound work. Calls and chats are simulated and emails are **not** sent, but saving logs a real activity on the donor and case and can move the case's status |
+| **Cards, List and Kanban** | Three views of the same cases. The list is a sortable `lightning-datatable`; on the board, drag a card or use its menu to change the status. Columns come from the org's own Case statuses. **Open Cases tab** goes to Salesforce's built-in list views and kanban |
+| **Demo traffic** (`Donor360InboundSimulator`) | **Call**, **Email** or **Chat** creates one inbound case; **Start live traffic** sends a random one every 6 seconds and stops after 8. They are real cases about demo donors, tagged `Simulated inbound` in Web Company. **Clear simulated** deletes them and their activities. To hide the bar, tick **Hide the demo traffic bar** on the component in Lightning App Builder |
