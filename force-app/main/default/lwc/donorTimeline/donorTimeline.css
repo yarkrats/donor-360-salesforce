@@ -34,6 +34,14 @@
     --slds-c-icon-color-background: #032d60;
     --sds-c-icon-color-background: #032d60;
 }
+.external-arrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
 .external {
     flex: none;
     font-size: 0.65rem;
@@ -58,6 +66,9 @@
     align-self: flex-start;
     width: 2rem;
     height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .content {
     min-width: 0;

@@ -34,7 +34,9 @@
                                 <a href="#" data-id={e.recordId} onclick={handleOpen} class="title">{e.title}</a>
                                 <template lwc:if={e.isExternal}>
                                     <span class="external" title="Interaction__c: from another system">
-                                        <span aria-hidden="true">↗ </span>External
+                                        <svg class="external-arrow" viewBox="0 0 10 10" aria-hidden="true">
+                                            <path d="M2 8 8 2M3 2h5v5"></path></svg
+                                        >External
                                     </span>
                                 </template>
                                 <template lwc:if={e.upcoming}>
