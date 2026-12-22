@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Household__c</fullName>
+    <description>The household (Account) this phone number or email belongs to, such as a shared landline. Blank when it belongs to a person.</description>
+    <label>Household</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Contact Points</relationshipLabel>
+    <relationshipName>Contact_Points</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

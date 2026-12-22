@@ -1,0 +1,65 @@
+<template>
+    <div class="form">
+        <div class="grid">
+            <lightning-input
+                type={inputType}
+                label={inputLabel}
+                data-field="value"
+                value={draft.value}
+                max-length="80"
+                required
+                onchange={handleChange}
+            ></lightning-input>
+            <lightning-combobox
+                label="Label"
+                data-field="label"
+                value={draft.label}
+                options={labelOptions}
+                onchange={handleChange}
+            ></lightning-combobox>
+            <lightning-combobox
+                label="Status"
+                data-field="status"
+                value={draft.status}
+                options={statusOptions}
+                required
+                onchange={handleChange}
+            ></lightning-combobox>
+            <lightning-combobox
+                label="Best time"
+                data-field="bestTime"
+                value={draft.bestTime}
+                options={bestTimeOptions}
+                onchange={handleChange}
+            ></lightning-combobox>
+        </div>
+        <lightning-checkbox-group
+            label="OK for"
+            data-field="okFor"
+            value={draft.okFor}
+            options={useOptions}
+            onchange={handleChange}
+        ></lightning-checkbox-group>
+        <lightning-input
+            label="Note"
+            data-field="note"
+            value={draft.note}
+            max-length="255"
+            placeholder="For example: asked on a call to stop texts"
+            onchange={handleChange}
+        ></lightning-input>
+        <lightning-input
+            type="checkbox"
+            label={primaryLabel}
+            data-field="isPrimary"
+            checked={draft.isPrimary}
+            disabled={wasPrimary}
+            field-level-help={primaryHelp}
+            onchange={handleChange}
+        ></lightning-input>
+        <div class="buttons">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+        </div>
+    </div>
+</template>

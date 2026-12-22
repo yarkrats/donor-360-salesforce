@@ -18,6 +18,7 @@ List<String> demoAccountNames = new List<String>{
 };
 List<Account> oldAccounts = [SELECT Id FROM Account WHERE Name IN :demoAccountNames];
 List<Contact> oldContacts = [SELECT Id FROM Contact WHERE AccountId IN :oldAccounts];
+delete [SELECT Id FROM Contact_Point__c WHERE Contact__c IN :oldContacts OR Household__c IN :oldAccounts];
 delete [SELECT Id FROM Opportunity WHERE AccountId IN :oldAccounts];
 delete [SELECT Id FROM Case WHERE ContactId IN :oldContacts];
 delete [SELECT Id FROM Task WHERE WhoId IN :oldContacts];

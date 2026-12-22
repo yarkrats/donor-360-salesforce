@@ -12,6 +12,8 @@
         <members>Donor360MyWorkController</members>
         <members>Donor360PanelsController</members>
         <members>Donor360PanelsControllerTest</members>
+        <members>Donor360PreferencesController</members>
+        <members>Donor360PreferencesControllerTest</members>
         <members>Donor360TestUsers</members>
         <members>Donor360TransactionService</members>
         <members>Donor360TransactionSource</members>
@@ -45,6 +47,18 @@
         <members>Contact.Recurring_Cadence__c</members>
         <members>Contact.Sentiment_Score__c</members>
         <members>Contact.Volunteer_Hours__c</members>
+        <members>Contact_Point__c.Best_Time__c</members>
+        <members>Contact_Point__c.Contact__c</members>
+        <members>Contact_Point__c.Email__c</members>
+        <members>Contact_Point__c.Household__c</members>
+        <members>Contact_Point__c.Is_Primary__c</members>
+        <members>Contact_Point__c.Label__c</members>
+        <members>Contact_Point__c.Note__c</members>
+        <members>Contact_Point__c.OK_For__c</members>
+        <members>Contact_Point__c.Phone__c</members>
+        <members>Contact_Point__c.Status_Changed__c</members>
+        <members>Contact_Point__c.Status__c</members>
+        <members>Contact_Point__c.Type__c</members>
         <members>Donor_Relationship__c.Contact__c</members>
         <members>Donor_Relationship__c.Notes__c</members>
         <members>Donor_Relationship__c.Related_Account__c</members>
@@ -68,6 +82,7 @@
         <name>CustomMetadata</name>
     </types>
     <types>
+        <members>Contact_Point__c</members>
         <members>Donor_Relationship__c</members>
         <members>Program_Enrollment__c</members>
         <members>Program__c</members>
@@ -97,6 +112,8 @@
         <members>donorGivingChart</members>
         <members>donorHousehold</members>
         <members>donorHouseholdHeader</members>
+        <members>donorPreferenceForm</members>
+        <members>donorPreferences</members>
         <members>donorRelationshipGraph</members>
         <members>donorTimeline</members>
         <members>donorTransactions</members>
@@ -109,6 +126,11 @@
     <types>
         <members>CaseOrigin</members>
         <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Contact_Point__c.Not_Both_Parents</members>
+        <members>Contact_Point__c.Value_Matches_Type</members>
+        <name>ValidationRule</name>
     </types>
     <version>64.0</version>
 </Package>

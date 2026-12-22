@@ -1,0 +1,214 @@
+<template>
+    <lightning-card title="Contact preferences" icon-name="standard:contact_request">
+        <div class="body">
+            <template lwc:if={showSpinner}>
+                <lightning-spinner alternative-text="Working" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+            <template for:each={groups} for:item="g">
+                <section key={g.id} class="group" aria-label={g.name}>
+                    <div class="group-head">
+                        <template lwc:if={g.showName}>
+                            <div class="who">
+                                <span class={g.avatarClass} aria-hidden="true">{g.initials}</span>
+                                <div>
+                                    <template lwc:if={g.isHousehold}>
+                                        <span class="name">{g.name}</span>
+                                        <p class="meta">{g.subtitle}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <a href="#" class="name" data-id={g.id} onclick={handleOpen}>{g.name}</a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <div class="switches">
+                            <template lwc:if={g.isHousehold}>
+                                <lightning-combobox
+                                    class="pick"
+                                    label="Household direct mail"
+                                    data-owner={g.id}
+                                    data-stored="mailStatusValue"
+                                    value={g.mailStatusValue}
+                                    options={mailStatusOptions}
+                                    onchange={handleMailStatus}
+                                ></lightning-combobox>
+                                <lightning-combobox
+                                    class="pick"
+                                    label="Mail frequency"
+                                    data-owner={g.id}
+                                    data-stored="mailFrequency"
+                                    value={g.mailFrequency}
+                                    options={mailFrequencyOptions}
+                                    onchange={handleMailFrequency}
+                                ></lightning-combobox>
+                            </template>
+                            <template lwc:else>
+                                <lightning-combobox
+                                    class="pick"
+                                    label="Preferred channel"
+                                    data-owner={g.id}
+                                    data-stored="channel"
+                                    value={g.channel}
+                                    options={channelOptions}
+                                    onchange={handleChannel}
+                                ></lightning-combobox>
+                                <lightning-input
+                                    type="toggle"
+                                    label="OK to phone"
+                                    data-owner={g.id}
+                                    data-stored="phoneAllowed"
+                                    checked={g.phoneAllowed}
+                                    message-toggle-active="Yes"
+                                    message-toggle-inactive="Do not call"
+                                    onchange={handlePhoneAllowed}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="toggle"
+                                    label="OK to email"
+                                    data-owner={g.id}
+                                    data-stored="emailAllowed"
+                                    checked={g.emailAllowed}
+                                    message-toggle-active="Yes"
+                                    message-toggle-inactive="Opted out"
+                                    onchange={handleEmailAllowed}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="toggle"
+                                    label="OK to mail"
+                                    data-owner={g.id}
+                                    data-stored="mailAllowed"
+                                    checked={g.mailAllowed}
+                                    message-toggle-active="Yes"
+                                    message-toggle-inactive="Do not mail"
+                                    onchange={handleMailAllowed}
+                                ></lightning-input>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="sections">
+                        <template for:each={g.sections} for:item="s">
+                            <div key={s.key} class="section">
+                                <div class="section-head">
+                                    <h3 class="section-label">{s.title}</h3>
+                                    <lightning-button
+                                        variant="base"
+                                        icon-name="utility:add"
+                                        label={s.addLabel}
+                                        title={s.addTitle}
+                                        data-owner={s.ownerId}
+                                        data-type={s.type}
+                                        onclick={handleAdd}
+                                    ></lightning-button>
+                                </div>
+                                <template lwc:if={s.blockedReason}>
+                                    <p class="blocked">{s.blockedReason}</p>
+                                </template>
+                                <template lwc:if={s.isEmpty}>
+                                    <p class="meta empty">{s.emptyText}</p>
+                                </template>
+                                <template lwc:if={s.isAdding}
+                                    ><c-donor-preference-form
+                                        point={draft}
+                                        status-options={statusOptions}
+                                        label-options={labelOptions}
+                                        best-time-options={bestTimeOptions}
+                                        onsave={handleSave}
+                                        oncancel={handleCancel}
+                                    ></c-donor-preference-form>
+                                </template>
+                                <ul>
+                                    <template for:each={s.points} for:item="p">
+                                        <li key={p.key} class={p.rowClass}>
+                                            <template lwc:if={p.isEditing}
+                                                ><c-donor-preference-form
+                                                    point={draft}
+                                                    status-options={statusOptions}
+                                                    label-options={labelOptions}
+                                                    best-time-options={bestTimeOptions}
+                                                    onsave={handleSave}
+                                                    oncancel={handleCancel}
+                                                ></c-donor-preference-form> </template
+                                            ><template lwc:else>
+                                                <div class="point-main">
+                                                    <template lwc:if={p.isPhone}>
+                                                        <lightning-formatted-phone
+                                                            class="value"
+                                                            value={p.value}
+                                                        ></lightning-formatted-phone>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-formatted-email
+                                                            class="value"
+                                                            value={p.value}
+                                                            hide-icon
+                                                        ></lightning-formatted-email>
+                                                    </template>
+                                                    <template lwc:if={p.isPrimary}>
+                                                        <span class="pill pill_brand">Primary</span>
+                                                    </template>
+                                                    <span class={p.statusClass}>{p.status}</span>
+                                                    <span class="actions">
+                                                        <lightning-button-icon
+                                                            icon-name="utility:edit"
+                                                            variant="bare"
+                                                            alternative-text={p.editLabel}
+                                                            data-owner={p.ownerId}
+                                                            data-key={p.key}
+                                                            onclick={handleEdit}
+                                                        ></lightning-button-icon>
+                                                        <lightning-button-menu
+                                                            icon-size="x-small"
+                                                            menu-alignment="auto"
+                                                            alternative-text={p.menuLabel}
+                                                            data-owner={p.ownerId}
+                                                            data-key={p.key}
+                                                            onselect={handleMenu}
+                                                        >
+                                                            <template for:each={p.statusActions} for:item="a">
+                                                                <lightning-menu-item
+                                                                    key={a.value}
+                                                                    value={a.value}
+                                                                    label={a.label}
+                                                                ></lightning-menu-item>
+                                                            </template>
+                                                            <template lwc:if={p.canMakePrimary}>
+                                                                <lightning-menu-item
+                                                                    value="primary"
+                                                                    label="Make primary"
+                                                                ></lightning-menu-item>
+                                                            </template>
+                                                            <lightning-menu-item
+                                                                value="delete"
+                                                                label="Remove"
+                                                            ></lightning-menu-item>
+                                                        </lightning-button-menu>
+                                                    </span>
+                                                </div>
+                                                <p class="meta">{p.meta}</p>
+                                                <div class="uses">
+                                                    <template for:each={p.uses} for:item="u">
+                                                        <span key={u.use} class={u.cls} title={u.text}
+                                                            ><span aria-hidden="true">{u.mark}</span> {u.use}</span
+                                                        >
+                                                    </template>
+                                                </div>
+                                                <template lwc:if={p.note}
+                                                    ><p class="note">{p.note}</p></template
+                                                ></template
+                                            >
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -304,6 +304,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>donorPreferences</componentName>
+                <identifier>c_donorPreferences_1</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>view</name>
                     <value>preferences</value>

@@ -125,23 +125,6 @@
 .body {
     font-size: 0.8125rem;
 }
-.pref-summary {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 1rem;
-}
-.pref-summary > div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-.section-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #747474;
-    margin: 1rem 0 0.5rem;
-}
 .prefs {
     margin-bottom: 0.5rem;
 }

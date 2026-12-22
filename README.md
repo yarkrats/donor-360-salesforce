@@ -35,6 +35,7 @@ sf org assign permset --name bmpyrckt__Timeline_User
 sf apex run --file scripts/apex/seed-demo-data.apex
 sf apex run --file scripts/apex/seed-panels-data.apex   # programs, events, seasonal address
 sf apex run --file scripts/apex/seed-console-data.apex  # phone/email/chat cases, direct mail, household mail preferences
+sf apex run --file scripts/apex/seed-preferences-data.apex  # status and preferences per phone and email
 
 # 5. Open the app
 sf org open --path lightning/app/c__Donor_360
@@ -73,7 +74,7 @@ force-app/main/default/
                   donor360Cases, donor360Programs, donor360Addresses, donor360Softphone (utility bar),
                   donorTransactions, donorHouseholdHeader, donorHousehold, donor360MyWork
   objects/        Contact/Opportunity/Campaign/CampaignMember custom fields, Program__c,
-                  Program_Enrollment__c, Donor_Relationship__c
+                  Program_Enrollment__c, Donor_Relationship__c, Contact_Point__c
   permissionsets/ Donor_360
   tabs/           Program__c, My_Work
 manifest/package.xml   the list of metadata to retrieve/deploy
@@ -110,4 +111,21 @@ To demo the call: open the **Phone** utility, click **Simulate incoming call**, 
 | **Giving** tab | Was "Donor 360". Click a year's bar to see where that year's money went and how it was given; click again or **Show all years** to reset |
 | **Interactions** tab | Two sub-tabs: **Timeline** is Time Warp (open source), **Cards** is our filterable `donorTimeline`. Meetings are no longer shown in the cards |
 | **Transactions** tab | `donorTransactions` reads `Donor360TransactionService`. Today the rows come from `Donor360MockTransactionSource`, generated from the donor's real gifts. To plug in the payments API, write a class that implements `Donor360TransactionSource` and change `SOURCE_CLASS` |
-| **Household** page | Account page with a banner and household giving bar, a graph with the household on top and its people below, and Addresses, Individuals, Giving, Interactions (direct mail, plus calls only when the household has a landline in Account Phone) and Preferences (direct mail by address) tabs |
+| **Household** page | Account page with a banner and household giving bar, a graph with the household on top and its people below, and Addresses, Individuals, Giving, Interactions (direct mail, plus calls only when the household has a landline in Account Phone) and Preferences tabs |
+
+## Contact preferences
+
+The **Preferences** tab on the Contact page (and on the Household page, for everyone in it) is an editor, `donorPreferences`.
+
+| Level | What you can set | Where it is stored |
+| --- | --- | --- |
+| Person | Preferred channel, OK to phone, OK to email, OK to mail | Standard and custom fields on Contact, saved with Lightning Data Service (`updateRecord`) |
+| Household | Direct mail status and frequency | Fields on Account, saved the same way |
+| Each phone and email | Status (Active, Unverified, Opted Out, Invalid), primary, what it is OK for (calls, texts, appeals, receipts...), best time, note | One `Contact_Point__c` per phone or email, saved by `Donor360PreferencesController` |
+
+Good to know:
+
+- **Standard fields stay in step.** A number that only exists in Mobile, Phone, Home Phone or Email still shows up, as Unverified, and gets its own record on the first save. Changing or removing one here updates the standard field, and the primary email is always `Contact.Email`.
+- **Person-level switches win.** With Do Not Call on, every phone shows as unusable, whatever its own status.
+- **Status history** is tracked by the platform (field history on Status, Phone, Email and Primary).
+- **Why a custom object?** Salesforce has standard Contact Point Phone, Contact Point Email and consent objects. They hang off the Individual object, which this demo does not use, so one small custom object keeps the lesson simple. Look at the standard ones first for a real rollout.

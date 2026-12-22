@@ -102,19 +102,8 @@
                 </ol>
             </template>
 
-            <!-- Preferences -->
+            <!-- Direct mail by address. Phones, emails and switches are in donorPreferences. -->
             <template lwc:if={showPreferences}>
-                <div class="pref-summary">
-                    <div>
-                        <span class="meta">Household direct mail</span>
-                        <span class={householdMailClass}>{householdMail}</span>
-                    </div>
-                    <div>
-                        <span class="meta">Mail frequency</span>
-                        <span class="pill">{mailFrequency}</span>
-                    </div>
-                </div>
-                <h3 class="section-label">Direct mail by address</h3>
                 <table class="slds-table slds-table_bordered slds-table_cell-buffer prefs">
                     <thead>
                         <tr>
@@ -134,29 +123,6 @@
                                 <td>{a.residentsText}</td>
                                 <td><span class={a.mailClass}>{a.mailStatus}</span></td>
                                 <td class="meta">{a.mailNote}</td>
-                            </tr>
-                        </template>
-                    </tbody>
-                </table>
-                <h3 class="section-label">Channel preferences by person</h3>
-                <table class="slds-table slds-table_bordered slds-table_cell-buffer prefs">
-                    <thead>
-                        <tr>
-                            <th scope="col">Person</th>
-                            <th scope="col">Prefers</th>
-                            <th scope="col">Mail</th>
-                            <th scope="col">Email</th>
-                            <th scope="col">Phone</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <template for:each={memberPrefs} for:item="p">
-                            <tr key={p.id}>
-                                <td><a href="#" data-id={p.id} onclick={handleOpen}>{p.name}</a></td>
-                                <td>{p.channel}</td>
-                                <td><span class={p.mailClass}>{p.mail}</span></td>
-                                <td><span class={p.emailClass}>{p.email}</span></td>
-                                <td><span class={p.phoneClass}>{p.phone}</span></td>
                             </tr>
                         </template>
                     </tbody>

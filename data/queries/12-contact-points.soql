@@ -1,0 +1,1 @@
+SELECT Id, Contact__c, Household__c, Type__c, Phone__c, Email__c, Label__c, Status__c, Status_Changed__c, Is_Primary__c, OK_For__c, Best_Time__c, Note__c FROM Contact_Point__c WHERE Contact__r.Account.Name IN ('Whitfield Household','Reyes Household') OR Household__r.Name IN ('Whitfield Household','Reyes Household')

@@ -1,5 +1,7 @@
 import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { registerRefreshHandler, unregisterRefreshHandler } from 'lightning/refresh';
+import { refreshApex } from '@salesforce/apex';
 import getHousehold from '@salesforce/apex/Donor360HouseholdController.getHousehold';
 import { formatCompactCurrency, formatDate, initials, reduceErrors } from 'c/donor360Utils';
 
@@ -7,13 +9,13 @@ const VIEWS = {
     addresses: { title: 'Addresses', icon: 'standard:address' },
     individuals: { title: 'Individuals', icon: 'standard:contact' },
     interactions: { title: 'Interactions', icon: 'standard:log_a_call' },
-    preferences: { title: 'Mail preferences', icon: 'standard:email_chatter' }
+    preferences: { title: 'Direct mail by address', icon: 'standard:email_chatter' }
 };
 const MAIL_CLASS = { Active: 'pill pill_ok', Paused: 'pill pill_warn', 'Opted Out': 'pill pill_off' };
 
 /**
  * One component, four household views (picked in App Builder), all from one cached Apex call:
- * addresses, individuals, interactions (direct mail + landline calls) and mail preferences.
+ * addresses, individuals, interactions (direct mail + landline calls) and direct mail by address.
  */
 export default class DonorHousehold extends NavigationMixin(LightningElement) {
     @api recordId;
@@ -22,15 +24,27 @@ export default class DonorHousehold extends NavigationMixin(LightningElement) {
 
     household;
     error;
+    wiredResult;
+    refreshHandlerId;
 
     @wire(getHousehold, { accountId: '$recordId' })
-    wired({ data, error }) {
+    wired(result) {
+        this.wiredResult = result;
+        const { data, error } = result;
         if (data) {
             this.household = data;
             this.error = undefined;
         } else if (error) {
             this.error = reduceErrors(error);
         }
+    }
+
+    // Another component (such as the preferences editor) saved something: get fresh data.
+    connectedCallback() {
+        this.refreshHandlerId = registerRefreshHandler(this, () => refreshApex(this.wiredResult));
+    }
+    disconnectedCallback() {
+        unregisterRefreshHandler(this.refreshHandlerId);
     }
 
     get config() {
@@ -101,30 +115,6 @@ export default class DonorHousehold extends NavigationMixin(LightningElement) {
     }
     get noInteractions() {
         return this.household && this.interactions.length === 0;
-    }
-
-    // ---- preferences ----
-    get householdMail() {
-        return this.household ? this.household.directMailStatus : '';
-    }
-    get householdMailClass() {
-        return MAIL_CLASS[this.householdMail] || 'pill';
-    }
-    get mailFrequency() {
-        return (this.household && this.household.mailFrequency) || 'All appeals';
-    }
-    get memberPrefs() {
-        return (this.household ? this.household.members : []).map((m) => ({
-            id: m.id,
-            name: m.name,
-            channel: m.preferredChannel || 'Not set',
-            mail: m.doNotMail ? 'Opted out' : 'Yes',
-            mailClass: m.doNotMail ? 'pill pill_off' : 'pill pill_ok',
-            email: m.emailOptOut ? 'Opted out' : 'Yes',
-            emailClass: m.emailOptOut ? 'pill pill_off' : 'pill pill_ok',
-            phone: m.doNotCall ? 'Do not call' : 'Yes',
-            phoneClass: m.doNotCall ? 'pill pill_off' : 'pill pill_ok'
-        }));
     }
 
     handleOpen(event) {

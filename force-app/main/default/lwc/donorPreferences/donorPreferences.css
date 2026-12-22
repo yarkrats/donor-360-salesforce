@@ -1,0 +1,166 @@
+.body {
+    position: relative;
+    min-height: 120px;
+    padding: 0 1rem;
+}
+.group + .group {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e5e5e5;
+}
+.group-head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+.who {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    background: #9050e9;
+}
+.avatar_household {
+    background: #056764;
+}
+.name {
+    font-weight: 700;
+}
+.switches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem 1.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #f3f3f3;
+}
+.pick {
+    width: 180px;
+}
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+}
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5c5c5c;
+}
+.blocked {
+    margin-bottom: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    background: #feded8;
+    color: #8e030f;
+}
+.point {
+    margin-bottom: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+.point_unusable {
+    background: #f9f9f9;
+    border-style: dashed;
+}
+.point-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+.value {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.point_unusable .value {
+    text-decoration: line-through;
+}
+.actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+}
+.meta {
+    font-size: 0.75rem;
+    color: #5c5c5c;
+}
+.empty {
+    padding: 0.5rem 0;
+}
+.uses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-top: 0.25rem;
+}
+.use {
+    font-size: 0.75rem;
+    color: #747474;
+}
+.use_on {
+    font-weight: 600;
+    color: #2e844a;
+}
+.note {
+    margin-top: 0.35rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid #c9c9c9;
+    font-size: 0.8rem;
+}
+.pill {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #444;
+    background: #fff;
+}
+.pill_brand {
+    border-color: #0176d3;
+    color: #0176d3;
+}
+.pill_ok {
+    background: #ebf7e6;
+    border-color: #2e844a;
+    color: #2e844a;
+}
+.pill_warn {
+    background: #fef1e8;
+    border-color: #dd7a01;
+    color: #8c4b02;
+}
+.pill_off {
+    background: #feded8;
+    border-color: #ba0517;
+    color: #ba0517;
+}
+.pill_invalid {
+    background: #f3f3f3;
+    border-color: #747474;
+    color: #444;
+}
