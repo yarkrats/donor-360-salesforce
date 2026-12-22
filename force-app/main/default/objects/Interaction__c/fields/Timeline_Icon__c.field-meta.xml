@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Timeline_Icon__c</fullName>
+    <description>The icon Time Warp shows for this type: a static resource with an external-link badge.</description>
+    <formula>CASE(Type__c,
+&quot;Document&quot;, &quot;/resource/Interaction_Document&quot;,
+&quot;Appeal&quot;, &quot;/resource/Interaction_Appeal&quot;,
+&quot;/resource/Interaction_Default&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Timeline Icon</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

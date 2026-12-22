@@ -59,6 +59,18 @@ private class Donor360ControllerTest {
         );
         insert gala;
         insert new CampaignMember(CampaignId = gala.Id, ContactId = donor.Id, Status = 'Sent');
+
+        insert new List<Interaction__c>{
+            new Interaction__c(
+                Contact__c = donor.Id,
+                Name = 'Year-end appeal',
+                Type__c = 'Appeal',
+                Channel__c = 'Email Outbound',
+                Source_System__c = 'Marketing Platform',
+                Occurred_At__c = Datetime.now().addDays(-1)
+            ),
+            new Interaction__c(Contact__c = donor.Id, Name = 'No type or date', Type__c = null)
+        };
     }
 
     static Opportunity gift(Id contactId, Id accountId, Id programId, Decimal amount, Date d, String method) {
@@ -122,7 +134,7 @@ private class Donor360ControllerTest {
                 kinds.add(i.kind);
             }
             Assert.isTrue(
-                kinds.containsAll(new Set<String>{ 'call', 'task', 'case', 'gift', 'campaign' }),
+                kinds.containsAll(new Set<String>{ 'call', 'task', 'case', 'gift', 'campaign', 'interaction' }),
                 'got ' + kinds
             );
             Assert.isFalse(kinds.contains('event'), 'meetings are left out of the timeline');
@@ -135,6 +147,40 @@ private class Donor360ControllerTest {
             List<Donor360Controller.TimelineItem> trimmed = Donor360Controller.getTimeline(donorId(), 3, false);
             Assert.areEqual(3, trimmed.size());
         }
+    }
+
+    @IsTest
+    static void timelineMarksExternalInteractions() {
+        System.runAs(Donor360TestUsers.agent()) {
+            Map<String, Donor360Controller.TimelineItem> external = new Map<String, Donor360Controller.TimelineItem>();
+            for (Donor360Controller.TimelineItem i : Donor360Controller.getTimeline(donorId(), null, true)) {
+                Assert.areEqual(i.kind == 'interaction', i.isExternal, 'only Interaction__c records are external');
+                if (i.isExternal) {
+                    external.put(i.title, i);
+                }
+            }
+            Assert.areEqual(2, external.size());
+
+            Donor360Controller.TimelineItem appeal = external.get('Year-end appeal');
+            Assert.areEqual('Appeal', appeal.interactionType);
+            Assert.areEqual('Email Outbound', appeal.channel);
+            Assert.areEqual('Marketing Platform', appeal.who);
+
+            Donor360Controller.TimelineItem bare = external.get('No type or date');
+            Assert.areEqual('Interaction', bare.interactionType, 'Interaction is the default type');
+            Assert.isNotNull(bare.occurredAt, 'falls back to the created date');
+        }
+    }
+
+    @IsTest
+    static void timelineFormulasDriveTimeWarp() {
+        Map<String, Interaction__c> byName = new Map<String, Interaction__c>();
+        for (Interaction__c x : [SELECT Name, Timeline_Label__c, Timeline_Icon__c FROM Interaction__c]) {
+            byName.put(x.Name, x);
+        }
+        Assert.areEqual('/resource/Interaction_Appeal', byName.get('Year-end appeal').Timeline_Icon__c);
+        Assert.areEqual('/resource/Interaction_Default', byName.get('No type or date').Timeline_Icon__c);
+        Assert.isTrue(byName.get('Year-end appeal').Timeline_Label__c.endsWith(' Year-end appeal'));
     }
 
     @IsTest

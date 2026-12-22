@@ -35,6 +35,7 @@ sf org assign permset --name bmpyrckt__Timeline_User
 sf apex run --file scripts/apex/seed-demo-data.apex
 sf apex run --file scripts/apex/seed-panels-data.apex   # programs, events, seasonal address
 sf apex run --file scripts/apex/seed-console-data.apex  # phone/email/chat cases, direct mail, household mail preferences
+sf apex run --file scripts/apex/seed-interactions-data.apex  # touchpoints from other systems
 
 # 5. Open the app
 sf org open --path lightning/app/c__Donor_360
@@ -111,3 +112,16 @@ To demo the call: open the **Phone** utility, click **Simulate incoming call**, 
 | **Interactions** tab | Two sub-tabs: **Timeline** is Time Warp (open source), **Cards** is our filterable `donorTimeline`. Meetings are no longer shown in the cards |
 | **Transactions** tab | `donorTransactions` reads `Donor360TransactionService`. Today the rows come from `Donor360MockTransactionSource`, generated from the donor's real gifts. To plug in the payments API, write a class that implements `Donor360TransactionSource` and change `SOURCE_CLASS` |
 | **Household** page | Account page with a banner and household giving bar, a graph with the household on top and its people below, and Addresses, Individuals, Giving, Interactions (direct mail, plus calls only when the household has a landline in Account Phone) and Preferences (direct mail by address) tabs |
+
+## External interactions
+
+`Interaction__c` holds touchpoints that live in other systems. It is an ordinary custom object standing in for a Salesforce Connect external object, which would be `Interaction__x`. Each record has a **Type** (`Interaction` by default, `Appeal` or `Document`), a **Channel** (Phone Outbound, Email Inbound and so on) and a **Source System**.
+
+Both views on the Contact page's Interactions tab mark these records as external:
+
+| View | Indicator | Where it is set |
+| --- | --- | --- |
+| **Timeline** (Time Warp) | Navy icon per type with an amber arrow badge, and `↗` before the label | `Contact_Donor360_Interactions` custom metadata, which reads the formula fields `Timeline_Icon__c` and `Timeline_Label__c`. Icons are the `Interaction_*` static resources |
+| **Cards** (`donorTimeline`) | Navy icon, dashed outline, **↗ External** badge and an **External** filter | `isExternal` from `Donor360Controller.getTimeline` |
+
+To move to a real external object, create the external data source and point the `getTimeline` query at `Interaction__x`. Check Time Warp separately: it reads child records with a subquery on Contact, and external objects limit those.

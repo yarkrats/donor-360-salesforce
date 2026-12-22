@@ -50,6 +50,15 @@
         <members>Donor_Relationship__c.Related_Account__c</members>
         <members>Donor_Relationship__c.Related_Contact__c</members>
         <members>Donor_Relationship__c.Type__c</members>
+        <members>Interaction__c.Channel__c</members>
+        <members>Interaction__c.Contact__c</members>
+        <members>Interaction__c.Details__c</members>
+        <members>Interaction__c.External_Id__c</members>
+        <members>Interaction__c.Occurred_At__c</members>
+        <members>Interaction__c.Source_System__c</members>
+        <members>Interaction__c.Timeline_Icon__c</members>
+        <members>Interaction__c.Timeline_Label__c</members>
+        <members>Interaction__c.Type__c</members>
         <members>Opportunity.Gift_Type__c</members>
         <members>Opportunity.Payment_Method__c</members>
         <members>Opportunity.Primary_Contact__c</members>
@@ -65,10 +74,12 @@
     </types>
     <types>
         <members>bmpyrckt__Timeline_Configuration.Contact_Donor360_Gifts</members>
+        <members>bmpyrckt__Timeline_Configuration.Contact_Donor360_Interactions</members>
         <name>CustomMetadata</name>
     </types>
     <types>
         <members>Donor_Relationship__c</members>
+        <members>Interaction__c</members>
         <members>Program_Enrollment__c</members>
         <members>Program__c</members>
         <name>CustomObject</name>
@@ -85,6 +96,10 @@
         <members>Donor_360_UtilityBar</members>
         <members>My_Work</members>
         <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Interaction__c-External Interaction Layout</members>
+        <name>Layout</name>
     </types>
     <types>
         <members>donor360Addresses</members>
@@ -109,6 +124,12 @@
     <types>
         <members>CaseOrigin</members>
         <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Interaction_Appeal</members>
+        <members>Interaction_Default</members>
+        <members>Interaction_Document</members>
+        <name>StaticResource</name>
     </types>
     <version>64.0</version>
 </Package>

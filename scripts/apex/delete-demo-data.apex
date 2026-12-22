@@ -31,6 +31,7 @@ List<Contact> contacts = [SELECT Id FROM Contact WHERE AccountId IN :accounts];
 
 delete [SELECT Id FROM Program_Enrollment__c WHERE Contact__c IN :contacts OR Contact__c = NULL];
 delete [SELECT Id FROM Donor_Relationship__c WHERE Contact__c IN :contacts];
+delete [SELECT Id FROM Interaction__c WHERE External_Id__c LIKE 'DEMO-%'];
 delete [SELECT Id FROM Task WHERE WhoId IN :contacts];
 delete [SELECT Id FROM Event WHERE WhoId IN :contacts];
 delete [SELECT Id FROM Case WHERE ContactId IN :contacts];

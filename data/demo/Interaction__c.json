@@ -1,0 +1,172 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef1"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Year-End Appeal email",
+            "Type__c": "Appeal",
+            "Channel__c": "Email Outbound",
+            "Occurred_At__c": "2026-12-19T10:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Opened twice and clicked the matching-gift link.",
+            "External_Id__c": "DEMO-0001"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef2"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Asked about wire details",
+            "Type__c": "Interaction",
+            "Channel__c": "Phone Inbound",
+            "Occurred_At__c": "2026-12-13T14:00:00.000+0000",
+            "Source_System__c": "Contact Center",
+            "Details__c": "Called the main line for wire instructions. Transferred to Gift Planning.",
+            "External_Id__c": "DEMO-0002"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef3"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Stock gift receipt",
+            "Type__c": "Document",
+            "Channel__c": "Email Outbound",
+            "Occurred_At__c": "2026-12-06T09:00:00.000+0000",
+            "Source_System__c": "Document Service",
+            "Details__c": "PDF receipt for the securities gift, sent automatically.",
+            "External_Id__c": "DEMO-0003"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef4"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Year-End Appeal letter",
+            "Type__c": "Appeal",
+            "Channel__c": "Direct Mail Outbound",
+            "Occurred_At__c": "2026-11-25T11:00:00.000+0000",
+            "Source_System__c": "Mail House",
+            "Details__c": "Personalized letter with a reply envelope.",
+            "External_Id__c": "DEMO-0004"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef5"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Gala thank-you text",
+            "Type__c": "Interaction",
+            "Channel__c": "SMS Outbound",
+            "Occurred_At__c": "2026-11-18T16:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Delivered. She replied with a heart.",
+            "External_Id__c": "DEMO-0005"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef6"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Signed pledge form",
+            "Type__c": "Document",
+            "Channel__c": "Direct Mail Inbound",
+            "Occurred_At__c": "2026-11-04T13:00:00.000+0000",
+            "Source_System__c": "Document Service",
+            "Details__c": "Scanned from paper mail. Sonoma parcel pledge.",
+            "External_Id__c": "DEMO-0006"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef7"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Clean Water update call",
+            "Type__c": "Interaction",
+            "Channel__c": "Phone Outbound",
+            "Occurred_At__c": "2026-10-08T15:00:00.000+0000",
+            "Source_System__c": "Contact Center",
+            "Details__c": "Left a voicemail about the new wells.",
+            "External_Id__c": "DEMO-0007"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef8"
+            },
+            "Contact__c": "@ContactRef1",
+            "Name": "Mid-Year Appeal email",
+            "Type__c": "Appeal",
+            "Channel__c": "Email Outbound",
+            "Occurred_At__c": "2026-07-15T10:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Opened once.",
+            "External_Id__c": "DEMO-0008"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef9"
+            },
+            "Contact__c": "@ContactRef5",
+            "Name": "We miss you appeal",
+            "Type__c": "Appeal",
+            "Channel__c": "Email Outbound",
+            "Occurred_At__c": "2026-12-18T10:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Opened. No click.",
+            "External_Id__c": "DEMO-0009"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef10"
+            },
+            "Contact__c": "@ContactRef5",
+            "Name": "Replied: card expired",
+            "Type__c": "Interaction",
+            "Channel__c": "Email Inbound",
+            "Occurred_At__c": "2026-12-10T17:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Wrote back that his card had expired and asked for a link to update it.",
+            "External_Id__c": "DEMO-0010"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef11"
+            },
+            "Contact__c": "@ContactRef5",
+            "Name": "Card update reminder",
+            "Type__c": "Interaction",
+            "Channel__c": "SMS Outbound",
+            "Occurred_At__c": "2026-11-22T12:00:00.000+0000",
+            "Source_System__c": "Marketing Platform",
+            "Details__c": "Delivered. No reply.",
+            "External_Id__c": "DEMO-0011"
+        },
+        {
+            "attributes": {
+                "type": "Interaction__c",
+                "referenceId": "Interaction__cRef12"
+            },
+            "Contact__c": "@ContactRef5",
+            "Name": "Failed payment notice",
+            "Type__c": "Document",
+            "Channel__c": "Email Outbound",
+            "Occurred_At__c": "2026-10-25T09:00:00.000+0000",
+            "Source_System__c": "Document Service",
+            "Details__c": "Automatic notice after the monthly gift was declined.",
+            "External_Id__c": "DEMO-0012"
+        }
+    ]
+}
