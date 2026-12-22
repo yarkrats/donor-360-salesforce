@@ -204,14 +204,14 @@ public with sharing class Donor360Controller {
     }
 
     // ------------------------------------------------------------------
-    // Unified timeline: calls, emails, meetings, cases, gifts, campaigns
+    // Unified timeline: calls, emails, cases, gifts, campaigns, external interactions
     // ------------------------------------------------------------------
 
     public class TimelineItem {
         @AuraEnabled
         public Id recordId;
         @AuraEnabled
-        public String kind; // call | email | task | event | case | gift | campaign
+        public String kind; // call | email | task | case | gift | campaign | interaction
         @AuraEnabled
         public String title;
         @AuraEnabled
@@ -222,6 +222,13 @@ public with sharing class Donor360Controller {
         public Datetime occurredAt;
         @AuraEnabled
         public Boolean upcoming = false;
+        // Only set for Interaction__c, which holds touchpoints from other systems.
+        @AuraEnabled
+        public Boolean isExternal = false;
+        @AuraEnabled
+        public String interactionType; // Interaction | Appeal | Document
+        @AuraEnabled
+        public String channel;
         TimelineItem(Id recordId, String kind, String title, String body, String who, Datetime occurredAt) {
             this.recordId = recordId;
             this.kind = kind;
@@ -317,6 +324,23 @@ public with sharing class Donor360Controller {
                     at
                 )
             );
+        }
+
+        // Touchpoints from other systems. With a real external object this would query Interaction__x.
+        for (Interaction__c x : [
+            SELECT Id, Name, Type__c, Channel__c, Occurred_At__c, Source_System__c, Details__c, CreatedDate
+            FROM Interaction__c
+            WHERE Contact__c = :contactId
+            WITH USER_MODE
+            ORDER BY Occurred_At__c DESC NULLS LAST
+            LIMIT :lim
+        ]) {
+            Datetime at = x.Occurred_At__c == null ? x.CreatedDate : x.Occurred_At__c;
+            TimelineItem item = new TimelineItem(x.Id, 'interaction', x.Name, x.Details__c, x.Source_System__c, at);
+            item.isExternal = true;
+            item.interactionType = x.Type__c == null ? 'Interaction' : x.Type__c;
+            item.channel = x.Channel__c;
+            items.add(item);
         }
 
         // Newest first, then trim.

@@ -1,0 +1,1 @@
+SELECT Id, Contact__c, Name, Type__c, Channel__c, Occurred_At__c, Source_System__c, Details__c, External_Id__c FROM Interaction__c WHERE External_Id__c LIKE 'DEMO-%'

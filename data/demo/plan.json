@@ -64,5 +64,11 @@
         "files": [
             "Event.json"
         ]
+    },
+    {
+        "sobject": "Interaction__c",
+        "files": [
+            "Interaction__c.json"
+        ]
     }
 ]

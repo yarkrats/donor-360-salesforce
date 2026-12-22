@@ -28,10 +28,17 @@
                 <template for:each={entries} for:item="e">
                     <li key={e.key} class={e.cls}>
                         <span class="rail" style={e.railStyle}></span>
-                        <lightning-icon icon-name={e.icon} size="small" class="icon"></lightning-icon>
+                        <lightning-icon icon-name={e.icon} size="small" class={e.iconClass}></lightning-icon>
                         <div class="content">
                             <div class="title-row">
                                 <a href="#" data-id={e.recordId} onclick={handleOpen} class="title">{e.title}</a>
+                                <template lwc:if={e.isExternal}>
+                                    <span class="external" title="Interaction__c: from another system">
+                                        <svg class="external-arrow" viewBox="0 0 10 10" aria-hidden="true">
+                                            <path d="M2 8 8 2M3 2h5v5"></path></svg
+                                        >External
+                                    </span>
+                                </template>
                                 <template lwc:if={e.upcoming}>
                                     <span class="upcoming">Upcoming</span>
                                 </template>

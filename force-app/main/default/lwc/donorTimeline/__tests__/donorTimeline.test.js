@@ -90,6 +90,45 @@ describe('c-donor-timeline', () => {
         expect(entries[0].querySelector('.title').textContent).toBe('Case 00231');
     });
 
+    it('marks external interactions and gives each type its icon', async () => {
+        const external = (id, interactionType) => ({
+            recordId: id,
+            kind: 'interaction',
+            title: `${interactionType} title`,
+            body: '',
+            who: 'Marketing Platform',
+            occurredAt: '2026-12-10T18:00:00.000Z',
+            upcoming: false,
+            isExternal: true,
+            interactionType,
+            channel: 'Email Outbound'
+        });
+        const el = mount();
+        getTimeline.emit([
+            ...ITEMS,
+            external('a01000000000001', 'Appeal'),
+            external('a01000000000002', 'Document'),
+            external('a01000000000003', 'Interaction')
+        ]);
+        await flush();
+
+        expect(el.shadowRoot.querySelectorAll('.external')).toHaveLength(3);
+        const entries = [...el.shadowRoot.querySelectorAll('.entry_external')];
+        expect(entries.map((e) => e.querySelector('lightning-icon').iconName)).toEqual([
+            'standard:announcement',
+            'standard:document',
+            'standard:messaging_conversation'
+        ]);
+        expect(entries[0].querySelector('.meta').textContent).toBe(
+            'Dec 10, 2026 · Appeal · Email Outbound · Marketing Platform'
+        );
+
+        const filter = [...el.shadowRoot.querySelectorAll('lightning-button')].find((b) => b.label === 'External (3)');
+        filter.click();
+        await flush();
+        expect(el.shadowRoot.querySelectorAll('li.entry')).toHaveLength(3);
+    });
+
     it('passes the App Builder settings to Apex', async () => {
         const el = createElement('c-donor-timeline', { is: DonorTimeline });
         el.recordId = '003000000000001AAA';

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Channel__c</fullName>
+    <description>How it happened, and in which direction.</description>
+    <label>Channel</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Phone Outbound</fullName>
+                <default>false</default>
+                <label>Phone Outbound</label>
+            </value>
+            <value>
+                <fullName>Phone Inbound</fullName>
+                <default>false</default>
+                <label>Phone Inbound</label>
+            </value>
+            <value>
+                <fullName>Email Outbound</fullName>
+                <default>false</default>
+                <label>Email Outbound</label>
+            </value>
+            <value>
+                <fullName>Email Inbound</fullName>
+                <default>false</default>
+                <label>Email Inbound</label>
+            </value>
+            <value>
+                <fullName>SMS Outbound</fullName>
+                <default>false</default>
+                <label>SMS Outbound</label>
+            </value>
+            <value>
+                <fullName>SMS Inbound</fullName>
+                <default>false</default>
+                <label>SMS Inbound</label>
+            </value>
+            <value>
+                <fullName>Chat Inbound</fullName>
+                <default>false</default>
+                <label>Chat Inbound</label>
+            </value>
+            <value>
+                <fullName>Direct Mail Outbound</fullName>
+                <default>false</default>
+                <label>Direct Mail Outbound</label>
+            </value>
+            <value>
+                <fullName>Direct Mail Inbound</fullName>
+                <default>false</default>
+                <label>Direct Mail Inbound</label>
+            </value>
+            <value>
+                <fullName>Web</fullName>
+                <default>false</default>
+                <label>Web</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

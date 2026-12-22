@@ -3,7 +3,7 @@
     <apiVersion>64.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>Donor Timeline</masterLabel>
-    <description>One timeline of every touchpoint: calls, emails, meetings, cases, gifts and campaigns.</description>
+    <description>One timeline of every touchpoint: calls, emails, cases, gifts, campaigns and external interactions.</description>
     <targets>
         <target>lightning__RecordPage</target>
     </targets>

@@ -24,6 +24,34 @@
 .entry_upcoming {
     background: #fff8e6;
 }
+/* Records from other systems (Interaction__c): navy icon, dashed outline and a badge. */
+.entry_external {
+    background: #f5f8fc;
+    outline: 1px dashed #7a93b4;
+    outline-offset: -2px;
+}
+.icon_external {
+    --slds-c-icon-color-background: #032d60;
+    --sds-c-icon-color-background: #032d60;
+}
+.external-arrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+.external {
+    flex: none;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background: #032d60;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+}
 .rail {
     position: absolute;
     left: 0;
@@ -38,6 +66,9 @@
     align-self: flex-start;
     width: 2rem;
     height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .content {
     min-width: 0;

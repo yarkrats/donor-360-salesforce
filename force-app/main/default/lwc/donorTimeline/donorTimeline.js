@@ -10,7 +10,14 @@ const KINDS = {
     task: { label: 'Tasks', icon: 'standard:task', accent: '#3ba755' },
     case: { label: 'Cases', icon: 'standard:case', accent: '#f2cf5b' },
     gift: { label: 'Gifts', icon: 'standard:opportunity', accent: '#ff5d2d' },
-    campaign: { label: 'Campaigns', icon: 'standard:campaign', accent: '#f49756' }
+    campaign: { label: 'Campaigns', icon: 'standard:campaign', accent: '#f49756' },
+    interaction: { label: 'External', icon: 'standard:messaging_conversation', accent: '#032d60' }
+};
+
+// External interactions (Interaction__c) get an icon per type. The color stays the same for all of them.
+const INTERACTION_ICONS = {
+    Appeal: 'standard:announcement',
+    Document: 'standard:document'
 };
 
 export default class DonorTimeline extends NavigationMixin(LightningElement) {
@@ -72,12 +79,16 @@ export default class DonorTimeline extends NavigationMixin(LightningElement) {
                 return {
                     key: `${i.recordId}-${idx}`,
                     recordId: i.recordId,
-                    icon: kind.icon,
+                    icon: INTERACTION_ICONS[i.interactionType] || kind.icon,
+                    iconClass: i.isExternal ? 'icon icon_external' : 'icon',
                     title: i.title,
                     body: i.body,
-                    meta: [formatDate(i.occurredAt), i.who].filter(Boolean).join(' · '),
+                    meta: [formatDate(i.occurredAt), i.interactionType, i.channel, i.who].filter(Boolean).join(' · '),
                     upcoming: i.upcoming,
-                    cls: i.upcoming ? 'entry entry_upcoming' : 'entry',
+                    isExternal: i.isExternal,
+                    cls: ['entry', i.upcoming && 'entry_upcoming', i.isExternal && 'entry_external']
+                        .filter(Boolean)
+                        .join(' '),
                     railStyle: `background: ${kind.accent};`
                 };
             });
